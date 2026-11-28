@@ -340,3 +340,11 @@ See decision log D30. The fixed trainer was tested on validation pairs only; the
 - The pre-existing 8-seed job finished (EXTRA_EXIT=0): 20 trainings + 20 evals + 20 XAI runs all exit 0; aggregation produced 64 classification rows over 8 seeds. Tables pulled to reports/real_hair_validation/v2/phase6*_v2_8seed.csv (separate files, 3-seed tables preserved).
 - 8-seed result agrees with 3-seed: no Holm p < 0.05 on full test; hair-present A-Cv2 +0.127 (Holm 0.111) and B-Cv2 +0.090 (Holm 0.111) not significant after correction.
 - Updated audit_v2_integration.md section 8, the edited client docx (regenerated from the pristine backup so findings are not duplicated), numbers_audit.md (41 checks, all pass) and the deliverable ZIP at C:\Users\saadq\Downloads\DM-AHR-ViT_Full_Deliverables.zip (69 files, integrity OK).
+
+## 2026-11-28 - Client evidence pack produced
+
+- Responding only to the client's four evidence requests, no model or result changes. Scripts committed before run (modal_evidence.py).
+- Point 1: ran the authors' own Model.create_model/test(continous=True), 2000 steps, fp32, on the first 10 deterministic DERMAHAIR pairs and compared with our adapter on the same pairs. Outputs are pixel-identical: max abs diff 0, mean abs diff 0, both mean PSNR 33.895 dB. Config/normalization/checkpoint hashes recorded in point1_summary.json; 40 before/after/reference PNGs and CSV in reports/client_evidence/.
+- Point 2: 20 HAM10000 validation images with X1 lesion masks, frozen retuned detector (kernel 11, blackhat 24, tophat 24, min_area 40, dilate 3x3 x2) + frozen DullRazor (telea radius 3, mask_dilate 3x3 x1). 20-panel before/after sheet, 60 PNGs, lesion-change CSV. Mean lesion pixels changed >10/255 = 4.4%, mean change = 1.36/255. Agent visually reviewed the sheet: lesions preserved, hair removed where present.
+- Point 3 and 4: written evidence notes point3_training_iterations.md and point4_split_and_labels.md using existing files.
+- All 110 evidence files added to the deliverable ZIP (now 180 files, integrity OK). numbers_audit.md now 44/44 checks pass including the two new evidence summaries.

@@ -1,0 +1,19 @@
+{
+  "n_pairs": 10,
+  "checkpoint": "/vol/data/raw/dmahr_weights/I725000_E1083_gen.pth",
+  "checkpoint_sha256": "c99e406050d3aaf36473f76477bcfb8ba05d80a420d50d57533eac75b8c8d2fe",
+  "native_resolution": 128,
+  "num_timesteps": 2000,
+  "sampler": "authors: Model.create_model + test(continous=True), 2000 steps; ours: clean_batch(respaced=False, fp32), seed 42",
+  "normalization": "PIL RGB -> tensor in [-1,1], resize 128 BICUBIC, tensor2img/postprocess back to uint8",
+  "authors_code_sha256": {
+    "model/model.py": "5b5d64dca21c2c1c18e366f1eb8d07a888806d45db612140f993e42a771ce88f",
+    "model/sr3_modules/diffusion.py": "2a6a1509827510511a725b3ab87a21d725aaee608bf338f744793129722f52b2",
+    "core/metrics.py": "d48fd4b7c4ffd51b9a8b997e51caade5ac49688104ec431fd6696d710b914127"
+  },
+  "config_sha256": "d1f40e4521bcdf804ec6c7eab9f886a48d631d442c83de39c0fde7aeb2461d03",
+  "mean_max_abs_diff": 0.0,
+  "mean_abs_diff": 0.0,
+  "mean_upstream_psnr": 33.895194324155206,
+  "mean_ours_psnr": 33.895194324155206
+}

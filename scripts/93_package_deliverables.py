@@ -58,6 +58,10 @@ def main() -> None:
     for name in report_files:
         copy(ROOT / "reports" / name, STAGE / "reports" / name, required=False)
     copy(ROOT / "reports/artifact_inventory.csv", STAGE / "reports/artifact_inventory.csv", required=False)
+    # Client-requested evidence pack (points 1-4), including before/after images.
+    for p in sorted((ROOT / "reports/client_evidence").iterdir()):
+        if p.is_file():
+            copy(p, STAGE / "client_evidence" / p.name)
     for p in sorted((ROOT / "reports/real_hair_validation").glob("*.md")):
         copy(p, STAGE / "reports/real_hair_validation" / p.name)
     for p in sorted((ROOT / "reports/real_hair_validation/v2").iterdir()):
@@ -93,6 +97,10 @@ document/       The client's proposal-derived document, edited with the full aud
 05_colab_standalone_training.ipynb  The standalone 80-cell Colab notebook (also in code_guide/).
 code_guide/     The notebook's dedicated code guide and the project code guide/report.
 reports/        All markdown reports, the v2 CSV tables, and the Word/PDF reports.
+client_evidence/ Direct answers to the client's four points: adapter vs the authors'
+                original code on 10 DERMAHAIR pairs (pixel-identical outputs), 20 DullRazor
+                before/after images with the frozen kernel and threshold values, the
+                training-iteration decision, and the split/label audit.
 research_paper/ Research_Paper.docx and Research_Paper.pdf.
 figures/v2/     Figures generated from the audited v2 tables.
 figures/archived_original_run/  Figures from the original run, retained for provenance

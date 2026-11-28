@@ -1,9 +1,9 @@
-# Numbers audit — v2 deliverables
+# Numbers audit â€” v2 deliverables
 
-Source: v2 CSVs; targets: `artifacts/reports/DM-AHR-ViT_Skin_Lesion_Classification_FINAL.docx` and `reports/real_hair_validation/audit_v2_integration.md`.
+Source: v2 CSVs; targets: `artifacts/reports/DM-AHR-ViT_Skin_Lesion_Classification_FINAL.docx` and `reports/real_hair_validation/audit_v2_integration.md`, plus reports/client_evidence.
 
-- Checks run: 41
-- Passed: 41
+- Checks run: 44
+- Passed: 44
 - Failed: 0
 
 
@@ -48,5 +48,8 @@ Source: v2 CSVs; targets: `artifacts/reports/DM-AHR-ViT_Skin_Lesion_Classificati
 - docx: 8seed diff hair_present/B-Cv2 = `0.090`
 - docx: 8seed holm hair_present/B-Cv2 = `0.111`
 - docx: DERMAHAIR PSNR = `25.50`
+- evidence: client evidence adapter upstream psnr = `33.895194`
+- evidence: client evidence adapter bit-identical = `max_abs=0`
+- evidence: client evidence dullrazor lesion change = `0.043889`
 - docx: research-only statement = `Research prototype only`
 - docx: no significance claim = `no comparison reaches Holm p < 0.05`

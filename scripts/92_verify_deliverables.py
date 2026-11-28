@@ -1,4 +1,4 @@
-"""Verify that numbers in the expanded docx and the v2 report match the source CSVs.
+﻿"""Verify that numbers in the expanded docx and the v2 report match the source CSVs.
 
 Writes reports/numbers_audit.md. Exits non-zero on any mismatch. This is a check of
 reporting consistency, not a re-analysis of the experiments.
@@ -6,7 +6,7 @@ reporting consistency, not a re-analysis of the experiments.
 
 from __future__ import annotations
 
-import sys
+import json
 from pathlib import Path
 
 import pandas as pd
@@ -90,20 +90,37 @@ def main() -> int:
         check(f"8seed diff {sub}/{comp}", f"{r['difference']:.3f}")
         check(f"8seed holm {sub}/{comp}", f"{r['p_holm']:.3f}")
     check("DERMAHAIR PSNR", f"{DH['psnr'].mean():.2f}")
+
+    # client evidence pack: summary JSON numbers must match their source CSVs
+    ce = ROOT / "reports/client_evidence"
+    p1s = json.loads((ce / "point1_summary.json").read_text())
+    p1c = pd.read_csv(ce / "point1_upstream_vs_adapter_10pairs.csv")
+    ok1 = abs(p1c["upstream_psnr_vs_clean"].mean() - p1s["mean_upstream_psnr"]) < 1e-6
+    checks.append((ok1, "client evidence adapter upstream psnr",
+                   f"{p1s['mean_upstream_psnr']:.6f}", "evidence"))
+    ok2 = (p1s["mean_max_abs_diff"] == 0.0 and p1s["mean_abs_diff"] == 0.0
+           and bool((p1c["upstream_vs_ours_max_abs"] == 0).all()))
+    checks.append((ok2, "client evidence adapter bit-identical", "max_abs=0", "evidence"))
+    p2s = json.loads((ce / "point2_summary.json").read_text())
+    p2c = pd.read_csv(ce / "point2_dullrazor_lesion_change.csv")
+    ok3 = abs(p2c["lesion_fraction_changed_gt10"].mean()
+              - p2s["mean_lesion_fraction_changed_gt10"]) < 1e-6
+    checks.append((ok3, "client evidence dullrazor lesion change",
+                   f"{p2s['mean_lesion_fraction_changed_gt10']:.6f}", "evidence"))
     check("research-only statement", "Research prototype only")
     check("no significance claim", "no comparison reaches Holm p < 0.05")
 
     failed = [c for c in checks if not c[0]]
-    lines = ["# Numbers audit — v2 deliverables", "",
-             f"Source: v2 CSVs; targets: `artifacts/reports/DM-AHR-ViT_Skin_Lesion_Classification_FINAL.docx` "
-             f"and `reports/real_hair_validation/audit_v2_integration.md`.", "",
+    lines = ["# Numbers audit â€” v2 deliverables", "",
+             "Source: v2 CSVs; targets: `artifacts/reports/DM-AHR-ViT_Skin_Lesion_Classification_FINAL.docx` "
+             "and `reports/real_hair_validation/audit_v2_integration.md`, plus reports/client_evidence.", "",
              f"- Checks run: {len(checks)}",
              f"- Passed: {len(checks) - len(failed)}",
              f"- Failed: {len(failed)}", ""]
     if failed:
         lines += ["## Failures", ""]
         for _, name, needle, where in failed:
-            lines.append(f"- {where}: {name} — expected substring `{needle}` NOT FOUND")
+            lines.append(f"- {where}: {name} â€” expected substring `{needle}` NOT FOUND")
     lines += ["", "## Passed checks", ""]
     for _, name, needle, where in checks:
         if _:
@@ -117,3 +134,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
