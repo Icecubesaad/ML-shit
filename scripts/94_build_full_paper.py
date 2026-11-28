@@ -1,4 +1,4 @@
-﻿"""Build a full IEEE-style research paper from verified project artifacts.
+"""Build a full IEEE-style research paper from verified project artifacts.
 
 Follows the research-paper-writer skill: IEEE two-column layout, A4, Times New Roman,
 numbered sections, numbered citations, 24 references, tables and figures with captions,
@@ -181,30 +181,30 @@ def arm_means(df, sub):
 
 
 REFERENCES = [
-    "Bray, F.; Laversanne, M.; Sung, H.; Ferlay, J.; Siegel, R.L.; Soerjomataram, I.; Jemal, A. Global cancer statistics 2022: GLOBOCAN estimates of incidence and mortality worldwide for 36 cancers in 185 countries. CA Cancer J. Clin. 2024, 74, 229â€“263.",
-    "Arnold, M.; Singh, D.; Laversanne, M.; Vignat, J.; Vaccarella, S.; Meheus, F.; Cust, A.E.; de Vries, E.; Whiteman, D.C.; Bray, F. Global burden of cutaneous melanoma in 2020 and projections to 2040. JAMA Dermatol. 2022, 158, 495â€“503.",
+    "Bray, F.; Laversanne, M.; Sung, H.; Ferlay, J.; Siegel, R.L.; Soerjomataram, I.; Jemal, A. Global cancer statistics 2022: GLOBOCAN estimates of incidence and mortality worldwide for 36 cancers in 185 countries. CA Cancer J. Clin. 2024, 74, 229-263.",
+    "Arnold, M.; Singh, D.; Laversanne, M.; Vignat, J.; Vaccarella, S.; Meheus, F.; Cust, A.E.; de Vries, E.; Whiteman, D.C.; Bray, F. Global burden of cutaneous melanoma in 2020 and projections to 2040. JAMA Dermatol. 2022, 158, 495-503.",
     "American Cancer Society. Cancer Facts & Figures 2024; American Cancer Society: Atlanta, GA, USA, 2024.",
-    "Kittler, H.; Pehamberger, H.; Wolff, K.; Binder, M. Diagnostic accuracy of dermoscopy. Lancet Oncol. 2002, 3, 159â€“165.",
-    "Vestergaard, M.E.; Macaskill, P.; Holt, P.E.; Menzies, S.W. Dermoscopy compared with naked eye examination for the diagnosis of melanoma: a meta-analysis. Br. J. Dermatol. 2008, 159, 669â€“676.",
-    "Esteva, A.; Kuprel, B.; Novoa, R.A.; Ko, J.; Swetter, S.M.; Blau, H.M.; Thrun, S. Dermatologist-level classification of skin cancer with deep neural networks. Nature 2017, 542, 115â€“118.",
+    "Kittler, H.; Pehamberger, H.; Wolff, K.; Binder, M. Diagnostic accuracy of dermoscopy. Lancet Oncol. 2002, 3, 159-165.",
+    "Vestergaard, M.E.; Macaskill, P.; Holt, P.E.; Menzies, S.W. Dermoscopy compared with naked eye examination for the diagnosis of melanoma: a meta-analysis. Br. J. Dermatol. 2008, 159, 669-676.",
+    "Esteva, A.; Kuprel, B.; Novoa, R.A.; Ko, J.; Swetter, S.M.; Blau, H.M.; Thrun, S. Dermatologist-level classification of skin cancer with deep neural networks. Nature 2017, 542, 115-118.",
     "Codella, N.; Rotemberg, V.; Tschandl, P.; Celebi, M.E.; Dusza, S.; Gutman, D.; Helba, B.; Kalloo, A.; Liopyris, K.; Marchetti, M.; et al. Skin lesion analysis toward melanoma detection 2018: A challenge hosted by the International Skin Imaging Collaboration (ISIC). arXiv 2019, arXiv:1902.03368.",
-    "Codella, N.C.F.; Gutman, D.; Celebi, M.E.; Helba, B.; Marchetti, M.A.; Dusza, S.W.; Kalloo, A.; Liopyris, K.; Mishra, N.; Kittler, H.; Halpern, A. Skin lesion analysis toward melanoma detection: A challenge at the 2017 International Symposium on Biomedical Imaging (ISBI), hosted by the International Skin Imaging Collaboration (ISIC). In Proceedings of the IEEE 15th International Symposium on Biomedical Imaging (ISBI 2018), Washington, DC, USA, 4â€“7 April 2018; pp. 168â€“172.",
-    "Abbas, Q.; Celebi, M.E.; GarcÃ­a, I.F. Hair removal methods: A comparative study for dermoscopy images. Biomed. Signal Process. Control 2011, 6, 395â€“404.",
-    "Lee, T.; Ng, V.; Gallagher, R.; Coldman, A.; McLean, D. DullRazor: A software approach to hair removal from images. Comput. Biol. Med. 1997, 27, 533â€“543.",
-    "Lama, N.; Kasmi, R.; Hagerty, J.R.; Stanley, R.J.; Young, R.; Miinch, J.; Nepal, J.; Nambisan, A.; Stoecker, W.V. ChimeraNet: U-Net for hair detection in dermoscopic skin lesion images. J. Digit. Imaging 2023, 36, 526â€“535.",
-    "Ho, J.; Jain, A.; Abbeel, P. Denoising diffusion probabilistic models. In Advances in Neural Information Processing Systems 33 (NeurIPS 2020); Curran Associates: Red Hook, NY, USA, 2020; pp. 6840â€“6851.",
-    "Nichol, A.Q.; Dhariwal, P. Improved denoising diffusion probabilistic models. In Proceedings of the 38th International Conference on Machine Learning (ICML 2021), PMLR 139, 2021; pp. 8162â€“8171.",
-    "Benjdira, B.; Ali, A.M.; Koubaa, A.; Ammar, A.; Boulila, W. DMâ€“AHR: A self-supervised conditional diffusion model for AI-generated hairless imaging for enhanced skin diagnosis applications. Cancers 2024, 16, 2947.",
-    "Dosovitskiy, A.; Beyer, L.; Kolesnikov, A.; Weissenborn, D.; Zhai, X.; Unterthiner, T.; Dehghani, M.; Minderer, M.; Heigold, G.; Gelly, S.; et al. An image is worth 16Ã—16 words: Transformers for image recognition at scale. In Proceedings of the 9th International Conference on Learning Representations (ICLR 2021), 2021.",
-    "Caron, M.; Touvron, H.; Misra, I.; JÃ©gou, H.; Mairal, J.; Bojanowski, P.; Joulin, A. Emerging properties in self-supervised vision transformers. In Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV 2021), 2021; pp. 9650â€“9660.",
-    "Khan, S.; Ali, H.; Shah, Z. Identifying the role of vision transformer for skin cancerâ€”A scoping review. Front. Artif. Intell. 2023, 6, 1202990.",
-    "Selvaraju, R.R.; Cogswell, M.; Das, A.; Vedantam, R.; Parikh, D.; Batra, D. Grad-CAM: Visual explanations from deep networks via gradient-based localization. In Proceedings of the IEEE International Conference on Computer Vision (ICCV 2017), Venice, Italy, 22â€“29 October 2017; pp. 618â€“626.",
-    "Abnar, S.; Zuidema, W. Quantifying attention flow in transformers. In Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics (ACL 2020), 2020; pp. 4190â€“4197.",
+    "Codella, N.C.F.; Gutman, D.; Celebi, M.E.; Helba, B.; Marchetti, M.A.; Dusza, S.W.; Kalloo, A.; Liopyris, K.; Mishra, N.; Kittler, H.; Halpern, A. Skin lesion analysis toward melanoma detection: A challenge at the 2017 International Symposium on Biomedical Imaging (ISBI), hosted by the International Skin Imaging Collaboration (ISIC). In Proceedings of the IEEE 15th International Symposium on Biomedical Imaging (ISBI 2018), Washington, DC, USA, 4-7 April 2018; pp. 168-172.",
+    "Abbas, Q.; Celebi, M.E.; Garcia, I.F. Hair removal methods: A comparative study for dermoscopy images. Biomed. Signal Process. Control 2011, 6, 395-404.",
+    "Lee, T.; Ng, V.; Gallagher, R.; Coldman, A.; McLean, D. DullRazor: A software approach to hair removal from images. Comput. Biol. Med. 1997, 27, 533-543.",
+    "Lama, N.; Kasmi, R.; Hagerty, J.R.; Stanley, R.J.; Young, R.; Miinch, J.; Nepal, J.; Nambisan, A.; Stoecker, W.V. ChimeraNet: U-Net for hair detection in dermoscopic skin lesion images. J. Digit. Imaging 2023, 36, 526-535.",
+    "Ho, J.; Jain, A.; Abbeel, P. Denoising diffusion probabilistic models. In Advances in Neural Information Processing Systems 33 (NeurIPS 2020); Curran Associates: Red Hook, NY, USA, 2020; pp. 6840-6851.",
+    "Nichol, A.Q.; Dhariwal, P. Improved denoising diffusion probabilistic models. In Proceedings of the 38th International Conference on Machine Learning (ICML 2021), PMLR 139, 2021; pp. 8162-8171.",
+    "Benjdira, B.; Ali, A.M.; Koubaa, A.; Ammar, A.; Boulila, W. DM-AHR: A self-supervised conditional diffusion model for AI-generated hairless imaging for enhanced skin diagnosis applications. Cancers 2024, 16, 2947.",
+    "Dosovitskiy, A.; Beyer, L.; Kolesnikov, A.; Weissenborn, D.; Zhai, X.; Unterthiner, T.; Dehghani, M.; Minderer, M.; Heigold, G.; Gelly, S.; et al. An image is worth 16x16 words: Transformers for image recognition at scale. In Proceedings of the 9th International Conference on Learning Representations (ICLR 2021), 2021.",
+    "Caron, M.; Touvron, H.; Misra, I.; Jegou, H.; Mairal, J.; Bojanowski, P.; Joulin, A. Emerging properties in self-supervised vision transformers. In Proceedings of the IEEE/CVF International Conference on Computer Vision (ICCV 2021), 2021; pp. 9650-9660.",
+    "Khan, S.; Ali, H.; Shah, Z. Identifying the role of vision transformer for skin cancer-A scoping review. Front. Artif. Intell. 2023, 6, 1202990.",
+    "Selvaraju, R.R.; Cogswell, M.; Das, A.; Vedantam, R.; Parikh, D.; Batra, D. Grad-CAM: Visual explanations from deep networks via gradient-based localization. In Proceedings of the IEEE International Conference on Computer Vision (ICCV 2017), Venice, Italy, 22-29 October 2017; pp. 618-626.",
+    "Abnar, S.; Zuidema, W. Quantifying attention flow in transformers. In Proceedings of the 58th Annual Meeting of the Association for Computational Linguistics (ACL 2020), 2020; pp. 4190-4197.",
     "Tschandl, P.; Rosendahl, C.; Kittler, H. The HAM10000 dataset, a large collection of multi-source dermatoscopic images of common pigmented skin lesions. Sci. Data 2018, 5, 180161.",
     "Codella, N.C.F.; et al. ISIC Archive: International Skin Imaging Collaboration. Available online: https://www.isic-archive.com/ (accessed on 18 September 2026).",
     "Gessert, N.; Nielsen, M.; Shaikh, M.; Werner, R.; Schlaefer, A. Skin lesion classification using ensembles of multi-resolution EfficientNets with meta data. MethodsX 2020, 7, 100864.",
     "Li, W.; Joseph Raj, A.N.; Tjahjadi, T.; Zhuang, Z. Digital hair removal by deep learning for skin lesion segmentation. Pattern Recognit. 2021, 117, 107994.",
-    "Tschandl, P.; Rinner, C.; Apalla, Z.; Argenziano, G.; Codella, N.; Halpern, A.; Janda, M.; Lallas, A.; Longo, C.; Malvehy, J.; et al. Humanâ€“computer collaboration for skin cancer recognition. Nat. Med. 2020, 26, 1229â€“1234.",
+    "Tschandl, P.; Rinner, C.; Apalla, Z.; Argenziano, G.; Codella, N.; Halpern, A.; Janda, M.; Lallas, A.; Longo, C.; Malvehy, J.; et al. Human-computer collaboration for skin cancer recognition. Nat. Med. 2020, 26, 1229-1234.",
 ]
 
 
@@ -279,15 +279,15 @@ def build():
     # I. INTRODUCTION
     heading(doc, "I. INTRODUCTION")
     para(doc, "Cutaneous melanoma and other skin lesions are among the most common malignancies, and "
-              "dermoscopy is the standard non-invasive examination [1]â€“[5]. Automated classification "
+              "dermoscopy is the standard non-invasive examination [1]-[5]. Automated classification "
               "from dermoscopic photographs has reached dermatologist-level performance on curated "
-              "benchmarks [6]â€“[8], but real images contain artefacts that are absent from clean "
+              "benchmarks [6]-[8], but real images contain artefacts that are absent from clean "
               "benchmarks. Hair is the most pervasive of these artefacts: it crosses lesions, occludes "
               "texture and can be mistaken for pigmented structures.")
     para(doc, "Two families of remedies exist. Classical methods such as DullRazor detect dark "
               "elongated structures and fill them with inpainting [9], [10]. Learning-based methods "
               "learn hair masks or directly synthesise hair-free images [11], [23]. A conditional "
-              "diffusion model for this purpose, DMâ€“AHR, reported a peak signal-to-noise ratio (PSNR) "
+              "diffusion model for this purpose, DM-AHR, reported a peak signal-to-noise ratio (PSNR) "
               "of 41.04 dB on a public hair-removal set [14]. The study reported here asks a practical "
               "question: does removing hair with such a model improve downstream classification, and "
               "is the reported image-quality figure reproducible?")
@@ -295,10 +295,10 @@ def build():
               "a leakage-controlled training protocol, pre-registered statistics and an audit of the "
               "published checkpoint. This study combines all five. Its contributions are:")
     for t in [
-        "1) A cohort and split audit of the client's ISIC collection 212, with 1,705 extra images quarantined and a frozen lesion-grouped split (SHA-256 fda56cf3â€¦).",
+        "1) A cohort and split audit of the client's ISIC collection 212, with 1,705 extra images quarantined and a frozen lesion-grouped split (SHA-256 fda56cf3...).",
         "2) A retuned hair detector validated on 395 independent labelled images, with specificity rising from 0.038 to 0.923, followed by complete reprocessing of the affected arms.",
         "3) A matched four-arm ViT-B/16 experiment with three pre-registered seeds, extended to eight seeds, evaluated with a two-level lesion-group bootstrap and Holm correction.",
-        "4) A reproduction audit of the released DMâ€“AHR checkpoint, including a bit-identical comparison against the authors' own sampler on ten public pairs.",
+        "4) A reproduction audit of the released DM-AHR checkpoint, including a bit-identical comparison against the authors' own sampler on ten public pairs.",
         "5) A validation-only decision rule that stopped further generator training, with the full cost and evidence recorded.",
     ]:
         para(doc, t, align=WD_ALIGN_PARAGRAPH.LEFT, space_after=2)
@@ -312,8 +312,8 @@ def build():
     heading(doc, "A. Dermoscopic Classification", 2)
     para(doc, "Dermoscopy improves diagnostic accuracy over naked-eye examination [4], [5]. Deep "
               "convolutional networks subsequently matched dermatologist performance on ISIC "
-              "challenge data [6]â€“[8]. EfficientNet ensembles with metadata remained competitive [22], "
-              "and humanâ€“computer collaboration showed that model assistance can improve clinician "
+              "challenge data [6]-[8]. EfficientNet ensembles with metadata remained competitive [22], "
+              "and human-computer collaboration showed that model assistance can improve clinician "
               "accuracy [24]. Vision Transformers (ViTs) were introduced for general image "
               "recognition [15], and self-supervised variants extract strong features without labels "
               "[16]. A scoping review found growing but still limited use of ViTs in skin cancer "
@@ -325,9 +325,9 @@ def build():
               "hair segmentation [11] and deep digital hair removal for segmentation [23]. A clinical "
               "evaluation of DullRazor on real hair reported blurring of lesion details and partial "
               "lesion removal, with no downstream classification test [9].")
-    heading(doc, "C. Diffusion Models and DMâ€“AHR", 2)
+    heading(doc, "C. Diffusion Models and DM-AHR", 2)
     para(doc, "Denoising diffusion probabilistic models learn a reverse process from Gaussian noise "
-              "to data [12], with improved schedules and sampling [13]. DMâ€“AHR applies a conditional "
+              "to data [12], with improved schedules and sampling [13]. DM-AHR applies a conditional "
               "diffusion model to hairless image synthesis and reports 41.04 dB PSNR on the "
               "DERMAHAIR benchmark [14]. The released repository and checkpoint, however, disagree "
               "with the paper on training length, and the upstream configuration calls for 660,000 "
@@ -352,7 +352,7 @@ def build():
         ["Train / val / test images", "7,011 / 1,502 / 1,502"],
         ["Split SHA-256", "fda56cf3c555e6d22f823510670e1392cd9b1b27778a50a831e68f1dd8d5be2b"],
         ["Group overlap", "0 (verified)"],
-        ["Imageâ€“label agreement", str(AUDIT["metadata_comparison"]["all_match"])],
+        ["Image-label agreement", str(AUDIT["metadata_comparison"]["all_match"])],
     ], caption="Cohort audit and frozen split. Source: artifacts/logs/data_audit.json.")
     para(doc, "Groups were formed by merging lesion identifiers with 21 confirmed near-duplicate "
               "links, then split 70/15/15 by group. The split hash was frozen before any learned "
@@ -364,7 +364,7 @@ def build():
         ["A", "Original ISIC photograph", "3 + 5 extension"],
         ["A*", "Original, squashed to 128 px", "3 + 5 extension"],
         ["B", "DullRazor hair removal", "3 + 5 extension"],
-        ["Cv2", "Rebuilt DMâ€“AHR diffusion removal", "3 + 5 extension"],
+        ["Cv2", "Rebuilt DM-AHR diffusion removal", "3 + 5 extension"],
         ["Creleased", "Released checkpoint, exploratory", "3"],
         ["C", "First run, defective trainer, recorded failure", "3"],
     ], caption="Study arms. All arms used the same split, augmentation, ViT recipe and evaluation code.")
@@ -377,12 +377,12 @@ def build():
               "independent labelled images split into 197 tuning and 198 held-out cases, its image-level "
               "specificity was 0.038 and pixel Dice was 0.302. A grid search on the tuning half only "
               "raised held-out specificity to 0.923 and pixel Dice to 0.420. The frozen configuration "
-              "(SHA-256 9b2226e2â€¦) then re-screened the cohort, yielding 622 hair-present and 9,393 "
+              "(SHA-256 9b2226e2...) then re-screened the cohort, yielding 622 hair-present and 9,393 "
               "hair-absent images. The retuned detector also drove Arm B, Arm A* and the DullRazor "
               "step in the image-quality evaluation. Figure 1 shows the gate.")
     figure(doc, FIGS / "v2_detector_gate.png",
            "Held-out detector gate before and after retuning. Source: Phase 3 validation log.")
-    heading(doc, "D. DMâ€“AHR Implementation and Sampling", 2)
+    heading(doc, "D. DM-AHR Implementation and Sampling", 2)
     para(doc, "The repaired generator was trained for 50,000 iterations and fine-tuned for 20,000 "
               "iterations on real-strand composites built from train-split sources. Sampling used "
               "respaced DDIM over the trained 2,000-step schedule, starting at t = 600 with 50 steps "
@@ -392,9 +392,9 @@ def build():
               "with mean PSNR " + fnum(P1["mean_upstream_psnr"], 3) + " dB for both implementations.")
     heading(doc, "E. Classical Removal", 2)
     para(doc, "The frozen DullRazor configuration used Telea inpainting with radius 3 and a mask "
-              "dilated once with a 3Ã—3 kernel. With the retuned detector the mask used an 11-pixel "
+              "dilated once with a 3x3 kernel. With the retuned detector the mask used an 11-pixel "
               "kernel, black-hat and top-hat thresholds of 24, a minimum component area of 40 and "
-              "two dilations with a 3Ã—3 kernel. On 20 validation images with lesion masks, 4.4% of "
+              "two dilations with a 3x3 kernel. On 20 validation images with lesion masks, 4.4% of "
               "lesion pixels changed by more than 10/255 and the mean change was 1.36/255.")
     heading(doc, "F. Metrics and Statistical Protocol", 2)
     para(doc, "Classification reported macro-F1, weighted F1, balanced accuracy, per-class "
@@ -428,7 +428,7 @@ def build():
     r2 = REPRO["results"]["full_2000_bf16"]
     r10 = REPRO["results"]["respaced_10_bf16"]
     table(doc, ["Setting", "PSNR (dB)", "SSIM", "Verdict"], [
-        ["Paper, DMâ€“AHR(SS)", "41.04", "0.9656", "reference"],
+        ["Paper, DM-AHR(SS)", "41.04", "0.9656", "reference"],
         ["Released checkpoint, 2,000 steps", fnum(r2["psnr_up"], 2), fnum(r2["ssim_up"], 4), "not reproduced"],
         ["Released checkpoint, 10 strided steps", fnum(r10["psnr_up"], 2), fnum(r10["ssim_up"], 4), "not reproduced"],
         ["Hairy-input floor", fnum(REPRO["results"]["hairy_input_floor"]["psnr_up"], 2),
@@ -479,7 +479,7 @@ def build():
           caption="Three-seed planned comparisons. No Holm-adjusted p is below 0.05.")
     r8 = row_for(STATS8, "hair_present", "A-Cv2")
     para(doc, "No full-test comparison reached Holm significance in either the three-seed or the "
-              "eight-seed analysis. On the 109 hair-present images, the eight-seed Aâ€“Cv2 difference "
+              "eight-seed analysis. On the 109 hair-present images, the eight-seed A-Cv2 difference "
               "was " + f"{r8['difference']:+.3f}" + " (95% CI " + f"[{r8['ci_low']:+.3f}, {r8['ci_high']:+.3f}]" +
               ", raw p " + fnum(r8["p_raw"], 3) + ", Holm p " + fnum(r8["p_holm"], 3) +
               "), which does not survive correction. Figure 3 shows the arm means.")
@@ -512,7 +512,7 @@ def build():
               "The iteration decision compared partial-noise gains of " +
               fnum(9.730, 3) + " dB at 50k, " + fnum(10.209, 3) + " dB at the fine-tuned checkpoint "
               "and " + fnum(6.853, 3) + " dB at the released checkpoint; the paired released-minus-50k "
-              "difference was âˆ’2.877 dB (95% CI âˆ’3.295 to âˆ’2.466). The pre-registered rule therefore "
+              "difference was -2.877 dB (95% CI -3.295 to -2.466). The pre-registered rule therefore "
               "returned STOP and further training was not run. Figure 4 shows the curve.")
     figure(doc, FIGS / "iteration_curve.png",
            "Validation-only partial-noise gain versus generator iterations. Source: reports/iteration_decision.md.")
@@ -525,7 +525,7 @@ def build():
         ["3. Training iterations", "Run logs, learning-curve JSONs, pre-registered decision report",
          "50k base + 20k fine-tune; STOP because a ~725k checkpoint was 2.88 dB worse"],
         ["4. Split, preprocessing and labels", "Cohort audit, acceptance gates, geometry tests, reconciliation note",
-         "Zero group overlap, split hash fda56cf3…, image–label agreement true"],
+         "Zero group overlap, split hash fda56cf3..., image-label agreement true"],
     ], caption="Summary of the four client-requested evidence items. Details in reports/client_evidence/.")
     para(doc, "The evidence pack also contains an index, all per-pair CSVs and 100 rendered images. "
               "No model, weight, split, config or reported number was changed to produce it.")
@@ -556,9 +556,9 @@ def build():
         "Lesion masks are single-rater, FCN-initialised and dermatologist-corrected, not expert-traced.",
         "The released checkpoint's training provenance is unknown and may overlap public evaluation pairs.",
         "The 56.3k continuation and the first defective generator checkpoints are absent; those historical numbers cannot be regenerated here.",
-        "HAM10000 is CC BY-NC 4.0, and the DMâ€“AHR repository has conflicting README and LICENSE terms; commercial use is unresolved.",
+        "HAM10000 is CC BY-NC 4.0, and the DM-AHR repository has conflicting README and LICENSE terms; commercial use is unresolved.",
     ]:
-        para(doc, "â€¢ " + t, align=WD_ALIGN_PARAGRAPH.LEFT, space_after=2)
+        para(doc, "- " + t, align=WD_ALIGN_PARAGRAPH.LEFT, space_after=2)
     para(doc, "This is a research prototype. It is not clinically validated and is not intended for "
               "diagnosis, triage or patient care.")
 
@@ -639,7 +639,7 @@ def build():
     heading(doc, "APPENDIX E. ARTIFACT INDEX")
     for t in [
         "Cohort and split: artifacts/logs/data_audit.json; reports/real_hair_validation/table4_reconciliation.md.",
-        "Detector retune: artifacts/logs/modal_runs/phase3_detector_retune__CPU.log; config SHA-256 9b2226e2…",
+        "Detector retune: artifacts/logs/modal_runs/phase3_detector_retune__CPU.log; config SHA-256 9b2226e2...",
         "Classification and XAI v2: reports/real_hair_validation/v2/phase6_*_v2.csv and phase6_*_v2_8seed.csv.",
         "Image quality: reports/real_hair_validation/v2/image_quality_v2.csv.",
         "Reproduction: artifacts/logs/dermahair_repro.json and dermahair_repro_pairs.csv.",
@@ -647,7 +647,7 @@ def build():
         "Client evidence: reports/client_evidence/INDEX.md and 109 supporting files.",
         "Hashes of deliverables: reports/artifact_inventory.csv.",
     ]:
-        para(doc, "• " + t, align=WD_ALIGN_PARAGRAPH.LEFT, space_after=2)
+        para(doc, "- " + t, align=WD_ALIGN_PARAGRAPH.LEFT, space_after=2)
 
     figure(doc, CE / "point2_dullrazor_20_before_after.png",
            "Frozen DullRazor before (top) and after (bottom) on 20 validation images. "

@@ -356,3 +356,8 @@ See decision log D30. The fixed trainer was tested on validation pairs only; the
 - Rendered PDF with LibreOffice on Modal (modal_render_paper.py): 6 pages, 432,576 bytes. Visually inspected page 1 (artifacts/reports/full_paper_page1.png): title, full-width abstract, correct two-column body, citations.
 - Added both files to the full deliverable ZIP under research_paper/ (182 files, integrity OK).
 - Author names and affiliation left as Anonymous / withheld rather than invented.
+
+## 2026-11-28 - PDF character encoding fixed
+
+- The full paper PDF contained mojibake (â€“ etc.) because the source script held double-encoded dash characters in the 24 references and body text. Normalized the generator script to pure ASCII, rebuilt DOCX and re-rendered PDF on Modal.
+- Verified: 8 pages, 819,728 bytes, zero characters above ASCII 127 in extracted PDF text, all appendices A-E present, 12 tables and 7 figures intact.
