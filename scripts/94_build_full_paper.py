@@ -537,7 +537,7 @@ def build():
     figure(doc, FIGS / "iteration_curve.png",
            "Validation-only partial-noise gain versus generator iterations. Source: reports/iteration_decision.md.")
     heading(doc, "F. Implementation Verification", 2)
-    table(doc, ["Request", "Evidence produced", "Finding"], [
+    table(doc, ["Verification item", "Evidence produced", "Finding"], [
         ["1. Released-checkpoint adapter", "Adapter vs authors' code, 10 DERMAHAIR pairs, 40 PNGs and per-pair CSV",
          "Bit-identical outputs; mean PSNR " + fnum(P1["mean_upstream_psnr"], 3) + " dB for both"],
         ["2. DullRazor parameters and lesion safety", "20 before/after images, 60 PNGs, frozen configs, lesion-change CSV",
