@@ -35,6 +35,7 @@ STATS8 = pd.read_csv(V2 / "phase6_statistical_comparisons_v2_8seed.csv")
 QUAL = pd.read_csv(V2 / "phase6_h1_quality_v2.csv")
 IQ = pd.read_csv(V2 / "image_quality_v2.csv")
 XSUM = pd.read_csv(V2 / "phase6_xai_summary_v2.csv")
+CLS = pd.read_csv(V2 / "phase6_classification_v2.csv")
 DH = pd.read_csv(V2 / "dermahair_psnr_ssim_v2.csv")
 AUDIT = json.loads((LOGS / "data_audit.json").read_text())
 REPRO = json.loads((LOGS / "dermahair_repro.json").read_text())
@@ -108,7 +109,8 @@ def table(doc, headers, rows, caption=None, widths=None):
         p.paragraph_format.space_before = Pt(6)
         p.paragraph_format.space_after = Pt(4)
         p.paragraph_format.keep_with_next = True
-        set_font(p.add_run(f"TABLE {ROMAN[TBL - 1]}\n{caption}"), 8, True)
+        label = ROMAN[TBL - 1] if TBL <= len(ROMAN) else str(TBL)
+        set_font(p.add_run(f"TABLE {label}\n{caption}"), 8, True)
     t = doc.add_table(rows=1, cols=len(headers))
     t.alignment = WD_TABLE_ALIGNMENT.CENTER
     t.style = "Table Grid"
@@ -514,6 +516,19 @@ def build():
               "returned STOP and further training was not run. Figure 4 shows the curve.")
     figure(doc, FIGS / "iteration_curve.png",
            "Validation-only partial-noise gain versus generator iterations. Source: reports/iteration_decision.md.")
+    heading(doc, "F. Client Evidence Requests", 2)
+    table(doc, ["Request", "Evidence produced", "Finding"], [
+        ["1. Released-checkpoint adapter", "Adapter vs authors' code, 10 DERMAHAIR pairs, 40 PNGs and per-pair CSV",
+         "Bit-identical outputs; mean PSNR " + fnum(P1["mean_upstream_psnr"], 3) + " dB for both"],
+        ["2. DullRazor parameters and lesion safety", "20 before/after images, 60 PNGs, frozen configs, lesion-change CSV",
+         "Kernel 11, thresholds 24/24, Telea radius 3; 4.4% of lesion pixels changed >10/255"],
+        ["3. Training iterations", "Run logs, learning-curve JSONs, pre-registered decision report",
+         "50k base + 20k fine-tune; STOP because a ~725k checkpoint was 2.88 dB worse"],
+        ["4. Split, preprocessing and labels", "Cohort audit, acceptance gates, geometry tests, reconciliation note",
+         "Zero group overlap, split hash fda56cf3…, image–label agreement true"],
+    ], caption="Summary of the four client-requested evidence items. Details in reports/client_evidence/.")
+    para(doc, "The evidence pack also contains an index, all per-pair CSVs and 100 rendered images. "
+              "No model, weight, split, config or reported number was changed to produce it.")
 
     # VI. DISCUSSION
     heading(doc, "VI. DISCUSSION")
@@ -572,6 +587,74 @@ def build():
         p.paragraph_format.first_line_indent = Inches(-0.22)
         p.paragraph_format.space_after = Pt(0)
         set_font(p.add_run(f"[{i}] {ref}"), 10)
+
+    # Appendices
+    heading(doc, "APPENDIX A. PER-CLASS CLASSIFICATION METRICS")
+    per_rows = []
+    sub = CLS[(CLS["subset"] == "full") & (CLS["seed"] == 42)]
+    for _, r in sub.iterrows():
+        for cls in ("akiec", "bcc", "bkl", "df", "mel", "nv", "vasc"):
+            per_rows.append([r["arm"], cls, int(r[f"{cls}_support"]),
+                             fnum(r[f"{cls}_precision"], 3), fnum(r[f"{cls}_recall"], 3),
+                             fnum(r[f"{cls}_f1"], 3), fnum(r[f"{cls}_auc"], 3),
+                             fnum(r[f"{cls}_specificity"], 3)])
+    table(doc, ["Arm", "Class", "Supp.", "Prec.", "Rec.", "F1", "AUC", "Spec."], per_rows,
+          caption="Per-class metrics at seed 42, full test. Source: phase6_classification_v2.csv.")
+    para(doc, "The same table for all seeds and both subsets is in the accompanying CSV; the "
+              "weighted-F1 column is reported there as well.", size=9)
+
+    heading(doc, "APPENDIX B. EIGHT-SEED COMPARISONS")
+    rows8 = []
+    for s in ("full", "hair_present"):
+        for comp in ("A-B", "A-Cv2", "B-Cv2"):
+            r = row_for(STATS8, s, comp)
+            if r is not None:
+                rows8.append([s, comp, f"{r['difference']:+.3f}",
+                              f"[{r['ci_low']:+.3f}, {r['ci_high']:+.3f}]",
+                              fnum(r["p_raw"], 3), fnum(r["p_holm"], 3)])
+    table(doc, ["Subset", "Comparison", "Diff.", "95% CI", "p raw", "Holm p"], rows8,
+          caption="Planned comparisons over eight seeds. Source: phase6_statistical_comparisons_v2_8seed.csv.")
+
+    heading(doc, "APPENDIX C. PAIRED IMAGE-QUALITY CONTRASTS")
+    qrows = []
+    for pol, label in (("render_128px", "128 px"), ("render_native", "native")):
+        for comp in ("B-hairy", "Cv2-hairy", "Cv2-B"):
+            r = row_for(QUAL, pol, comp)
+            if r is not None:
+                qrows.append([label, comp, f"{r['difference']:+.2f}",
+                              f"[{r['ci_low']:+.2f}, {r['ci_high']:+.2f}]", fnum(r["p_holm"], 4)])
+    table(doc, ["Policy", "Comparison", "PSNR diff. (dB)", "95% CI", "Holm p"], qrows,
+          caption="Paired PSNR contrasts on 400 synthetic pairs. Source: phase6_h1_quality_v2.csv.")
+
+    heading(doc, "APPENDIX D. COST SUMMARY")
+    table(doc, ["Task", "Spend (USD)", "Basis"], [
+        ["Detector retune", "0.00", "CPU only"],
+        ["Phase 4 retraining and sampling", "recorded in run registry", "A100-80GB wall clock"],
+        ["Phase 5 image quality", "recorded in run registry", "A100-80GB wall clock"],
+        ["Phase 6 evaluation and XAI", "recorded in run registry", "A100-80GB wall clock"],
+        ["Iteration decision", "approx. 0.54", "verified $0.000694/s; cap $10"],
+        ["Client evidence", "approx. 0.10", "10 pairs x 2 samplers, A100"],
+    ], caption="Cost control summary. Full per-job log: reports/iteration_cost_log.md and run_registry.jsonl.")
+
+    heading(doc, "APPENDIX E. ARTIFACT INDEX")
+    for t in [
+        "Cohort and split: artifacts/logs/data_audit.json; reports/real_hair_validation/table4_reconciliation.md.",
+        "Detector retune: artifacts/logs/modal_runs/phase3_detector_retune__CPU.log; config SHA-256 9b2226e2…",
+        "Classification and XAI v2: reports/real_hair_validation/v2/phase6_*_v2.csv and phase6_*_v2_8seed.csv.",
+        "Image quality: reports/real_hair_validation/v2/image_quality_v2.csv.",
+        "Reproduction: artifacts/logs/dermahair_repro.json and dermahair_repro_pairs.csv.",
+        "Iteration decision: reports/iteration_decision.md and reports/iteration_decision/*.csv.",
+        "Client evidence: reports/client_evidence/INDEX.md and 109 supporting files.",
+        "Hashes of deliverables: reports/artifact_inventory.csv.",
+    ]:
+        para(doc, "• " + t, align=WD_ALIGN_PARAGRAPH.LEFT, space_after=2)
+
+    figure(doc, CE / "point2_dullrazor_20_before_after.png",
+           "Frozen DullRazor before (top) and after (bottom) on 20 validation images. "
+           "Source: reports/client_evidence/point2_dullrazor_20_before_after.png.", width=6.6)
+    figure(doc, ROOT / "artifacts/diagnosis/real_hair_contact_sheet.png",
+           "Agent-reviewed real-hair contact sheet from the independent set. No paired "
+           "hairless reference exists for these images.", width=6.6)
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     doc.save(str(OUT))
