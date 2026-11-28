@@ -114,6 +114,10 @@ def table(doc, headers, rows, caption=None, widths=None):
     t = doc.add_table(rows=1, cols=len(headers))
     t.alignment = WD_TABLE_ALIGNMENT.CENTER
     t.style = "Table Grid"
+    t.autofit = False
+    layout = OxmlElement("w:tblLayout")
+    layout.set(qn("w:type"), "fixed")
+    t._tbl.tblPr.append(layout)
     hdr = t.rows[0].cells
     for i, h in enumerate(headers):
         hdr[i].text = ""
@@ -127,10 +131,25 @@ def table(doc, headers, rows, caption=None, widths=None):
             p = cells[i].paragraphs[0]
             p.alignment = WD_ALIGN_PARAGRAPH.CENTER if i else WD_ALIGN_PARAGRAPH.LEFT
             set_font(p.add_run(str(val)), 8)
+    avail = 3.25
     if widths:
-        for r in t.rows:
-            for i, w in enumerate(widths):
-                r.cells[i].width = Inches(w)
+        total = float(sum(widths))
+        widths = [w * avail / total for w in widths]
+    else:
+        widths = [avail / len(headers)] * len(headers)
+    # Fixed total width and grid columns, otherwise the table exceeds the IEEE column.
+    avail_twips = str(int(avail * 1440))
+    tw = t._tbl.tblPr.find(qn("w:tblW"))
+    if tw is None:
+        tw = OxmlElement("w:tblW")
+        t._tbl.tblPr.append(tw)
+    tw.set(qn("w:w"), avail_twips)
+    tw.set(qn("w:type"), "dxa")
+    for i, w in enumerate(widths):
+        t.columns[i].width = Inches(w)
+    for r in t.rows:
+        for i, w in enumerate(widths):
+            r.cells[i].width = Inches(w)
     doc.add_paragraph().paragraph_format.space_after = Pt(2)
     return t
 
