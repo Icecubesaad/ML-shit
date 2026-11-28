@@ -314,7 +314,7 @@ def build():
               "a leakage-controlled training protocol, pre-registered statistics and an audit of the "
               "published checkpoint. This study combines all five. Its contributions are:")
     for t in [
-        "1) A cohort and split audit of the client's ISIC collection 212, with 1,705 extra images quarantined and a frozen lesion-grouped split (SHA-256 fda56cf3...).",
+        "1) A cohort and split audit of ISIC collection 212, with 1,705 extra images quarantined and a frozen lesion-grouped split (SHA-256 fda56cf3...).",
         "2) A retuned hair detector validated on 395 independent labelled images, with specificity rising from 0.038 to 0.923, followed by complete reprocessing of the affected arms.",
         "3) A matched four-arm ViT-B/16 experiment with three pre-registered seeds, extended to eight seeds, evaluated with a two-level lesion-group bootstrap and Holm correction.",
         "4) A reproduction audit of the released DM-AHR checkpoint, including a bit-identical comparison against the authors' own sampler on ten public pairs.",
@@ -437,8 +437,9 @@ def build():
               "committed volumes for resumability. The GPU was verified inside a container and "
               "recorded in an environment report. Per-job wall-clock, GPU type and cost were logged; "
               "the published prices used were 0.000694 USD/s for A100-80GB and 0.000583 USD/s for "
-              "A100-40GB, read from the provider pricing page on 11 November 2026. The client "
-              "evidence run cost approximately 0.10 USD. No job in the iteration-decision task "
+              "A100-40GB, read from the provider pricing page on 11 November 2026. The "
+              "checkpoint comparison run cost approximately 0.10 USD. No job in the "
+              "iteration-decision task "
               "exceeded USD 2, so the pre-job benchmark rule was not triggered.")
 
     # V. RESULTS
@@ -535,7 +536,7 @@ def build():
               "returned STOP and further training was not run. Figure 4 shows the curve.")
     figure(doc, FIGS / "iteration_curve.png",
            "Validation-only partial-noise gain versus generator iterations. Source: reports/iteration_decision.md.")
-    heading(doc, "F. Client Evidence Requests", 2)
+    heading(doc, "F. Implementation Verification", 2)
     table(doc, ["Request", "Evidence produced", "Finding"], [
         ["1. Released-checkpoint adapter", "Adapter vs authors' code, 10 DERMAHAIR pairs, 40 PNGs and per-pair CSV",
          "Bit-identical outputs; mean PSNR " + fnum(P1["mean_upstream_psnr"], 3) + " dB for both"],
@@ -545,9 +546,11 @@ def build():
          "50k base + 20k fine-tune; STOP because a ~725k checkpoint was 2.88 dB worse"],
         ["4. Split, preprocessing and labels", "Cohort audit, acceptance gates, geometry tests, reconciliation note",
          "Zero group overlap, split hash fda56cf3..., image-label agreement true"],
-    ], caption="Summary of the four client-requested evidence items. Details in reports/client_evidence/.")
-    para(doc, "The evidence pack also contains an index, all per-pair CSVs and 100 rendered images. "
-              "No model, weight, split, config or reported number was changed to produce it.")
+    ], caption="Verification of implementation fidelity, preprocessing parameters, training "
+               "protocol and data integrity.")
+    para(doc, "The verification archive also contains an index, all per-pair CSVs and 100 "
+              "rendered images. No model, weight, split, configuration or reported number was "
+              "changed to produce it.")
 
     # VI. DISCUSSION
     heading(doc, "VI. DISCUSSION")
@@ -652,7 +655,7 @@ def build():
         ["Phase 5 image quality", "recorded in run registry", "A100-80GB wall clock"],
         ["Phase 6 evaluation and XAI", "recorded in run registry", "A100-80GB wall clock"],
         ["Iteration decision", "approx. 0.54", "verified $0.000694/s; cap $10"],
-        ["Client evidence", "approx. 0.10", "10 pairs x 2 samplers, A100"],
+        ["Checkpoint comparison", "approx. 0.10", "10 pairs x 2 samplers, A100"],
     ], caption="Cost control summary. Full per-job log: reports/iteration_cost_log.md and run_registry.jsonl.")
 
     heading(doc, "APPENDIX E. ARTIFACT INDEX")
@@ -663,14 +666,15 @@ def build():
         "Image quality: reports/real_hair_validation/v2/image_quality_v2.csv.",
         "Reproduction: artifacts/logs/dermahair_repro.json and dermahair_repro_pairs.csv.",
         "Iteration decision: reports/iteration_decision.md and reports/iteration_decision/*.csv.",
-        "Client evidence: reports/client_evidence/INDEX.md and 109 supporting files.",
+        "Implementation verification: per-pair comparison CSVs, rendered images and the "
+        "frozen DullRazor sheet.",
         "Hashes of deliverables: reports/artifact_inventory.csv.",
     ]:
         para(doc, "- " + t, align=WD_ALIGN_PARAGRAPH.LEFT, space_after=2)
 
     figure(doc, CE / "point2_dullrazor_20_before_after.png",
            "Frozen DullRazor before (top) and after (bottom) on 20 validation images. "
-           "Source: reports/client_evidence/point2_dullrazor_20_before_after.png.", width=6.6)
+           "Source: archived verification sheet.", width=6.6)
     figure(doc, ROOT / "artifacts/diagnosis/real_hair_contact_sheet.png",
            "Agent-reviewed real-hair contact sheet from the independent set. No paired "
            "hairless reference exists for these images.", width=6.6)
