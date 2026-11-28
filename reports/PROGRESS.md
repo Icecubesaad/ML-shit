@@ -348,3 +348,11 @@ See decision log D30. The fixed trainer was tested on validation pairs only; the
 - Point 2: 20 HAM10000 validation images with X1 lesion masks, frozen retuned detector (kernel 11, blackhat 24, tophat 24, min_area 40, dilate 3x3 x2) + frozen DullRazor (telea radius 3, mask_dilate 3x3 x1). 20-panel before/after sheet, 60 PNGs, lesion-change CSV. Mean lesion pixels changed >10/255 = 4.4%, mean change = 1.36/255. Agent visually reviewed the sheet: lesions preserved, hair removed where present.
 - Point 3 and 4: written evidence notes point3_training_iterations.md and point4_split_and_labels.md using existing files.
 - All 110 evidence files added to the deliverable ZIP (now 180 files, integrity OK). numbers_audit.md now 44/44 checks pass including the two new evidence summaries.
+
+## 2026-11-28 - Full IEEE-style research paper generated
+
+- Used the research-paper-writer skill (npx skills use ... --skill research-paper-writer); read SKILL.md, writing_style_guide.md and ieee_formatting_specs.md in full from its supporting directory before writing. Followed IEEE two-column A4 layout, Times New Roman 10pt, numbered sections, numbered citations, 24 references, tables/figures with captions, formal third-person voice.
+- Built artifacts/reports/Full_Research_Paper.docx from verified artifacts via scripts/94_build_full_paper.py: 8 tables, 5 figures, 24 references, all sections including explicit client-evidence subsection and artifact appendix. Every quantitative claim read from a CSV/JSON; negative results reported as findings.
+- Rendered PDF with LibreOffice on Modal (modal_render_paper.py): 6 pages, 432,576 bytes. Visually inspected page 1 (artifacts/reports/full_paper_page1.png): title, full-width abstract, correct two-column body, citations.
+- Added both files to the full deliverable ZIP under research_paper/ (182 files, integrity OK).
+- Author names and affiliation left as Anonymous / withheld rather than invented.

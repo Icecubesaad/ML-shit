@@ -76,6 +76,9 @@ def main() -> None:
     # 4. Research paper
     copy(ROOT / "artifacts/reports/Research_Paper.docx", STAGE / "research_paper/Research_Paper.docx")
     copy(ROOT / "artifacts/reports/Research_Paper.pdf", STAGE / "research_paper/Research_Paper.pdf")
+    # Full IEEE-style paper produced with the research-paper-writer skill.
+    copy(ROOT / "artifacts/reports/Full_Research_Paper.docx", STAGE / "research_paper/Full_Research_Paper.docx")
+    copy(ROOT / "artifacts/reports/Full_Research_Paper.pdf", STAGE / "research_paper/Full_Research_Paper.pdf")
 
     # 5. Figures (v2 first, archived ones clearly named)
     for p in sorted((ROOT / "artifacts/figures").glob("v2_*.png")):
@@ -101,7 +104,8 @@ client_evidence/ Direct answers to the client's four points: adapter vs the auth
                 original code on 10 DERMAHAIR pairs (pixel-identical outputs), 20 DullRazor
                 before/after images with the frozen kernel and threshold values, the
                 training-iteration decision, and the split/label audit.
-research_paper/ Research_Paper.docx and Research_Paper.pdf.
+research_paper/ Research_Paper.docx/.pdf and the full IEEE-style Full_Research_Paper.docx/.pdf
+                (complete paper: all sections, 8 tables, 5 figures, 24 references).
 figures/v2/     Figures generated from the audited v2 tables.
 figures/archived_original_run/  Figures from the original run, retained for provenance
                 and SUPERSEDED where they describe hair conditions.
