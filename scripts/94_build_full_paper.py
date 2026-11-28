@@ -45,7 +45,7 @@ L1 = pd.read_csv(LOGS / "iteration_l1_history.csv")
 D1 = json.loads((LOGS / "dmahr_train.json").read_text())
 D2 = json.loads((LOGS / "dmahr_v2_train.json").read_text())
 
-ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII"]
+ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"]
 TBL = 0
 FIG = 0
 
@@ -578,7 +578,8 @@ def build():
         "Lesion masks are single-rater, FCN-initialised and dermatologist-corrected, not expert-traced.",
         "The released checkpoint's training provenance is unknown and may overlap public evaluation pairs.",
         "The 56.3k continuation and the first defective generator checkpoints are absent; those historical numbers cannot be regenerated here.",
-        "HAM10000 is CC BY-NC 4.0, and the DM-AHR repository has conflicting README and LICENSE terms; commercial use is unresolved.",
+        "HAM10000 is CC BY-NC 4.0, and the DM-AHR repository README states CC BY-NC 4.0 while its "
+        "LICENSE file states Apache-2.0; commercial use is unresolved.",
     ]:
         para(doc, "- " + t, align=WD_ALIGN_PARAGRAPH.LEFT, space_after=2)
     para(doc, "This is a research prototype. It is not clinically validated and is not intended for "
