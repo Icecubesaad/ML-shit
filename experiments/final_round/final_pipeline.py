@@ -85,11 +85,12 @@ def w2_tune() -> dict:
     for tau, dil in itertools.product((8, 16, 24, 32), (0, 1)):
         same, mf, lesion_changed = [], [], []
         for iid, O, F, M, L in grid_rows:
-            fls = F.shape[0]
+            fls = 128
+            Fs = np.asarray(Image.fromarray(F).resize((fls, fls), Image.Resampling.BICUBIC))
             Ms = cv2.resize((M > 127).astype(np.uint8), (fls, fls),
                             interpolation=cv2.INTER_NEAREST)
             outp, info = pasteback(np.asarray(Image.fromarray(O).resize((fls, fls),
-                                   Image.Resampling.BICUBIC)), F, tau=tau, dilate=dil,
+                                   Image.Resampling.BICUBIC)), Fs, tau=tau, dilate=dil,
                                    det_mask=Ms, refine_dilate=1)
             mf.append(info["mask_fraction"])
             # fidelity proxy: share of original pixels unchanged in the fill domain
