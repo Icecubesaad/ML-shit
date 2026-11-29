@@ -1,0 +1,123 @@
+{
+  "detector": {
+    "n_pos": 172,
+    "n_neg": 26,
+    "sens": 0.569767,
+    "sens_k": 98,
+    "sens_ci": [
+      0.49504680907437226,
+      0.6414396651160355
+    ],
+    "spec": 0.923077,
+    "spec_k": 24,
+    "spec_ci": [
+      0.7585805251948495,
+      0.9786453608166245
+    ]
+  },
+  "A_drift": {
+    "v2_3seed_full": 0.750845743457322,
+    "v2_8seed_full": 0.7440171303475754,
+    "v1_8seed_full": 0.741,
+    "v1_8seed_sd": 0.024,
+    "note": "v1 and v2 8-seed A use the same original images and recipe; the difference is seed-set/point-estimate drift within the reported SD. v2 3-seed A used retrained A/123 and A/2026 checkpoints."
+  },
+  "astar_rows": [
+    {
+      "set": "3seed",
+      "subset": "full",
+      "comparison": "A-Astar",
+      "difference": 0.0109307249581999,
+      "ci_low": -0.0208672567528305,
+      "ci_high": 0.0428355366482628,
+      "p_raw": 0.473952604739526,
+      "p_holm": 0.473952604739526
+    },
+    {
+      "set": "3seed",
+      "subset": "full",
+      "comparison": "Cv2-Astar",
+      "difference": -0.0187227772727233,
+      "ci_low": -0.052329020791985,
+      "ci_high": 0.0122316362892659,
+      "p_raw": 0.2321767823217678,
+      "p_holm": 0.4643535646435356
+    },
+    {
+      "set": "3seed",
+      "subset": "hair_present",
+      "comparison": "A-Astar",
+      "difference": 0.0365663909768425,
+      "ci_low": -0.0798025048401657,
+      "ci_high": 0.1396829537925454,
+      "p_raw": 0.482951704829517,
+      "p_holm": 0.482951704829517
+    },
+    {
+      "set": "3seed",
+      "subset": "hair_present",
+      "comparison": "Cv2-Astar",
+      "difference": -0.0880856053114335,
+      "ci_low": -0.1992253025833352,
+      "ci_high": 0.0213285012852801,
+      "p_raw": 0.1097890210978902,
+      "p_holm": 0.2195780421957804
+    },
+    {
+      "set": "8seed",
+      "subset": "full",
+      "comparison": "A-Astar",
+      "difference": 0.0057587654566116,
+      "ci_low": -0.0266298407367942,
+      "ci_high": 0.0380404245504113,
+      "p_raw": 0.7239276072392761,
+      "p_holm": 0.7239276072392761
+    },
+    {
+      "set": "8seed",
+      "subset": "full",
+      "comparison": "Cv2-Astar",
+      "difference": -0.0155041508155751,
+      "ci_low": -0.0432044990323003,
+      "ci_high": 0.0102176639707847,
+      "p_raw": 0.237976202379762,
+      "p_holm": 0.475952404759524
+    },
+    {
+      "set": "8seed",
+      "subset": "hair_present",
+      "comparison": "A-Astar",
+      "difference": 0.0537914370284768,
+      "ci_low": -0.0363143299014508,
+      "ci_high": 0.1336675388268123,
+      "p_raw": 0.2301769823017698,
+      "p_holm": 0.2547745225477452
+    },
+    {
+      "set": "8seed",
+      "subset": "hair_present",
+      "comparison": "Cv2-Astar",
+      "difference": -0.0727595148573234,
+      "ci_low": -0.1703163972185256,
+      "ci_high": 0.01914349854959,
+      "p_raw": 0.1273872612738726,
+      "p_holm": 0.2547745225477452
+    }
+  ],
+  "gates": {
+    "a": "PASS (val L1 still falling, last-10k slope -0.036/1k; caveat best at 13k, last-5k rising)",
+    "b": "FAIL (no doubling pair with per-pair CI; released minus 50k = -2.877 dB, CI -3.295 to -2.466)",
+    "c": "NOT RUN (STOP already triggered)",
+    "d": "NOT RUN (STOP already triggered)",
+    "verdict": "STOP"
+  },
+  "old_detector": {
+    "spec": 0.038,
+    "n_neg": 52,
+    "k": 2,
+    "ci": [
+      0.010611488322077554,
+      0.12981428744365978
+    ]
+  }
+}
