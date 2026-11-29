@@ -62,7 +62,7 @@ def w2_tune() -> dict:
     # Fidelity proxies on validation sources: fraction of original pixels preserved, mask size,
     # and lesion-mask pixel change. No test data is read here.
     splits = pd.read_csv("/vol/data/manifests_v2/splits.csv")
-    val_ids = splits[splits["split"] == "val"]["image_id"].tolist()
+    val_ids = splits[splits["split"] == "val"]["image_id"].tolist()[:120]
     masks = pd.read_csv("/vol/data/manifests/mask_manifest_x1.csv")
     masks = masks[masks["split"] == "val"]
     lesion_of = dict(zip(masks["image_id"], masks["mask_path"]))
