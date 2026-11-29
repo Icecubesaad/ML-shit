@@ -49,10 +49,10 @@ def xai_run(split: str, n: int) -> dict:
     from dm_ahr_vit.config import CLASSES, load_config
     from dm_ahr_vit.data.dataset import ArmDataset, build_transforms
     from dm_ahr_vit.data.masks import resolve
-    from dm_ahr_vit.paths import isic_images_dir, manifest_dir
+    from dm_ahr_vit.paths import isic_images_dir
     from dm_ahr_vit.vit.model import build_model, load_checkpoint
     from dm_ahr_vit.xai.batched import MultiLayerGradCAM, attention_rollout_batch
-    from dm_ahr_vit.xai.geometry import mask_to_model_frame, shift_zero_fill
+    from dm_ahr_vit.xai.geometry import mask_to_model_frame
 
     v.reload(); nv.reload()
     out = Path(OUT); out.mkdir(parents=True, exist_ok=True)
