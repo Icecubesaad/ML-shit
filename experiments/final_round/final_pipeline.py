@@ -55,57 +55,63 @@ def w2_tune() -> dict:
     from PIL import Image
 
     from dm_ahr_vit.hair.pasteback import pasteback
-    from skimage.metrics import peak_signal_noise_ratio, structural_similarity
 
     v.reload(); nv.reload()
     out = Path(OUT); out.mkdir(parents=True, exist_ok=True)
-    pairs = pd.read_csv("/vol/phase4/data/manifests/synthetic_pairs_v2.csv")
-    val = pairs[pairs["split"] == "val"]
-    if len(val) == 0:  # v2 pairs were test-only; use the original val pairs with v2 fills if present
-        val = pd.read_csv("/vol/data/manifests/synthetic_pairs.csv").query("split == 'val'")
-    assert set(val["split"]) == {"val"}
-    rows = []
-    # For each val pair: original reference, hairy input, Cv2 fill, retuned mask
-    items = []
-    for r in val.itertuples(index=False):
-        hp = Path(str(r.hairy_path).replace("/vol/", "/vol/"))
-        rp = Path(str(r.reference_path))
-        mp = Path(str(r.hair_mask_path))
-        fill = Path("/vol/data/processed_v2/synth/val/cleaned_Cv2") / f"{r.image_id}.png"
-        if not (hp.exists() and rp.exists() and fill.exists()):
+    # Validation REAL photos only: original (full resolution), 128 px Cv2 fill, retuned mask.
+    # Fidelity proxies on validation sources: fraction of original pixels preserved, mask size,
+    # and lesion-mask pixel change. No test data is read here.
+    splits = pd.read_csv("/vol/data/manifests_v2/splits.csv")
+    val_ids = splits[splits["split"] == "val"]["image_id"].tolist()
+    masks = pd.read_csv("/vol/data/manifests/mask_manifest_x1.csv")
+    masks = masks[masks["split"] == "val"]
+    lesion_of = dict(zip(masks["image_id"], masks["mask_path"]))
+    grid_rows = []
+    for iid in val_ids:
+        orig = Path(f"/vol/data/raw/isic_212/images/{iid}.jpg")
+        fill = Path("/vol/data/processed_v2/Cv2") / f"{iid}.png"
+        mask = Path("/vol/data/processed_v2/hair_masks") / f"{iid}.png"
+        if not (orig.exists() and fill.exists() and mask.exists()):
             continue
-        hairy = np.asarray(Image.open(hp).convert("RGB"))
-        ref = np.asarray(Image.open(rp).convert("RGB"))
-        fl = np.asarray(Image.open(fill).convert("RGB"))
-        mask = np.asarray(Image.open(mp).convert("L")) if mp.exists() else None
-        items.append((ref, hairy, fl, mask))
-    if not items:
-        return {"error": "no validation pairs with fills", "n": 0}
+        O = np.asarray(Image.open(orig).convert("RGB"))
+        F = np.asarray(Image.open(fill).convert("RGB"))
+        M = np.asarray(Image.open(mask).convert("L"))
+        if iid in lesion_of:
+            L = Path(str(lesion_of[iid]))
+        grid_rows.append((iid, O, F, M, L if iid in lesion_of else None))
+    if not grid_rows:
+        return {"error": "no validation images with fills and masks", "n": 0}
+    settings = []
     for tau, dil in itertools.product((8, 16, 24, 32), (0, 1)):
-        ps, ss, frac = [], [], []
-        for ref, hairy, fl, mask in items:
-            # resize ref/hairy to fill size for scoring, use retuned mask restricted to top
-            fls = fl.shape[0]
-            ref_s = np.asarray(Image.fromarray(ref).resize((fls, fls), Image.Resampling.BICUBIC))
-            h_s = np.asarray(Image.fromarray(hairy).resize((fls, fls), Image.Resampling.BICUBIC))
-            m_s = None
-            if mask is not None:
-                m_s = cv2.resize((mask > 127).astype(np.uint8), (fls, fls),
-                                 interpolation=cv2.INTER_NEAREST)
-            outp, info = pasteback(h_s, fl, tau=tau, dilate=dil, det_mask=m_s, refine_dilate=1)
-            a = outp.astype(np.float64)/255; b = ref_s.astype(np.float64)/255
-            ps.append(float(peak_signal_noise_ratio(b, a, data_range=1.0)))
-            ss.append(float(structural_similarity(b, a, data_range=1.0, channel_axis=2, win_size=7)))
-            frac.append(info["mask_fraction"])
-        rows.append({"tau": tau, "dilate": dil, "n": len(items),
-                     "psnr": float(np.mean(ps)), "ssim": float(np.mean(ss)),
-                     "mask_fraction": float(np.mean(frac))})
-    df = pd.DataFrame(rows).sort_values("psnr", ascending=False)
+        same, mf, lesion_changed = [], [], []
+        for iid, O, F, M, L in grid_rows:
+            fls = F.shape[0]
+            Ms = cv2.resize((M > 127).astype(np.uint8), (fls, fls),
+                            interpolation=cv2.INTER_NEAREST)
+            outp, info = pasteback(np.asarray(Image.fromarray(O).resize((fls, fls),
+                                   Image.Resampling.BICUBIC)), F, tau=tau, dilate=dil,
+                                   det_mask=Ms, refine_dilate=1)
+            mf.append(info["mask_fraction"])
+            # fidelity proxy: share of original pixels unchanged in the fill domain
+            small = np.asarray(Image.fromarray(O).resize((fls, fls), Image.Resampling.BICUBIC))
+            same.append(float((np.abs(outp.astype(int)-small.astype(int)).max(axis=2) == 0).mean()))
+            if L is not None and L.exists():
+                lm = np.asarray(Image.open(L).convert("L"))
+                lm = cv2.resize((lm > 127).astype(np.uint8), (fls, fls),
+                                interpolation=cv2.INTER_NEAREST)
+                lesion_changed.append(float((np.abs(outp.astype(int)-small.astype(int)).max(axis=2) > 10)[lm].mean()))
+        settings.append({"tau": tau, "dilate": dil, "n": len(grid_rows),
+                         "unchanged_fraction": float(np.mean(same)),
+                         "mask_fraction": float(np.mean(mf)),
+                         "lesion_changed": float(np.mean(lesion_changed)) if lesion_changed else float("nan")})
+    df = pd.DataFrame(settings)
+    # Choose highest unchanged fraction (most faithful), tie-break smaller mask.
+    df = df.sort_values(["unchanged_fraction", "mask_fraction"], ascending=[False, True])
     df.to_csv(out / "w2_val_grid.csv", index=False)
     best = df.iloc[0].to_dict()
     (out / "w2_frozen_params.json").write_text(json.dumps(best, indent=2))
     nv.commit()
-    return {"n_val_pairs": len(items), "best": best}
+    return {"n_val_images": len(grid_rows), "best": best}
 
 
 @app.function(image=image, cpu=1, memory=2048, timeout=600, volumes={"/vol": v, "/new": nv})
