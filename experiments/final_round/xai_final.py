@@ -85,7 +85,8 @@ def xai_run(split: str, n: int) -> dict:
             pred = int(logits.argmax(1))
             with MultiLayerGradCAM(model) as cam:
                 grids, _ = cam(x)
-            cam_last = grids["last_ln1"][0].cpu().numpy()
+            v0 = grids["last_ln1"][0]
+            cam_last = v0.cpu().numpy() if hasattr(v0, "cpu") else np.asarray(v0)
             roll = attention_rollout_batch(model, x)[0]
             import cv2
             cam_up = cv2.resize(cam_last, (size, size), interpolation=cv2.INTER_CUBIC)
