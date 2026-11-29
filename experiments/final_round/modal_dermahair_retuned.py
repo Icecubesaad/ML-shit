@@ -26,7 +26,7 @@ image = (
 def run() -> dict:
     import json
     from pathlib import Path
-    import cv2, numpy as np, pandas as pd, torch
+    import cv2, numpy as np, pandas as pd
     from PIL import Image
     from skimage.metrics import peak_signal_noise_ratio, structural_similarity
 
@@ -38,7 +38,6 @@ def run() -> dict:
     import core.metrics as Metrics
 
     dc = load_config("configs/dullrazor.json")
-    sc = load_config("configs/hair_screen.json")  # retuned values live in the v2 JSON below
     retuned = json.loads(Path("/new/reports/real_hair_validation/detector_retune.json").read_text())["config"]
 
     def kernel(length, angle):
@@ -74,6 +73,9 @@ def run() -> dict:
     for p,q in pairs:
         hairy=np.asarray(Image.open(p).convert("RGB").resize((128,128),Image.Resampling.BICUBIC))
         clean=np.asarray(Image.open(q).convert("RGB").resize((128,128),Image.Resampling.BICUBIC))
+        # Exclude pixel-identical pairs, as in the 704-pair released-checkpoint reproduction.
+        if np.array_equal(hairy, clean):
+            continue
         m=detect(hairy)
         out=apply_dullrazor(hairy,m,dc)
         rows.append({"psnr_up":float(Metrics.calculate_psnr(out,clean)),
