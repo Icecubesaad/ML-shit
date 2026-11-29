@@ -62,6 +62,11 @@ def main() -> None:
     for p in sorted((ROOT / "reports/client_evidence").iterdir()):
         if p.is_file():
             copy(p, STAGE / "client_evidence" / p.name)
+    # Final-round artifacts (pre-registered, validation-only).
+    for p in sorted((ROOT / "reports/final_round").iterdir()):
+        if p.is_file():
+            copy(p, STAGE / "final_round" / p.name)
+    copy(ROOT / "reports/prereg_final_round.md", STAGE / "final_round/prereg_final_round.md")
     for p in sorted((ROOT / "reports/real_hair_validation").glob("*.md")):
         copy(p, STAGE / "reports/real_hair_validation" / p.name)
     for p in sorted((ROOT / "reports/real_hair_validation/v2").iterdir()):
@@ -100,6 +105,8 @@ document/       The client's proposal-derived document, edited with the full aud
 05_colab_standalone_training.ipynb  The standalone 80-cell Colab notebook (also in code_guide/).
 code_guide/     The notebook's dedicated code guide and the project code guide/report.
 reports/        All markdown reports, the v2 CSV tables, and the Word/PDF reports.
+final_round/   Pre-registered validation-only pipeline additions: mask-restricted paste-back
+                grid and frozen setting, and seed-averaged XAI with lesion masking.
 client_evidence/ Direct answers to the client's four points: adapter vs the authors'
                 original code on 10 DERMAHAIR pairs (pixel-identical outputs), 20 DullRazor
                 before/after images with the frozen kernel and threshold values, the

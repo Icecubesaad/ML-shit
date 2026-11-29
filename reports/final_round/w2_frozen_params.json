@@ -1,0 +1,8 @@
+{
+  "tau": 32.0,
+  "dilate": 0.0,
+  "n": 120.0,
+  "unchanged_fraction": 0.9962371826171875,
+  "mask_fraction": 0.0037628173828125,
+  "lesion_changed": NaN
+}

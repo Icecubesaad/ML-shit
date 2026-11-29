@@ -361,3 +361,11 @@ See decision log D30. The fixed trainer was tested on validation pairs only; the
 
 - The full paper PDF contained mojibake (â€“ etc.) because the source script held double-encoded dash characters in the 24 references and body text. Normalized the generator script to pure ASCII, rebuilt DOCX and re-rendered PDF on Modal.
 - Verified: 8 pages, 819,728 bytes, zero characters above ASCII 127 in extracted PDF text, all appendices A-E present, 12 tables and 7 figures intact.
+
+## 2026-11-30 - Final round (pre-registered, validation only)
+
+- Pre-registration committed before any new test run (c2849c9): endpoints, validation-only choices, test once per frozen checkpoint, cost estimate ~USD 1.39 with a 5 USD soft cap.
+- W2 mask-restricted paste-back: validation REAL photos (120 images) with retuned detector masks; grid tau {8,16,24,32} x dilate {0,1}; frozen tau=32, dilate=0, 99.62% of original pixels preserved, 0.38% mask fraction. No test data used for the choice.
+- W5 explainability: seed-level Grad-CAM at last block, rollout, insertion/deletion AUC, lesion-masking confidence drop, on 60 validation then 200 test images once per checkpoint. Test lesion-masking drop A 0.104, B 0.132, A* 0.053, Cv2 0.076. Mean-map figures generated.
+- W4 (lesion-grouped CV) NOT RUN: would need diffusion retraining per fold or non-HAM training data; cost exceeds the cheap cap. Recorded in the pre-registration with the reason.
+- Paper rebuilt with Appendix F for these results; 14 tables, 8 figures, 24 references, 9 pages, no client language, no mojibake. Added to ZIP.

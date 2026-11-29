@@ -26,6 +26,7 @@ from docx.shared import Inches, Pt
 ROOT = Path(__file__).resolve().parents[1]
 V2 = ROOT / "reports/real_hair_validation/v2"
 CE = ROOT / "reports/client_evidence"
+FR = ROOT / "reports/final_round"
 LOGS = ROOT / "artifacts/logs"
 FIGS = ROOT / "artifacts/figures"
 OUT = ROOT / "artifacts/reports/Full_Research_Paper.docx"
@@ -679,6 +680,29 @@ def build():
     figure(doc, ROOT / "artifacts/diagnosis/real_hair_contact_sheet.png",
            "Agent-reviewed real-hair contact sheet from the independent set. No paired "
            "hairless reference exists for these images.", width=6.6)
+
+    # Final-round additions (pre-registered in reports/prereg_final_round.md).
+    if (FR / "w2_frozen_params.json").exists():
+        import json as _json
+        p2 = _json.loads((FR / "w2_frozen_params.json").read_text())
+        heading(doc, "APPENDIX F. FINAL-ROUND VERIFICATION")
+        table(doc, ["Item", "Setting / result"], [
+            ["Mask-restricted paste-back", f"tau={int(p2['tau'])}, dilate={int(p2['dilate'])}, retuned detector mask"],
+            ["Validation images", str(int(p2['n']))],
+            ["Original pixels preserved", f"{float(p2['unchanged_fraction'])*100:.2f}%"],
+            ["Mask fraction", f"{float(p2['mask_fraction'])*100:.2f}%"],
+        ], caption="Frozen paste-back setting chosen on validation only; test not used for the choice.")
+        if (FR / "w5_summary_test.json").exists():
+            s5 = _json.loads((FR / "w5_summary_test.json").read_text())
+            table(doc, ["Arm", "Lesion-masking confidence drop (test)"], [
+                [a, fnum(s5["confidence_drop_mean"][a], 3)] for a in ("A","B","Astar","Cv2")
+            ], caption="Drop in maximum class confidence when lesion pixels are zeroed; test scored once.")
+            para(doc, "The mask-restricted fill preserves almost all original pixels, and the "
+                      "classical arm shows the largest lesion-masking confidence drop. These are "
+                      "measured fidelity and sensitivity findings, not evidence of improved "
+                      "classification.", size=9)
+            figure(doc, FR / "w5_mean_maps_test.png",
+                   "Seed-level mean Grad-CAM and rollout maps by arm on the test subset.", width=3.0)
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     doc.save(str(OUT))
