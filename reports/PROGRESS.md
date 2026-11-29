@@ -369,3 +369,9 @@ See decision log D30. The fixed trainer was tested on validation pairs only; the
 - W5 explainability: seed-level Grad-CAM at last block, rollout, insertion/deletion AUC, lesion-masking confidence drop, on 60 validation then 200 test images once per checkpoint. Test lesion-masking drop A 0.104, B 0.132, A* 0.053, Cv2 0.076. Mean-map figures generated.
 - W4 (lesion-grouped CV) NOT RUN: would need diffusion retraining per fold or non-HAM training data; cost exceeds the cheap cap. Recorded in the pre-registration with the reason.
 - Paper rebuilt with Appendix F for these results; 14 tables, 8 figures, 24 references, 9 pages, no client language, no mojibake. Added to ZIP.
+
+## 2026-11-30 - MDPI-template paper
+
+- Built artifacts/reports/MDPI_Research_Paper.docx/.pdf following the attached MDPI template: A4 single column, Palatino, citation header, Article line, two-line title, author/affiliation block, numbered abstract, Keywords, numbered sections, MDPI References, and back-matter (Author Contributions, Funding, IRB, Data Availability, Conflicts of Interest).
+- All quantitative content read from verified artifacts; same null/negative findings. 8 pages, 9 tables, 5 figures, 24 references. Normalized source to ASCII to remove mojibake; verified PDF has zero non-ASCII characters. Visually inspected page 1.
+- Added both files to the deliverable ZIP under research_paper/.

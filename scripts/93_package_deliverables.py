@@ -84,6 +84,9 @@ def main() -> None:
     # Full IEEE-style paper produced with the research-paper-writer skill.
     copy(ROOT / "artifacts/reports/Full_Research_Paper.docx", STAGE / "research_paper/Full_Research_Paper.docx")
     copy(ROOT / "artifacts/reports/Full_Research_Paper.pdf", STAGE / "research_paper/Full_Research_Paper.pdf")
+    # MDPI-template version following the attached paper template.
+    copy(ROOT / "artifacts/reports/MDPI_Research_Paper.docx", STAGE / "research_paper/MDPI_Research_Paper.docx")
+    copy(ROOT / "artifacts/reports/MDPI_Research_Paper.pdf", STAGE / "research_paper/MDPI_Research_Paper.pdf")
 
     # 5. Figures (v2 first, archived ones clearly named)
     for p in sorted((ROOT / "artifacts/figures").glob("v2_*.png")):
