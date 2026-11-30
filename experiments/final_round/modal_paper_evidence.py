@@ -12,7 +12,7 @@ image = (
     modal.Image.debian_slim(python_version="3.11")
     .apt_install("libgl1", "libglib2.0-0")
     .pip_install("torch==2.5.1","torchvision==0.20.1","numpy==1.26.4","pandas==2.2.3",
-                 "pillow==11.0.0","opencv-python-headless==4.10.0.84","scikit-image==0.24.0")
+                 "pillow==11.0.0","opencv-python-headless==4.10.0.84","scikit-image==0.24.0","tqdm==4.67.1")
     .env({"PYTHONPATH":"/root/proj/src","PYTHONUNBUFFERED":"1",
           "DATA_ROOT":"/vol/data","ARTIFACT_ROOT":"/vol/artifacts"})
     .add_local_dir("src","/root/proj/src")
