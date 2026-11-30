@@ -25,3 +25,23 @@
 5. LPIPS is available in the artifacts for the released checkpoint and DullRazor paired sets, but not for the newly matched Cv2 recomputation; the paper does not claim an LPIPS value for that row.
 6. Page 14 contains only the final paired-bootstrap table. It is not clipped, but the page is sparse; moving it would require shrinking Figure 8 and was not done to preserve legibility.
 7. The paper's licence caveat (HAM10000 CC BY-NC 4.0; DM-AHR README versus LICENSE conflict) and the research-prototype statement remain, as required by project rules.
+
+## Second-round fixes (new)
+
+- Abstract missing "and" before the Cv2 value: fixed and verified in PDF text.
+- "pre-registered" replaced by "pre-specified (committed before the run)" at all 10 occurrences in the generator (0 remaining in PDF).
+- VI.C fragment "The released iteration-curve evidence.": replaced by an explicit statement that the released-checkpoint comparison is contextual only.
+- Grad-CAM border: pre-specified per-image diagnosis ran on validation only. The cause criterion was not met (5/12 edge-dominated, 0/12 token outliers, 4/12 artefact-token support, 7/12 lower ratio for the alternative layer), so primary Grad-CAM is called uninterpretable and excluded from H3 in abstract, XAI results and discussion.
+- Table IX: random-patch baseline stated as geometry-matched under model_frame_v2 with per-arm values read from the artifact.
+- Figures 6 and 7 are now cited in Methods III.E and III.C; Fig. 6 was rebuilt from 20 hair-flagged validation images sampled with seed 20261130 from 111 hair-present rows.
+- Table XV duplicate row removed; priced total explicitly a lower bound ($9.16; 3.59 unpriced GPU-hours).
+- Table XIX Holm p shown as <0.0004 (bootstrap floor 2/5001).
+- Overlap between synthetic-pair photographs and hair-present test images stated: 16 of 109 hair-present test images (also 8.00% of the 200 synthetic photographs).
+- [9] full text checked: DullRazor blurring claim supported. The dermatologist-level sentence now cites [6] only for that claim, with [7]/[8] limited to ISIC challenges; [21] ISIC Archive checked live and cited in text.
+- Added `scripts/check_paper_gates.py` with stale-phrase and cross-reference gates; both PASS.
+
+### Still unresolved (disclosed)
+
+- External-validation n discrepancy (379 done / 16 skipped in the primary log versus 395 rows per method; report text says 500) remains; the paper reports n=395 from the summary files.
+- 18 of 24 references still not re-verified against publisher metadata; no DOI invented.
+- Page 14 remains sparse (final table only); retained for figure legibility.

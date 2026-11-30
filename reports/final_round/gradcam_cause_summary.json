@@ -1,0 +1,16 @@
+{
+  "n": 12,
+  "checkpoint_sha256": "33d93a7ff75343feb24f46014d9c562fa9b6e6598a22098bff80a0beea4b6497",
+  "top_fraction": 0.2,
+  "edge_ring_px": 24,
+  "edge_dominated_ln1": 5,
+  "edge_dominated_patch": 4,
+  "token_norm_outliers": 0,
+  "artefact_supported": 4,
+  "alt_less_edge": 7,
+  "mean_edge_share_ln1": 0.44175302929741506,
+  "mean_edge_share_patch": 0.45002091111454545,
+  "mean_edge_share_after_zero": 0.0550850272352863,
+  "mean_recall_delta": -0.015399014236358996,
+  "cause_criterion_met": false
+}

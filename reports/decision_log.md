@@ -624,3 +624,10 @@ Authority order applied: `AGENTS.md` > `docs/ACCEPTANCE_CRITERIA.md` > `docs/DEV
 
 - The volume holds only `A_seed42`; `A_seed123` and `A_seed2026` are absent (verified with `modal volume ls`). A is data-identical to the original run (original ISIC JPEGs, unchanged frozen split), so dropping seeds or reusing other arms' checkpoints would break the matched-arm design.
 - Decision: retrain A/123 and A/2026 with the unchanged `scripts/06_train_vit.py` recipe into `/vol/phase4/artifacts/checkpoints/vit/`, then evaluate all four arms (A, B, Astar, Cv2) at seeds 42/123/2026. This replaces lost artifacts with like-for-like ones; no result is fabricated and no split/config changes.
+
+## D39 - Final publication fixes (validation-only; no model changes)
+
+- Grad-CAM border: pre-specification committed in reports/gradcam_border_prespec.md before the new inference job. Per-image diagnostics on 12 validation images gave 5/12 edge-dominated primary maps, 0/12 token-norm outliers, 4/12 artefact-token support and 7/12 lower edge ratio for the alternative layer. The >=6/12 cause criterion was not met, so no cause is claimed; primary Grad-CAM is called uninterpretable for lesion localisation and excluded from H3. Evidence: reports/final_round/gradcam_cause_per_image.csv and gradcam_cause_summary.json.
+- Figure 6 rebuilt from 20 hair-present validation images sampled with seed 20261130 from 111 eligible rows; selection in reports/final_round/fig6_selection.csv. No test image used.
+- References: Abbas et al. 2011 full text downloaded from the author page; the DullRazor blurring and colour-bleeding claim is explicit, so the comparative-methodological description is supported. [7] is the 2019 arXiv ISIC challenge report and [8] the 2018 ISBI challenge paper; the dermatologist-level claim is attributed only to [6]. Reference [21] ISIC Archive was reachable on 1 December 2026 and is now cited in Related Work A.
+- Two new gates added in scripts/check_paper_gates.py (stale phrases, cross-references); both pass on the final PDF.

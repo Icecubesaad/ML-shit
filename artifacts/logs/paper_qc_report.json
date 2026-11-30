@@ -3,7 +3,7 @@
   "page_text": [
     {
       "page": 1,
-      "chars": 4518,
+      "chars": 4480,
       "tables": [],
       "figures": [],
       "headings": [
@@ -12,7 +12,7 @@
     },
     {
       "page": 2,
-      "chars": 4801,
+      "chars": 4947,
       "tables": [
         "I",
         "II"
@@ -25,7 +25,7 @@
     },
     {
       "page": 3,
-      "chars": 5330,
+      "chars": 5365,
       "tables": [
         "III"
       ],
@@ -36,10 +36,9 @@
     },
     {
       "page": 4,
-      "chars": 5299,
+      "chars": 5260,
       "tables": [
-        "IV",
-        "V"
+        "IV"
       ],
       "figures": [],
       "headings": [
@@ -49,26 +48,26 @@
     },
     {
       "page": 5,
-      "chars": 3139,
+      "chars": 3349,
       "tables": [
+        "V",
         "VI",
         "VII",
         "VIII"
       ],
       "figures": [
-        "2",
-        "3"
+        "2"
       ],
       "headings": []
     },
     {
       "page": 6,
-      "chars": 4101,
+      "chars": 3947,
       "tables": [
-        "IX",
-        "X"
+        "IX"
       ],
       "figures": [
+        "3",
         "4",
         "5"
       ],
@@ -76,8 +75,10 @@
     },
     {
       "page": 7,
-      "chars": 5289,
-      "tables": [],
+      "chars": 5417,
+      "tables": [
+        "X"
+      ],
       "figures": [],
       "headings": [
         "VI. DISCUSSION",
@@ -86,44 +87,42 @@
     },
     {
       "page": 8,
-      "chars": 4510,
-      "tables": [
-        "XI"
-      ],
+      "chars": 4843,
+      "tables": [],
       "figures": [],
-      "headings": [
-        "APPENDIX A. PER-CLASS CLASSIFICATION METRICS"
-      ]
+      "headings": []
     },
     {
       "page": 9,
-      "chars": 2732,
+      "chars": 3071,
       "tables": [
+        "XI",
         "XII",
-        "XIII",
-        "XIV"
+        "XIII"
       ],
       "figures": [],
       "headings": [
-        "APPENDIX B. EIGHT-SEED COMPARISONS",
-        "APPENDIX C. PAIRED IMAGE-QUALITY CONTRASTS"
+        "APPENDIX A. PER-CLASS CLASSIFICATION METRICS",
+        "APPENDIX B. EIGHT-SEED COMPARISONS"
       ]
     },
     {
       "page": 10,
-      "chars": 1809,
+      "chars": 2323,
       "tables": [
+        "XIV",
         "XV"
       ],
       "figures": [],
       "headings": [
+        "APPENDIX C. PAIRED IMAGE-QUALITY CONTRASTS",
         "APPENDIX D. COST SUMMARY",
         "APPENDIX E. ARTIFACT INDEX"
       ]
     },
     {
       "page": 11,
-      "chars": 296,
+      "chars": 368,
       "tables": [],
       "figures": [
         "6"
@@ -132,7 +131,7 @@
     },
     {
       "page": 12,
-      "chars": 1764,
+      "chars": 1790,
       "tables": [
         "XVI",
         "XVII"
@@ -159,7 +158,7 @@
     },
     {
       "page": 14,
-      "chars": 676,
+      "chars": 682,
       "tables": [
         "XIX"
       ],
@@ -170,18 +169,29 @@
   "issues": [],
   "checks": {
     "stop_reason_table": true,
-    "no_725k_stop": false,
+    "no_725k_stop": true,
     "h1_mixed": true,
     "h2_underpowered": true,
     "h3_inconclusive": true,
     "random_patch": true,
-    "no_at_or_below_chance": false,
+    "no_at_or_below_chance": true,
     "matched_704": true,
     "detector_402": true,
     "external_appendix": true,
     "pasteback_gate": true,
     "cost_hours": true,
     "abbas_methodological": true,
-    "no_clinical_eval_abbas": false
+    "no_clinical_eval_abbas": true,
+    "derma_and_cv2": true,
+    "no_pre_registered": true,
+    "contextual_only": true,
+    "figure6_cited": true,
+    "figure7_cited": true,
+    "synthetic_overlap": true,
+    "geometry_matched": true,
+    "gradcam_uninterpretable": true,
+    "holm_floor": true,
+    "lower_bound": true,
+    "reference21": true
   }
 }

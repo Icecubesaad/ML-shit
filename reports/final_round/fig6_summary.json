@@ -1,0 +1,30 @@
+{
+  "n": 20,
+  "selection_seed": 20261130,
+  "pool_hair_present_val": 111,
+  "image_ids": [
+    "ISIC_0024368",
+    "ISIC_0026287",
+    "ISIC_0027278",
+    "ISIC_0027372",
+    "ISIC_0027791",
+    "ISIC_0028052",
+    "ISIC_0028083",
+    "ISIC_0028275",
+    "ISIC_0028351",
+    "ISIC_0028583",
+    "ISIC_0028700",
+    "ISIC_0029436",
+    "ISIC_0029658",
+    "ISIC_0029676",
+    "ISIC_0030767",
+    "ISIC_0030824",
+    "ISIC_0030947",
+    "ISIC_0031444",
+    "ISIC_0031767",
+    "ISIC_0033539"
+  ],
+  "dullrazor_config_sha256": "084f55b7b1847be0abb8c75c128184e0a66a08efe1c26175e06622298a26e6ec",
+  "detector_config_sha256": "9b2226e2910955b94fbe2f6a3dbc045041631d51080541902fa1270c8f3f648d",
+  "figure": "/new/reports/client_evidence/fig6_dullrazor_hairflagged_20.png"
+}

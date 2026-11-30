@@ -12,7 +12,7 @@ doc = fitz.open(PDF)
 report = {"pages": doc.page_count, "page_text": [], "issues": []}
 
 checks = {
-    "stop_reason_table": r"STOP because pre-registered gate \(b\) failed",
+    "stop_reason_table": r"STOP because pre-specified \(committed before the run\) gate \(b\) failed",
     "no_725k_stop": r"STOP because a ~725k",
     "h1_mixed": r"H1 is (mixed|benchmark-dependent)",
     "h2_underpowered": r"H2 (is|remains) inconclusive and underpowered",
@@ -22,13 +22,28 @@ checks = {
     "matched_704": r"same 704 DERMAHAIR image IDs",
     "detector_402": r"train 402/7011",
     "external_appendix": r"APPENDIX G\. EXPLORATORY EXTERNAL REAL-HAIR",
-    "pasteback_gate": r"failed its pre-registered validation gates",
+    "pasteback_gate": r"failed its pre-specified \(committed before the run\) validation gates",
     "cost_hours": r"GPU-h",
     "abbas_methodological": r"comparative methodological study",
     "no_clinical_eval_abbas": r"A clinical evaluation of DullRazor",
+    "derma_and_cv2": r"dB for retuned DullRazor and 25\.34 dB for our Cv2",
+    "no_pre_registered": r"pre-registered",
+    "contextual_only": r"released-checkpoint comparison is contextual only",
+    "figure6_cited": r"Figure 6 shows before/after examples",
+    "figure7_cited": r"Figure 7 shows detector overlays",
+    "synthetic_overlap": r"16 were also among the 109-image hair-present",
+    "geometry_matched": r"geometry-matched to the v2 arm scores",
+    "gradcam_uninterpretable": r"Primary Grad-CAM is treated as uninterpretable",
+    "holm_floor": r"<0\.0004",
+    "lower_bound": r"this is a lower bound, not an invoice amount",
+    "reference21": r"Archive \[21\]",
 }
 all_text = re.sub(r"\s+", " ", "\n".join(p.get_text() for p in doc))
-report["checks"] = {k: bool(re.search(v, all_text, re.I)) for k, v in checks.items()}
+report["checks"] = {
+    k: (not bool(re.search(v, all_text, re.I))) if k.startswith("no_")
+    else bool(re.search(v, all_text, re.I))
+    for k, v in checks.items()
+}
 
 for i, page in enumerate(doc, 1):
     text = page.get_text()

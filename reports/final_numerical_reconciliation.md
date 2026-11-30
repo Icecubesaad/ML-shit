@@ -123,3 +123,33 @@ Checked on the rendered `artifacts/reports/Full_Research_Paper.pdf` (14 pages) w
 | GPU-hours and estimated costs present | pass |
 | Abbas et al. described as comparative methodological study | pass |
 | No "A clinical evaluation of DullRazor" claim | pass |
+
+
+## 8. Second-round fixes (all recomputed before the paper rebuild)
+
+- **Synthetic/test overlap** (
+eports/final_round/synthetic_pairs_v2.csv and frozen manifest):
+  400 pairs from 200 test photographs; 16 of those 200 are among the 109 hair-present test
+  images (8.00% of synthetic photographs, 14.68% of hair-present test images).
+- **Random-patch baseline**: per-image 
+and_patch_recall in
+  rtifacts/logs/xai_v2/xai_A_seed42_test.csv carries rame = model_frame_v2; the arm
+  summaries give 0.192692 (A/B) and 0.191916 (A*/Cv2). Table IX now states this is
+  geometry-matched to the v2 arm scores.
+- **Grad-CAM border cause** (pre-specified in 
+eports/gradcam_border_prespec.md): 12
+  validation images, arm A/seed 42. Edge-dominated primary maps 5/12; token-norm outliers
+  0/12; artefact-token criterion 4/12; alternative patch-grid less edge-dominated 7/12.
+  Mean edge share fell from 0.442 to 0.055 when outer tokens were zeroed, with mean lesion
+  recall change -0.015. The >=6/12 cause criterion was not met, so no cause was established;
+  primary Grad-CAM is excluded from H3. Source:
+  
+eports/final_round/gradcam_cause_summary.json.
+- **Figure 6 rebuild**: 20 validation images flagged hair-present, sampled with seed 20261130
+  from 111 hair-present validation rows (
+eports/final_round/fig6_selection.csv).
+- **Table XV**: duplicate row removed. Priced rows sum to $9.16; 3.59 GPU-hours (cuda/A10)
+  are unpriced, so the total is a lower bound.
+- **Table XIX**: Holm p displayed as <0.0004, computed from the bootstrap floor 2/(5000+1).
+- **Citations**: Abbas et al. full text downloaded from the author page; its DullRazor
+  blurring claim is explicit. Reference [21] ISIC Archive URL verified live on 1 Dec 2026.

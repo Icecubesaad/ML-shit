@@ -383,3 +383,12 @@ See decision log D30. The fixed trainer was tested on validation pairs only; the
 - Reconciled detector counts (402/7011 train, 111/1502 val, 109/1502 test, 622/10015 total), matched 704-pair DERMAHAIR comparison (released 35.24 dB, Cv2 25.34 dB, retuned DullRazor 25.29 dB), eight-seed A* controls, A drift, external real-hair proxies and GPU-hours/cost. Machine-readable: artifacts/logs/final_reconciliation.json.
 - Rebuilt scripts/94_build_full_paper.py (backup .pre_revision.py) with corrected stop reason, verdicts, methods detail, Appendix G, verified DOIs and layout fixes. Re-rendered PDF on Modal: 14 pages, 19 tables (Roman I-XIX), 8 figures, 24 references. Original PDF preserved as artifacts/reports/Full_Research_Paper.pre_revision.pdf.
 - All 14 pages visually inspected; 14/14 assertions pass (artifacts/logs/paper_qc_report.json). Added reports/final_numerical_reconciliation.md, reports/paper_defects.md, reports/paper_qc_pages.md; refreshed the deliverable ZIP.
+
+## 2026-12-01 - Final nine publication fixes (validation-only)
+
+- No training or checkpoint change. New inference-only Modal job ran per-image Grad-CAM border diagnostics on 12 validation images and rebuilt Fig. 6 from 20 hair-flagged validation images (seed 20261130, pool 111). Pre-specification committed first in reports/gradcam_border_prespec.md.
+- Border cause criterion not met (5/12 edge-dominated, 0/12 token outliers, 4/12 artefact support, 7/12 lower patch-grid ratio). Primary Grad-CAM called uninterpretable and excluded from H3 in abstract, XAI results and discussion.
+- Reconciliation updated with synthetic/test overlap (16/109), geometry-matched random-patch baseline, Holm floor (<0.0004), border counts and Fig. 6 selection.
+- Generator patched: abstract conjunction, pre-specified terminology everywhere, VI.C contextual statement, Fig. 6/7 method citations, duplicate cost row removed and lower bound stated, [21] cited and [6]/[7]/[8] separated.
+- Rebuilt DOCX/PDF: 14 pages, 19 tables (I-XIX), 8 figures, 24 references. scripts/check_paper_gates.py added: G-PHRASE PASS, G-XREF PASS. qc_pdf.py: all content assertions PASS. All 14 pages re-inspected.
+- Updated reports/final_numerical_reconciliation.md, reports/paper_defects.md, reports/paper_qc_pages.md and decision log D39; refreshed deliverable ZIP.

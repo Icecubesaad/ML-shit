@@ -21,6 +21,23 @@
       "pct": 6.2107
     }
   },
+  "synthetic_hair_overlap": {
+    "synthetic_pairs": 400,
+    "synthetic_photos": 200,
+    "hair_present_test": 109,
+    "overlap": 16,
+    "pct_of_synthetic_photos": 8.0,
+    "pct_of_hair_present_test": 14.68
+  },
+  "random_patch_v2": {
+    "A": 0.1926921087102629,
+    "B": 0.1926921087102629,
+    "Astar": 0.1919162185210362,
+    "Cv2": 0.1919162185210362,
+    "C": 0.1919162185210362,
+    "Creleased": 0.1919162185210362,
+    "frame": "model_frame_v2"
+  },
   "dermahair_matched": {
     "released_n": 704,
     "cv2_n_raw": 707,
@@ -35,6 +52,27 @@
     "cv2_psnr_matched": 25.341775565121846,
     "cv2_ssim_matched": 0.7300134205753985,
     "psnr_delta_cv2_minus_released": -9.897713581720904
+  },
+  "gradcam_cause": {
+    "n": 12,
+    "checkpoint_sha256": "33d93a7ff75343feb24f46014d9c562fa9b6e6598a22098bff80a0beea4b6497",
+    "top_fraction": 0.2,
+    "edge_ring_px": 24,
+    "edge_dominated_ln1": 5,
+    "edge_dominated_patch": 4,
+    "token_norm_outliers": 0,
+    "artefact_supported": 4,
+    "alt_less_edge": 7,
+    "mean_edge_share_ln1": 0.44175302929741506,
+    "mean_edge_share_patch": 0.45002091111454545,
+    "mean_edge_share_after_zero": 0.0550850272352863,
+    "mean_recall_delta": -0.015399014236358996,
+    "cause_criterion_met": false
+  },
+  "fig6": {
+    "n": 20,
+    "selection_seed": 20261130,
+    "pool_hair_present_val": 111
   },
   "astar_8seed": [
     {
@@ -117,7 +155,10 @@
       "ci_high": 0.0223123939414414,
       "bootstrap_p_raw": 0.0,
       "bootstrap_p_holm": 0.0,
-      "test": "paired two-level (image) bootstrap, 5000 reps, seed 20261117"
+      "test": "paired two-level (image) bootstrap, 5000 reps, seed 20261117",
+      "replicates": 5000,
+      "p_floor": 0.0003999200159968006,
+      "holm_display": "<0.0004"
     },
     "nonhair_region_changed": {
       "n_pairs": 395,
@@ -126,7 +167,10 @@
       "ci_high": 0.019807292147992,
       "bootstrap_p_raw": 0.0,
       "bootstrap_p_holm": 0.0,
-      "test": "paired two-level (image) bootstrap, 5000 reps, seed 20261117"
+      "test": "paired two-level (image) bootstrap, 5000 reps, seed 20261117",
+      "replicates": 5000,
+      "p_floor": 0.0003999200159968006,
+      "holm_display": "<0.0004"
     },
     "residual_hair_proxy": {
       "n_pairs": 395,
@@ -135,7 +179,10 @@
       "ci_high": -0.0182421624433678,
       "bootstrap_p_raw": 0.0,
       "bootstrap_p_holm": 0.0,
-      "test": "paired two-level (image) bootstrap, 5000 reps, seed 20261117"
+      "test": "paired two-level (image) bootstrap, 5000 reps, seed 20261117",
+      "replicates": 5000,
+      "p_floor": 0.0003999200159968006,
+      "holm_display": "<0.0004"
     }
   },
   "run_registry_n": 127,

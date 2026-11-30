@@ -32,3 +32,16 @@ Page images: `artifacts/reports/qc_pages/page_01.png` … `page_14.png`. Text-ex
   CSV/JSON artifacts at build time.
 - Text extraction contains zero non-ASCII characters on page 1; ASCII-only source was retained.
 - 14/14 content assertions in `artifacts/logs/paper_qc_report.json` pass.
+
+## Second-round rebuild (final)
+
+- Rebuilt after the nine additional fixes; still 14 pages, 19 tables (I-XIX), 8 figures, 24 references. All 14 pages re-inspected.
+- Page 1 abstract: "35.24 dB against 25.29 dB for retuned DullRazor and 25.34 dB for our Cv2 arm"; primary Grad-CAM described as uninterpretable; no "pre-registered".
+- Page 3/4: image-quality methods now state the 16-image overlap with the hair-present test subset; Figure 7 cited in III.C.
+- Page 4: Figure 6 cited in III.E.
+- Page 6: Table IX caption states the geometry-matched v2 random-patch baseline (0.193 A/B, 0.192 A*/Cv2); per-image border counts and the decision to exclude primary Grad-CAM from H3 are present; no duplicate table or paragraph.
+- Page 7: VI.C now states the released-checkpoint comparison is contextual only; Discussion A excludes primary Grad-CAM from H3; Table X row 3 gives the gate-(b) stop reason.
+- Page 10: Table XV has a single "Verification and final round" row; caption states $9.16 priced total and a lower bound.
+- Page 11: Figure 6 rebuilt with 20 labelled hair-flagged validation images before/after, unclipped; caption states seed 20261130 and the 111-image pool.
+- Page 14: Table XIX shows Holm p <0.0004 for all three paired endpoints.
+- `scripts/check_paper_gates.py`: G-PHRASE PASS, G-XREF PASS; `experiments/final_round/qc_pdf.py`: all content assertions PASS.

@@ -1,5 +1,7 @@
 """Numerical reconciliation for the final publication audit. Reads artifacts only."""
 import json
+import math
+import re
 from pathlib import Path
 import numpy as np, pandas as pd
 
@@ -16,6 +18,25 @@ out["detector"] = {s: {"n": int(g.shape[0]), "present": int(g["hair_present"].su
                    for s, g in h.groupby("split")}
 out["detector"]["all"] = {"n": int(len(h)), "present": int(h["hair_present"].sum()),
                           "pct": round(float(h["hair_present"].mean())*100, 4)}
+
+# 1b. Overlap of the 400 synthetic-pair photographs with the hair-present test subset
+syn = pd.read_csv(FR / "synthetic_pairs_v2.csv")
+hp = set(h.loc[(h["split"] == "test") & h["hair_present"], "image_id"])
+sp = set(syn["image_id"])
+out["synthetic_hair_overlap"] = {
+    "synthetic_pairs": int(len(syn)), "synthetic_photos": int(len(sp)),
+    "hair_present_test": int(len(hp)), "overlap": int(len(hp & sp)),
+    "pct_of_synthetic_photos": round(100 * len(hp & sp) / len(sp), 2),
+    "pct_of_hair_present_test": round(100 * len(hp & sp) / len(hp), 2),
+}
+
+# 1c. Random-patch baseline: computed per image in model_frame_v2 (geometry-matched)
+xs = pd.read_csv(LOGS / "xai_v2_analysis" / "xai_arm_summary_test.csv")
+xr = xs[(xs["metric"] == "recall") & (xs["frame"] == "as is") &
+        (xs["method"] == "attention rollout")]
+out["random_patch_v2"] = {r["arm"]: float(r["baseline_rand_patch"]) for _, r in xr.iterrows()}
+pi = pd.read_csv(LOGS / "xai_v2" / "xai_A_seed42_test.csv")
+out["random_patch_v2"]["frame"] = str(pi["frame"].iloc[0])
 
 # 2. Matched DERMAHAIR set: released 704 names, Cv2 restricted to those names.
 rep = pd.read_csv(LOGS / "dermahair_repro_pairs.csv")
@@ -37,6 +58,15 @@ out["dermahair_matched"] = {"released_n": len(relm), "cv2_n_raw": len(cv2), "cv2
                             "cv2_ssim_matched": float(cv2m["ssim_up"].mean())}
 out["dermahair_matched"]["psnr_delta_cv2_minus_released"] = out["dermahair_matched"]["cv2_psnr_matched"] - out["dermahair_matched"]["released_psnr"]
 cv2m.to_csv(FR / "cv2_dermahair_matched704.csv", index=False)
+
+# Extra inference-only evidence generated for this revision (validation only)
+gcs = FR / "gradcam_cause_summary.json"
+if gcs.exists():
+    out["gradcam_cause"] = json.loads(gcs.read_text())
+f6 = FR / "fig6_summary.json"
+if f6.exists():
+    q = json.loads(f6.read_text())
+    out["fig6"] = {k: q[k] for k in ("n", "selection_seed", "pool_hair_present_val")}
 
 # 3. Eight-seed A* comparisons
 s8 = pd.read_csv(V2 / "phase6_statistical_comparisons_v2_8seed.csv")
@@ -67,6 +97,13 @@ ms=pd.read_csv(ROOT/"reports/real_hair_validation/method_summary.csv")
 out["external"]=ms.set_index("method").to_dict("index")
 bt=pd.read_csv(ROOT/"reports/real_hair_validation/base_vs_finetuned_comparison.csv")
 out["external_paired"]=bt.set_index("metric").to_dict("index")
+for _q in out["external_paired"].values():
+    _m = re.search(r"(\d+)\s*reps", _q["test"])
+    _reps = int(_m.group(1)) if _m else 5000
+    _floor = 2.0 / (_reps + 1)
+    _q["replicates"] = _reps
+    _q["p_floor"] = _floor
+    _q["holm_display"] = f"<{math.ceil(_floor * 10000) / 10000:.4f}"
 
 # 6. run registry GPU-hours/cost
 rr=LOGS/"run_registry.jsonl"
