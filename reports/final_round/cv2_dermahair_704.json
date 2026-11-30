@@ -1,0 +1,7 @@
+{
+  "n": 707,
+  "psnr_up": 25.36327434070386,
+  "ssim_up": 0.7303827433094078,
+  "checkpoint_sha256": "dd06c2163e93c5348515ad9ac69f8858b2dd2e5154380471014bcde1b33e7130",
+  "sampler": "respaced DDIM, start_t=600, 50 steps, fp32, seed 42"
+}

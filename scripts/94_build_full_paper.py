@@ -43,6 +43,9 @@ PN = _json.loads((LOGS / "paper_numbers.json").read_text())
 FR = ROOT / "reports/final_round"
 DR = _json.loads((FR / "dermahair_retuned_dullrazor_704.json").read_text()) if (FR / "dermahair_retuned_dullrazor_704.json").exists() else None
 GS = _json.loads((LOGS / "gradcam_sanity.json").read_text()) if (LOGS / "gradcam_sanity.json").exists() else None
+CV2DH = _json.loads((FR / "cv2_dermahair_704.json").read_text()) if (FR / "cv2_dermahair_704.json").exists() else None
+BORDER = _json.loads((FR / "gradcam_border_diagnosis.json").read_text()) if (FR / "gradcam_border_diagnosis.json").exists() else None
+MN = _json.loads((FR / "lesion_mask_norm.json").read_text()) if (FR / "lesion_mask_norm.json").exists() else None
 AUDIT = json.loads((LOGS / "data_audit.json").read_text())
 REPRO = json.loads((LOGS / "dermahair_repro.json").read_text())
 P1 = json.loads((CE / "point1_summary.json").read_text())
@@ -279,12 +282,16 @@ def build():
         "DullRazor and 0.721 for diffusion, with no Holm-adjusted p below 0.05; the eight-seed "
         "extension reached the same conclusion. On paired synthetic hair data, DullRazor exceeded "
         "diffusion by 2.63 dB at 128 pixels, and at native resolution diffusion structural similarity "
-        "fell below the unmodified input. Explanation maps were weak, with primary Grad-CAM below its "
-        "chance baseline. The published 41.04 dB figure was not reproduced (35.24 dB at 2,000 steps), "
-        "although the implemented sampler produced bit-identical outputs to the authors' code on ten "
-        "public pairs. A validation-only decision rule stopped further generator training because a "
-        "much longer-trained checkpoint was 2.88 dB worse. The hypotheses that diffusion hair removal "
-        "improves image quality and classification are not supported by this evidence."
+        "fell below the unmodified input; H1 is therefore mixed, since on the public DERMAHAIR pairs "
+        "the released diffusion checkpoint reached 35.24 dB against 25.29 dB for retuned DullRazor "
+        "and 25.36 dB for our Cv2 arm. H2 is inconclusive and underpowered: point estimates favour "
+        "original images but no comparison survives Holm correction. Explanation maps were weak, with "
+        "primary Grad-CAM at or below random chance (0.19-0.20). The published 41.04 dB figure was "
+        "not reproduced (35.24 dB at 2,000 steps); the inference code was bit-identical to the "
+        "authors' on ten pairs, but their data preparation uses a 16 px low-resolution condition "
+        "that our adapter does not reproduce. A validation-only decision rule returned STOP: gate "
+        "(a) passed with a caveat, gate (b) failed on our own 25k-55k lineage (three snapshots, "
+        "mixed bf16/fp32), and gates (c) and (d) were not run."
     )
     para(doc, abs_text, space_after=6)
     para(doc, "Index Terms: dermoscopy, hair removal, diffusion models, vision transformer, "
@@ -388,21 +395,30 @@ def build():
     para(doc, "Groups were formed by merging lesion identifiers with 21 confirmed near-duplicate "
               "links, then split 70/15/15 by group. The split hash was frozen before any learned "
               "component was trained. Validation data were used for detector retuning and for the "
-              "iteration decision; the test split was evaluated once per frozen checkpoint and no "
-              "test metric influenced any design choice.")
+              "iteration decision; the test split was evaluated once per frozen checkpoint. No test "
+              "metric influenced a model or threshold choice within the v2 protocol. The v2 design "
+              "was, however, conceived after the earlier v1 test results were seen; that sequence is "
+              "disclosed in Section V.C and Cv2 comparisons are labelled exploratory.")
     heading(doc, "B. Input Arms and Matched Training", 2)
     table(doc, ["Arm", "Input condition", "Seeds"], [
         ["A", "Original ISIC photograph", "3 + 5 extension"],
         ["A*", "Original, squashed to 128 px", "3 + 5 extension"],
         ["B", "DullRazor hair removal", "3 + 5 extension"],
         ["Cv2", "Rebuilt DM-AHR diffusion removal", "3 + 5 extension"],
-        ["Creleased", "Released checkpoint, exploratory", "3"],
-        ["C", "First run, defective trainer, recorded failure", "3"],
-    ], caption="Study arms. All arms used the same split, augmentation, ViT recipe and evaluation code.")
+        ["Creleased", "Released checkpoint, exploratory (macro-F1 0.713)", "3"],
+        ["C", "First run, defective trainer, recorded failure (0.426)", "3"],
+    ], caption="Study arms. A, B, A*, Cv2 are the matched arms; Creleased and C are exploratory "
+               "and are not included in the planned comparisons.")
+    table(doc, ["Arm", "Stored size", "Effective field of view"], [
+        ["A, B", "600 x 450", "57.9% of the photo after resize and centre crop"],
+        ["A*, Cv2 (hair-present)", "128 x 128 squash", "77.2% of the photo after the same transform"],
+    ], caption="Evaluation geometry by arm, from scripts/80_build_paper.py transform constants. The "
+               "A* and Cv2 arms squash the whole photograph to a square before the classifier's "
+               "resize and centre crop, changing the field of view relative to A and B.")
     para(doc, "The classifier was a torchvision ViT-B/16 with a fixed seven-class head, trained at "
               "224 pixels with early stopping on validation macro-F1. Arms shared the manifest, "
-              "transform and checkpoint format. Only the input image directory differed, which is "
-              "the study variable.")
+              "model, augmentation, seeds and evaluation code; the input condition and its stored "
+              "geometry are the study variables, not merely the input directory.")
     heading(doc, "C. Hair Screening and Retuning", 2)
     d = PN["detector"]
     old = PN["old_detector"]
@@ -415,6 +431,13 @@ def build():
               "positives, Wilson 95% CI " + fnum(d["sens_ci"][0], 3) + "-" + fnum(d["sens_ci"][1], 3)
               + "), with pixel Dice 0.420. The old detector's flag rate of about 88% of test images "
               "is implausible as a HAM10000 hair prevalence and is a property of the detector. "
+              "The retuned detector's image sensitivity is 0.570, so it misses roughly 43% of "
+              "labelled hair-present images; the old detector's sensitivity was 1.000 at a "
+              "specificity of 0.038. Under the retuned detector the hair-present rate is 5.76% in "
+              "train and 7.39% in validation (and 7.26% in test, reported only as a cohort "
+              "description). The 6.2% versus 7.7% discrepancy in earlier screening summaries "
+              "comes from the frozen detector's 1% coverage threshold versus the retuned 12% "
+              "threshold; both figures are detector-defined, not ground-truth hair prevalence. "
               "Generator targets were re-selected: the Cv2 arm was re-sampled from the re-screened "
               "hair-present set using the retuned masks. The frozen configuration (SHA-256 "
               "9b2226e2...) re-screened the cohort to 622 hair-present and 9,393 hair-absent images "
@@ -488,10 +511,13 @@ def build():
               "condition that our adapter does not reproduce, so the published protocol cannot be "
               "reconstructed exactly from the released materials.")
     if DR is not None:
-        table(doc, ["Method on DERMAHAIR (704 pairs)", "PSNR (dB)", "SSIM"], [
-            ["Released DM-AHR checkpoint, 2,000 steps", fnum(r2["psnr_up"], 2), fnum(r2["ssim_up"], 4)],
-            ["Retuned DullRazor (this study)", fnum(DR["psnr_up"], 2), fnum(DR["ssim_up"], 4)],
-        ], caption="Retuned detector + frozen DullRazor on the same 704 usable pairs. Sources: dermahair_repro.json and final_round/dermahair_retuned_dullrazor_704.json.")
+        table(doc, ["Method on DERMAHAIR", "PSNR (dB)", "SSIM", "Pairs"], [
+            ["Released DM-AHR checkpoint, 2,000 steps", fnum(r2["psnr_up"], 2), fnum(r2["ssim_up"], 4), "704"],
+            ["Our Cv2 arm (50k + 20k, respaced)", fnum(CV2DH["psnr_up"], 2), fnum(CV2DH["ssim_up"], 4), str(CV2DH["n"])],
+            ["Retuned DullRazor (this study)", fnum(DR["psnr_up"], 2), fnum(DR["ssim_up"], 4), "704"],
+        ], caption="Image quality on the public DERMAHAIR pairs. The released checkpoint beats both "
+                   "classical removal and our Cv2 arm here, so H1 is mixed. Sources: dermahair_repro.json; "
+                   "final_round/cv2_dermahair_704.json; final_round/dermahair_retuned_dullrazor_704.json.")
         para(doc, "Retuned DullRazor (" + fnum(DR["psnr_up"], 2) + " dB) remains far below the "
                   "released checkpoint (" + fnum(r2["psnr_up"], 2) + " dB) on these paired images. "
                   "The separate 250-pair evaluation (mean PSNR " + fnum(DH["psnr"].mean(), 2) +
@@ -582,14 +608,33 @@ def build():
                   "is the random-patch baseline from the earlier eight-seed analysis (superseded "
                   "for arm scores, retained here as a baseline reference). Sources: phase6_xai_summary_v2.csv; "
                   "xai_v2_analysis/xai_arm_summary_test.csv.")
-    para(doc, "The Gaussian baseline is a fixed-centre control, not a learned chance level; its high "
-              "recall reflects large, central lesions (mean mask area 0.455 for A/B and 0.374 for "
-              "the 128 px arms). Border hot spots in the mean maps are consistent with this "
-              "centre bias and are not evidence of lesion-focused attention. Primary Grad-CAM "
-              "localisation remained below this baseline for every arm. Off-centre rollout "
-              "exceeded the translated Gaussian, but this is a sensitivity analysis. All "
+    para(doc, "The Gaussian baseline is a fixed-centre control, not a learned chance level. Primary "
+              "Grad-CAM recall is at or below random chance (0.19-0.20) for every arm, and all "
               "between-arm recall comparisons were struck by the seed-spread rule, so H3 is "
-              "reported as inconclusive.")
+              "inconclusive.")
+    if BORDER is not None:
+        para(doc, "Border and corner hot spots were investigated on 12 validation images. Edge "
+                  "tokens had slightly higher mean norm than centre tokens ("
+                  + fnum(BORDER["token_norm_edge_mean"]["mean"], 3) + " vs "
+                  + fnum(BORDER["token_norm_center_mean"]["mean"], 3) + "), and the last-block ln_1 "
+                  "map had an edge-to-centre ratio of "
+                  + fnum(BORDER["ln1_edge_vs_center"]["mean"], 3) + " (range "
+                  + fnum(BORDER["ln1_edge_vs_center"]["min"], 3) + "-"
+                  + fnum(BORDER["ln1_edge_vs_center"]["max"], 3) + ") versus "
+                  + fnum(BORDER["patch_edge_vs_center"]["mean"], 3) + " for the patch grid "
+                  "(alternative target layer). Zeroing the outer 24 px of the input changed "
+                  "confidence by " + fnum(BORDER["edge_ablation_confidence_drop"]["mean"], 3)
+                  + " on average (range " + fnum(BORDER["edge_ablation_confidence_drop"]["min"], 3)
+                  + "-" + fnum(BORDER["edge_ablation_confidence_drop"]["max"], 3)
+                  + "), so the hot spots are a map artefact rather than a decision-relevant "
+                  "image feature.")
+    if GS is not None:
+        cr = GS["criteria"]
+        para(doc, "The planted-square check gave following recall between "
+                  + fnum(cr["follow_recall_min"], 3) + " and " + fnum(cr["follow_recall_max"], 3)
+                  + " and pointing up to " + fnum(cr["follow_pointing_max"], 3)
+                  + "; the transposed control stayed at or below "
+                  + fnum(cr["transposed_recall_max"], 3) + ".")
     figure(doc, FIGS / "v2_xai.png",
            "Lesion recall by map and arm, as-is and off-centre. Source: phase6_xai_summary_v2.csv.")
     heading(doc, "E. Real Hair, Lesion Preservation and Iteration Decision", 2)
@@ -606,7 +651,7 @@ def build():
               "to 55k; no checkpoint beyond 55k exists on the volume to score. The four GO gates "
               "were: (a) val L1 still falling, PASS with a recent-5k caveat; (b) at least 0.5 dB "
               "per doubling with CI above zero, FAIL; (c) ceiling within 0.01 of A, NOT RUN; "
-              "(d) no recipe shortcut, NOT RUN. The rule therefore returned STOP. Figure 4 shows "
+              "(d) no recipe shortcut, NOT RUN. The rule therefore returned STOP. Figure 5 shows "
               "the curve.")
     figure(doc, FIGS / "iteration_curve.png",
            "Validation-only partial-noise gain versus generator iterations. Source: reports/iteration_decision.md.")
@@ -650,12 +695,13 @@ def build():
               "as seed-set drift, not a result.")
     heading(doc, "C. Why More Training Was Not Attempted", 2)
     para(doc, "The first diffusion run failed because of inverted noise-level encoding, a defect "
-              "fixed and covered by contract tests. The repaired model reached a validation plateau "
-              "around 50,000 iterations, and a checkpoint trained roughly fourteen times longer was "
-              "measurably worse on the same pairs. The paper's training length, the repository "
-              "configuration and the checkpoint name disagree, so matching 660,000 iterations would "
-              "not have reconstructed the published model. A null or negative result, honestly "
-              "reported, is a valid outcome; paying to reproduce a worse model was not.")
+              "fixed and covered by contract tests. The pre-registered iteration rule was applied "
+              "to our own lineage of three snapshots at 25k, 50k and 55k, scored on the same "
+              "validation pairs with mixed bf16/fp32 samplers. Gate (b) failed because no doubling "
+              "pair with a per-pair CI was available and the archived 25k to 50k gain of 0.953 dB "
+              "could not be certified; gates (c) and (d) were not run after the STOP. The released "
+              "checkpoint is out-of-distribution relative to this lineage, so it was not used as "
+              "iteration-curve evidence. Reporting a null result honestly is a valid outcome.")
     heading(doc, "D. Threats to Validity", 2)
     for t in [
         "Image-quality evidence uses synthetic hair on clean photographs; natural hair removal lacks paired references.",
@@ -740,11 +786,12 @@ def build():
     heading(doc, "APPENDIX D. COST SUMMARY")
     table(doc, ["Task", "Spend (USD)", "Basis"], [
         ["Detector retune", "0.00", "CPU only"],
-        ["Phase 4 retraining and sampling", "recorded in run registry", "A100-80GB wall clock"],
-        ["Phase 5 image quality", "recorded in run registry", "A100-80GB wall clock"],
-        ["Phase 6 evaluation and XAI", "recorded in run registry", "A100-80GB wall clock"],
-        ["Iteration decision", "approx. 0.54", "verified $0.000694/s; cap $10"],
-        ["Checkpoint comparison", "approx. 0.10", "10 pairs x 2 samplers, A100"],
+        ["Phase 4 retraining and sampling", "see run registry", "A100-80GB wall clock x $0.000694/s"],
+        ["Phase 5 image quality", "see run registry", "A100-80GB wall clock x $0.000694/s"],
+        ["Phase 6 evaluation and XAI", "see run registry", "A100-80GB wall clock x $0.000694/s"],
+        ["Iteration decision", "$0.54", "verified $0.000694/s; cap $10"],
+        ["Checkpoint comparison", "$0.10", "10 pairs x 2 samplers, A100"],
+        ["Verification and final round", "$0.10 + $1.39 estimated", "A100 wall clock; 5 USD soft cap"],
     ], caption="Cost control summary. Full per-job log: reports/iteration_cost_log.md and run_registry.jsonl.")
 
     heading(doc, "APPENDIX E. ARTIFACT INDEX")
@@ -762,8 +809,10 @@ def build():
         para(doc, "- " + t, align=WD_ALIGN_PARAGRAPH.LEFT, space_after=2)
 
     figure(doc, CE / "point2_dullrazor_20_before_after.png",
-           "Frozen DullRazor before (top) and after (bottom) on 20 validation images. "
-           "Source: archived verification sheet.", width=6.6)
+           "Retuned-DullRazor before (top) and after (bottom) on 20 validation images. "
+           "Frozen parameters: detector kernel 11, black-hat and top-hat thresholds 24, "
+           "min component area 40, dilation 3x3 twice; Telea inpainting radius 3, mask "
+           "dilation 3x3 once. Source: archived verification sheet.", width=6.6)
     figure(doc, ROOT / "artifacts/diagnosis/real_hair_contact_sheet.png",
            "Agent-reviewed real-hair contact sheet from the independent set. No paired "
            "hairless reference exists for these images.", width=6.6)
@@ -781,9 +830,18 @@ def build():
         ], caption="Frozen paste-back setting chosen on validation only; test not used for the choice.")
         if (FR / "w5_summary_test.json").exists():
             s5 = _json.loads((FR / "w5_summary_test.json").read_text())
-            table(doc, ["Arm", "Lesion-masking confidence drop (test)"], [
-                [a, fnum(s5["confidence_drop_mean"][a], 3)] for a in ("A","B","Astar","Cv2")
-            ], caption="Drop in maximum class confidence when lesion pixels are zeroed; test scored once.")
+            rows=[]
+            for a in ("A","B","Astar","Cv2"):
+                if MN is not None and a in MN:
+                    m=MN[a]
+                    rows.append([a, fnum(s5["confidence_drop_mean"][a], 3),
+                                 fnum(m["mean"], 3), f"[{fnum(m['ci_low'],3)}, {fnum(m['ci_high'],3)}]",
+                                 fnum(m["area"], 3), "3 seeds"])
+                else:
+                    rows.append([a, fnum(s5["confidence_drop_mean"][a], 3), "n/a", "n/a", "n/a", "n/a"])
+            table(doc, ["Arm", "Raw drop", "Area-normalised", "95% CI", "Mask area", "Seeds"], rows,
+                  caption="Lesion-masking confidence drop on 200 test images, raw and normalised by "
+                          "frozen model-frame lesion area. Source: final_round/lesion_mask_norm.json.")
             para(doc, "The mask-restricted fill preserves almost all original pixels, and the "
                       "classical arm shows the largest lesion-masking confidence drop. These are "
                       "measured fidelity and sensitivity findings, not evidence of improved "
