@@ -1,0 +1,147 @@
+{
+  "detector": {
+    "test": {
+      "n": 1502,
+      "present": 109,
+      "pct": 7.257
+    },
+    "train": {
+      "n": 7011,
+      "present": 402,
+      "pct": 5.7338
+    },
+    "val": {
+      "n": 1502,
+      "present": 111,
+      "pct": 7.3901
+    },
+    "all": {
+      "n": 10015,
+      "present": 622,
+      "pct": 6.2107
+    }
+  },
+  "dermahair_matched": {
+    "released_n": 707,
+    "cv2_n_raw": 707,
+    "cv2_n_matched": 707,
+    "released_psnr": 35.23994626747764,
+    "released_ssim": 0.9177576098697595,
+    "cv2_psnr_matched": 25.36327434070386,
+    "cv2_ssim_matched": 0.7303827433094078,
+    "psnr_delta_cv2_minus_released": -9.876671926773781,
+    "unmatched_names": []
+  },
+  "astar_8seed": [
+    {
+      "subset": "full",
+      "comparison": "A-Astar",
+      "difference": 0.0057587654566116,
+      "ci_low": -0.0266298407367942,
+      "ci_high": 0.0380404245504113,
+      "p_raw": 0.7239276072392761,
+      "p_holm": 0.7239276072392761
+    },
+    {
+      "subset": "full",
+      "comparison": "Cv2-Astar",
+      "difference": -0.0155041508155751,
+      "ci_low": -0.0432044990323003,
+      "ci_high": 0.0102176639707847,
+      "p_raw": 0.237976202379762,
+      "p_holm": 0.475952404759524
+    },
+    {
+      "subset": "hair_present",
+      "comparison": "A-Astar",
+      "difference": 0.0537914370284768,
+      "ci_low": -0.0363143299014508,
+      "ci_high": 0.1336675388268123,
+      "p_raw": 0.2301769823017698,
+      "p_holm": 0.2547745225477452
+    },
+    {
+      "subset": "hair_present",
+      "comparison": "Cv2-Astar",
+      "difference": -0.0727595148573234,
+      "ci_low": -0.1703163972185256,
+      "ci_high": 0.01914349854959,
+      "p_raw": 0.1273872612738726,
+      "p_holm": 0.2547745225477452
+    }
+  ],
+  "a_drift": {
+    "v2_3seed": 0.750845743457322,
+    "v2_8seed": 0.7440171303475754,
+    "v1_8seed": 0.741,
+    "v1_sd": 0.024
+  },
+  "external": {
+    "dm_ahr_base": {
+      "n": 395,
+      "hair_changed_mean": 0.3766939192168139,
+      "hair_changed_sd": 0.2913148266082783,
+      "nonhair_changed_mean": 0.0643946855377698,
+      "nonhair_changed_sd": 0.1281212574321971,
+      "residual_proxy_mean": 0.3419151631600877,
+      "residual_proxy_sd": 0.2793453589185053
+    },
+    "dm_ahr_finetuned": {
+      "n": 395,
+      "hair_changed_mean": 0.3939875290518695,
+      "hair_changed_sd": 0.2874218043907847,
+      "nonhair_changed_mean": 0.080176394222921,
+      "nonhair_changed_sd": 0.1194777391572815,
+      "residual_proxy_mean": 0.3147041871955441,
+      "residual_proxy_sd": 0.2420321512180197
+    },
+    "dullrazor": {
+      "n": 395,
+      "hair_changed_mean": 0.5846263442957202,
+      "hair_changed_sd": 0.3414168503053488,
+      "nonhair_changed_mean": 0.1592730411191026,
+      "nonhair_changed_sd": 0.1374013181217239,
+      "residual_proxy_mean": 0.1864339453430678,
+      "residual_proxy_sd": 0.1956914279403805
+    }
+  },
+  "external_paired": {
+    "hair_region_changed": {
+      "n_pairs": 395,
+      "difference_finetuned_minus_base": 0.0172936098350556,
+      "ci_low": 0.0121052859072933,
+      "ci_high": 0.0223123939414414,
+      "bootstrap_p_raw": 0.0,
+      "bootstrap_p_holm": 0.0,
+      "test": "paired two-level (image) bootstrap, 5000 reps, seed 20261117"
+    },
+    "nonhair_region_changed": {
+      "n_pairs": 395,
+      "difference_finetuned_minus_base": 0.0157817086851511,
+      "ci_low": 0.0115281447510675,
+      "ci_high": 0.019807292147992,
+      "bootstrap_p_raw": 0.0,
+      "bootstrap_p_holm": 0.0,
+      "test": "paired two-level (image) bootstrap, 5000 reps, seed 20261117"
+    },
+    "residual_hair_proxy": {
+      "n_pairs": 395,
+      "difference_finetuned_minus_base": -0.0272109759645435,
+      "ci_low": -0.0363131746098735,
+      "ci_high": -0.0182421624433678,
+      "bootstrap_p_raw": 0.0,
+      "bootstrap_p_holm": 0.0,
+      "test": "paired two-level (image) bootstrap, 5000 reps, seed 20261117"
+    }
+  },
+  "run_registry_n": 127,
+  "gpu_seconds": {
+    "null": 1738.3900000000003,
+    "NVIDIA A100-SXM4-80GB": 5559.1,
+    "cuda": 12902.080000000004,
+    "NVIDIA A100-SXM4-40GB": 1492.6,
+    "A100-40GB": 4861.98,
+    "A100-80GB": 2296.27,
+    "NVIDIA A10": 7.779999999999999
+  }
+}
