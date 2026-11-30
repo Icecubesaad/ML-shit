@@ -94,7 +94,7 @@ def gradcam_border() -> dict:
             # token norms from the last encoder block via forward hook
             acts={}
             def hook(m,inp,out): acts["tok"]=out.detach()
-            h=model.blocks[-1].register_forward_hook(hook)
+            h=model.encoder.layers[-1].ln_1.register_forward_hook(hook)
             logits=model(x); h.remove()
             t=acts["tok"]
             if t.dim()==3: t=t[:,1:,:]  # drop class token
