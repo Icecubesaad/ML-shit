@@ -5,12 +5,17 @@
     {
       "gate": "G-PHRASE",
       "status": "PASS",
-      "detail": "8 stale phrases checked; none active"
+      "detail": "11 stale phrases checked; none active"
+    },
+    {
+      "gate": "G-TERM",
+      "status": "PASS",
+      "detail": "long-form definition occurrences=1; expected exactly 1 in III.G"
     },
     {
       "gate": "G-XREF",
       "status": "PASS",
-      "detail": "figures=8 sequential=True prose_refs_ok=True; tables=19 sequential=True unique=True"
+      "detail": "figures=8 sequential=True prose_refs_ok=True; tables=18 sequential=True unique=True"
     }
   ],
   "status": "PASS"

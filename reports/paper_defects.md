@@ -45,3 +45,14 @@
 - External-validation n discrepancy (379 done / 16 skipped in the primary log versus 395 rows per method; report text says 500) remains; the paper reports n=395 from the summary files.
 - 18 of 24 references still not re-verified against publisher metadata; no DOI invented.
 - Page 14 remains sparse (final table only); retained for figure legibility.
+
+## Third-round fixes (final)
+
+- Long-form term defined once in III.G; short form used elsewhere. New G-TERM gate verifies exactly one long-form occurrence.
+- H3 now stated as not testable here in abstract, XAI results, VI.A and conclusion; off-centre rollout versus shifted-Gaussian control reported as a descriptive observation (0.113-0.124 recall points from the artifact).
+- Border analysis labelled a 12-image pilot in Methods III and Results V.D; the small recall change (-0.015) is explicitly flagged as unresolved.
+- Fig. 5 caption now gives bf16 archived lineage points and fp32 re-scored points.
+- Appendix A pointer corrected to the actual lesion-masking table (Table XVI after deletion of the paste-back table), with sample count and seed count read from the artifact.
+- Table XVI (paste-back settings) deleted because no PSNR/SSIM artifact exists for those 120 validation images; D36 sentence and an artifact-derived sentence retained.
+- [3] qualified as US data; [21] canonical URL checked; [9] DullRazor-blur claim verified against the full text.
+- Gates: G-PHRASE PASS, G-TERM PASS, G-XREF PASS; PDF 14 pages, 18 tables (I-XVIII), 8 figures, 24 references.

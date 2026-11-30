@@ -35,6 +35,7 @@ additions = {
     "reports/final_round/fig6_summary.json": ROOT / "reports/final_round/fig6_summary.json",
     "reports/final_round/fig6_dullrazor_hairflagged_20.png": ROOT / "reports/final_round/fig6_dullrazor_hairflagged_20.png",
     "scripts/check_paper_gates.py": ROOT / "scripts/check_paper_gates.py",
+    "experiments/final_round/patch_final_v5.py": ROOT / "experiments/final_round/patch_final_v5.py",
 }
 
 with zipfile.ZipFile(ZIP) as src, zipfile.ZipFile(TMP, "w", zipfile.ZIP_DEFLATED) as dst:

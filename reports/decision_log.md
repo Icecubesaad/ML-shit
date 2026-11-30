@@ -631,3 +631,12 @@ Authority order applied: `AGENTS.md` > `docs/ACCEPTANCE_CRITERIA.md` > `docs/DEV
 - Figure 6 rebuilt from 20 hair-present validation images sampled with seed 20261130 from 111 eligible rows; selection in reports/final_round/fig6_selection.csv. No test image used.
 - References: Abbas et al. 2011 full text downloaded from the author page; the DullRazor blurring and colour-bleeding claim is explicit, so the comparative-methodological description is supported. [7] is the 2019 arXiv ISIC challenge report and [8] the 2018 ISBI challenge paper; the dermatologist-level claim is attributed only to [6]. Reference [21] ISIC Archive was reachable on 1 December 2026 and is now cited in Related Work A.
 - Two new gates added in scripts/check_paper_gates.py (stale phrases, cross-references); both pass on the final PDF.
+
+## D40 - Final terminology and reproducibility fixes (no model changes)
+
+- Terminology: pre-specified (committed before the run) defined once in III.G; short form used elsewhere. Added G-TERM gate to scripts/check_paper_gates.py (exactly one long-form definition).
+- H3 stated as not testable here in abstract, results, VI.A and conclusion. Off-centre rollout recall exceeded the shifted-Gaussian control by 0.113-0.124 recall points across arms, reported as descriptive only (source: phase6_xai_summary_v2.csv).
+- Border analysis explicitly labelled a 12-image pilot (arm A, seed 42) in III and V.D; mean lesion-recall change of -0.015 after edge-token zeroing is flagged unresolved.
+- Fig. 5 caption distinguishes archived bf16 lineage snapshots (25k/50k/55k) from fp32 re-scored points (50k/70k/released).
+- Paste-back settings table deleted: w2_val_grid.csv has no PSNR/SSIM columns, so no image-quality numbers could be added; D36 sentence retained. Table renumbering handled; Appendix A now cites Table XVI.
+- Reference [3] qualified as US data; [21] canonical ISIC Archive URL confirmed; [9] DullRazor-blur claim confirmed from the full text.

@@ -45,3 +45,14 @@ Page images: `artifacts/reports/qc_pages/page_01.png` … `page_14.png`. Text-ex
 - Page 11: Figure 6 rebuilt with 20 labelled hair-flagged validation images before/after, unclipped; caption states seed 20261130 and the 111-image pool.
 - Page 14: Table XIX shows Holm p <0.0004 for all three paired endpoints.
 - `scripts/check_paper_gates.py`: G-PHRASE PASS, G-XREF PASS; `experiments/final_round/qc_pdf.py`: all content assertions PASS.
+
+## Third-round rebuild (final delivered PDF)
+
+- 14 pages, 18 tables (Roman I-XVIII), 8 figures, 24 references; all pages re-inspected.
+- Page 1 abstract: H3 "not testable here", descriptive off-centre rollout observation, short-form "pre-specified", [3] qualified as US data.
+- Page 4: III.G defines `pre-specified (committed before the run)` exactly once; border pilot and unresolved recall statement present.
+- Page 6: Fig. 5 caption states bf16 archived 25k/50k/55k snapshots and fp32 re-scored 50k/70k/released points; V.D pilot labelled.
+- Page 7: VI.A states H3 not testable here with the descriptive rollout observation; no stale "H3 inconclusive".
+- Page 9: Appendix A pointer says Table XVI covers 200 test images with 3 seeds.
+- Page 12: paste-back settings table removed (no PSNR/SSIM artifact); D36 sentence retained; lesion-masking table now Table XVI.
+- Gates: G-PHRASE PASS (11 stale phrases), G-TERM PASS (exactly one long-form definition), G-XREF PASS (8 sequential figures, 18 sequential unique tables); all PDF content assertions PASS.

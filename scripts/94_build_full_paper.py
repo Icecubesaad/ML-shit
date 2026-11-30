@@ -301,16 +301,19 @@ def build():
                 + fnum(DR["psnr_up"], 2) + " dB for retuned DullRazor and "
         + fnum(REC["dermahair_matched"]["cv2_psnr_matched"], 2)
         + " dB for our Cv2 arm. H2 is inconclusive and underpowered: point estimates favour "
-                "original images but no comparison survives Holm correction. Primary Grad-CAM was near the "
-        "random-patch baseline and is not interpretable for lesion localisation; H3 rests on attention "
-        "rollout and the patch-grid sensitivity map. The published 41.04 dB figure was "
+                "original images but no comparison survives Holm correction. H3 is not testable here: "
+                "primary Grad-CAM (ln_1) is excluded and rollout/patch-grid comparisons were struck by "
+                "the seed-spread rule. Off-centre rollout recall exceeded the shifted-Gaussian control by "
+                + fnum(min(q["delta"] for q in REC["rollout_offcentre_vs_shiftgauss"].values()), 3) + "-"
+                + fnum(max(q["delta"] for q in REC["rollout_offcentre_vs_shiftgauss"].values()), 3) +
+                " recall points across arms (Fig. 4, descriptive only). The published 41.04 dB figure was "
         "not reproduced (35.24 dB at 2,000 steps); the inference code was bit-identical to the "
         "authors' on ten pairs, but their data preparation uses a 16 px low-resolution condition "
         "that our adapter does not reproduce. "
         "A validation-only decision rule returned STOP because gate (b) failed on our own "
         "25k-55k lineage (three snapshots, mixed bf16/fp32); gates (c) and (d) were not run. "
         "No statistically significant improvement was established, which is not proof of no effect. "
-        "H1 is benchmark-dependent, H2 is inconclusive and underpowered, and H3 is inconclusive."
+        "H1 is benchmark-dependent, H2 is inconclusive and underpowered, and H3 is not testable here."
     )
     para(doc, abs_text, space_after=6)
     para(doc, "Index Terms: dermoscopy, hair removal, diffusion models, vision transformer, "
@@ -330,7 +333,8 @@ def build():
     # I. INTRODUCTION
     heading(doc, "I. INTRODUCTION")
     para(doc, "Skin cancers, including melanoma and keratinocyte carcinoma, are common "
-    "malignancies [1]-[3], while benign pigmented lesions are frequent in dermoscopic "
+    "malignancies globally [1], [2]; reference [3] reports United States figures, while "
+    "benign pigmented lesions are frequent in dermoscopic "
     "practice. Dermoscopy is the standard non-invasive examination [4], [5]. Automated "
     "classification from dermoscopic photographs reached dermatologist-level "
     "performance in a curated study [6]; the ISIC challenges provided large benchmark "
@@ -350,13 +354,13 @@ def build():
               "classically cleaned images. H3: explanation maps localise the lesion more strongly "
               "after hair removal.")
     para(doc, "Prior evaluations rarely combine a frozen lesion-grouped split, matched "
-    "input arms, a leakage-controlled training protocol, pre-specified (committed before the run) "
+    "input arms, a leakage-controlled training protocol, pre-specified "
     "statistics and an audit of the published checkpoint. This study "
     "combines these components. Its contributions are:")
     for t in [
         "1) A cohort and split audit of ISIC collection 212, with 1,705 extra images quarantined and a frozen lesion-grouped split (SHA-256 fda56cf3...).",
         "2) A retuned hair detector validated on 395 independent labelled images, with specificity rising from 0.038 to 0.923, followed by complete reprocessing of the affected arms.",
-        "3) A matched four-arm ViT-B/16 experiment with three pre-specified (committed before the run) seeds, extended to eight seeds, evaluated with a two-level lesion-group bootstrap and Holm correction.",
+        "3) A matched four-arm ViT-B/16 experiment with three pre-specified seeds, extended to eight seeds, evaluated with a two-level lesion-group bootstrap and Holm correction.",
         "4) A reproduction audit of the released DM-AHR checkpoint, including a bit-identical comparison against the authors' own sampler on ten public pairs.",
         "5) A validation-only decision rule that stopped further generator training, with the full cost and evidence recorded.",
     ]:
@@ -586,6 +590,11 @@ def build():
     str(SMP_CFG["xai_pointing_tolerance_px"]) + " px). The shuffled-mask "
     "random-patch baseline and the fixed-centre Gaussian map are distinct "
     "controls, neither a learned chance level.")
+    para(doc, "A pre-specified pilot on " + str(REC["gradcam_cause"]["n"]) +
+    " validation images (arm A, seed 42) examined border saliency; it is a pilot, "
+    "not a confirmatory test. Removing edge saliency changed lesion recall by only " +
+    fnum(REC["gradcam_cause"]["mean_recall_delta"], 3) +
+    " on average, so the cause of the border activation remains unresolved.")
     heading(doc, "F. Metrics and Statistical Protocol", 2)
     para(doc, "Classification reported macro-F1, weighted F1, balanced accuracy, per-class "
               "precision, recall, specificity and area under the curve. Image quality used PSNR, "
@@ -596,9 +605,10 @@ def build():
               "were floored at 2/(10,000+1); Holm correction was applied separately to planned and "
               "secondary-control families.")
     heading(doc, "G. Audit Protocol", 2)
-    para(doc, "The iteration decision was pre-specified (committed before the run) in a file committed before any run, with a "
-              "USD 10 cap and four GO gates. Scripts were committed before execution. Failed jobs "
-              "were fixed and rerun rather than bypassed. Every skip, hash and cost entry was logged.")
+    para(doc, "In this paper, the term pre-specified (committed before the run) means committed to a file before the relevant run; the short form pre-specified is used thereafter. "
+    "The iteration decision was pre-specified in a file committed before any run, with a "
+    "USD 10 cap and four GO gates. Scripts were committed before execution. Failed jobs "
+    "were fixed and rerun rather than bypassed. Every skip, hash and cost entry was logged.")
 
     # IV. IMPLEMENTATION
     heading(doc, "IV. IMPLEMENTATION")
@@ -750,10 +760,10 @@ def build():
     "diagnosis below did not establish a cause for its hot spots, so primary Grad-CAM "
     "is treated as uninterpretable for lesion localisation and excluded from the H3 "
     "argument. H3 therefore rests on attention rollout and the patch-grid sensitivity "
-    "map, both still subject to the seed-spread rule; H3 is inconclusive.")
+    "map, both still subject to the seed-spread rule; H3 is not testable here.")
     if "gradcam_cause" in REC:
         bc = REC["gradcam_cause"]
-        para(doc, "A pre-specified per-image diagnosis on " + str(bc["n"]) +
+        para(doc, "A pre-specified per-image pilot on " + str(bc["n"]) +
                   " validation images (arm A, seed 42) found " +
                   str(bc["edge_dominated_ln1"]) + "/" + str(bc["n"]) +
                   " edge-dominated primary maps (more than half of the top-20% saliency "
@@ -772,9 +782,10 @@ def build():
                   "; " + ("border tokens explain the localisation artefact" if
                            bc["cause_criterion_met"] else
                            "no cause for the border activation was established") +
-                  ". Primary Grad-CAM is therefore excluded from the H3 argument. "
-                  "Source: reports/gradcam_border_prespec.md and "
-                  "final_round/gradcam_cause_per_image.csv.")
+                  ". Removing edge saliency therefore barely changed lesion recall, and the "
+                  "cause remains unresolved. Primary Grad-CAM is therefore excluded from the "
+                  "H3 argument. Source: reports/gradcam_border_prespec.md and "
+                   "final_round/gradcam_cause_per_image.csv.")
     elif BORDER is not None:
         para(doc, "Border and corner hot spots were investigated on 12 validation images. "
                   "Edge tokens had slightly higher mean norm than centre tokens (" +
@@ -809,15 +820,18 @@ def build():
               "(d) no recipe shortcut, NOT RUN. The rule therefore returned STOP. Figure 5 shows "
               "the curve.")
     figure(doc, FIGS / "iteration_curve.png",
-           "Validation-only partial-noise gain versus generator iterations. Source: reports/iteration_decision.md.")
+    "Validation-only partial-noise gain versus generator iterations. Circles: three "
+    "snapshots on our lineage (25k, 50k, 55k; archived bf16). Square, triangle and cross: "
+    "the 50k snapshot, the 70k fine-tune and the released checkpoint re-scored in fp32. "
+    "Source: reports/iteration_decision.md.")
     heading(doc, "F. Implementation Verification", 2)
     table(doc, ["Verification item", "Evidence produced", "Finding"], [
         ["1. Released-checkpoint adapter", "Adapter vs authors' code, 10 DERMAHAIR pairs, 40 PNGs and per-pair CSV",
          "Bit-identical outputs; mean PSNR " + fnum(P1["mean_upstream_psnr"], 3) + " dB for both"],
         ["2. DullRazor parameters and lesion safety", "20 before/after images, 60 PNGs, frozen configs, lesion-change CSV",
          "Kernel 11, thresholds 24/24, Telea radius 3; 4.4% of lesion pixels changed >10/255"],
-        ["3. Training iterations", "Run logs, learning-curve JSONs, pre-specified (committed before the run) decision report",
-         "50k base + 20k fine-tune; STOP because pre-specified (committed before the run) gate (b) failed on our own "
+        ["3. Training iterations", "Run logs, learning-curve JSONs, pre-specified decision report",
+         "50k base + 20k fine-tune; STOP because pre-specified gate (b) failed on our own "
          "25k-55k lineage; gates (c),(d) not run"],
         ["4. Split, preprocessing and labels", "Cohort audit, acceptance gates, geometry tests, reconciliation note",
          "Zero group overlap, split hash fda56cf3..., image-label agreement true"],
@@ -839,10 +853,13 @@ def build():
     " dB for our Cv2 arm. H2 is inconclusive and underpowered: point "
     "estimates favour original images, no comparison survived Holm "
     "correction, and the study is not sized to resolve differences of this "
-    "magnitude; this is not proof of no effect. H3 is inconclusive because "
-    "primary Grad-CAM is uninterpretable for lesion localisation and was "
-    "excluded from the argument, while rollout and patch-grid comparisons "
-    "were struck by the seed-spread rule.")
+    "magnitude; this is not proof of no effect. H3 is not testable here: primary "
+    "Grad-CAM (ln_1) was excluded as uninterpretable and rollout/patch-grid "
+    "comparisons were struck by the seed-spread rule. Off-centre rollout recall "
+    "exceeded the shifted-Gaussian control by " +
+    fnum(min(q["delta"] for q in REC["rollout_offcentre_vs_shiftgauss"].values()), 3) + "-" +
+    fnum(max(q["delta"] for q in REC["rollout_offcentre_vs_shiftgauss"].values()), 3) +
+    " recall points across arms, a descriptive observation from Figure 4.")
     heading(doc, "B. Reported A-Score Drift", 2)
     ad = PN["A_drift"]
     para(doc, "Arm A macro-F1 is reported as " + fnum(ad["v2_3seed_full"], 3) + " (v2 three seeds), "
@@ -855,14 +872,14 @@ def build():
               "as seed-set drift, not a result.")
     heading(doc, "C. Why More Training Was Not Attempted", 2)
     para(doc, "The first diffusion run failed because of inverted noise-level encoding, a defect "
-              "fixed and covered by contract tests. The pre-specified (committed before the run) iteration rule was applied "
+              "fixed and covered by contract tests. The pre-specified iteration rule was applied "
               "to our own lineage of three snapshots at 25k, 50k and 55k, scored on the same "
               "validation pairs with mixed bf16/fp32 samplers. Gate (b) failed because no doubling "
               "pair with a per-pair CI was available and the archived 25k to 50k gain of 0.953 dB "
                             "could not be certified; gates (c) and (d) were not run after the STOP. The "
               "released-checkpoint comparison is contextual only and was not used as "
               "iteration-curve evidence for our lineage. Stopping followed the "
-              "pre-specified (committed before the run) rule, "
+              "pre-specified rule, "
               "not a claim that longer training was proven worse. Reporting a null "
               "result honestly is a valid outcome.")
     heading(doc, "D. Threats to Validity", 2)
@@ -888,12 +905,12 @@ def build():
     "the released diffusion checkpoint was stronger on DERMAHAIR, no cleaned "
     "arm established a classification improvement and the published figure "
     "was not reproduced. H1 is benchmark-dependent, H2 remains inconclusive "
-    "and underpowered, and H3 remains inconclusive. The released checkpoint "
+    "and underpowered, and H3 is not testable here. The released checkpoint "
     "is out-of-distribution relative to our lineage, so the long-horizon "
     "comparison is contextual. Absence of a significant improvement is not "
     "proof that hair removal cannot help. The work contributes a frozen and "
     "audited split, an independently retuned detector, a matched multi-arm "
-    "evaluation, a pre-specified (committed before the run) statistical protocol and a transparent "
+    "evaluation, a pre-specified statistical protocol and a transparent "
     "cost-controlled decision to stop.")
     para(doc, "Future work should acquire paired natural hairless references, use expert-traced "
               "lesion masks, evaluate lesion-preserving removal explicitly and test downstream "
@@ -934,8 +951,10 @@ def build():
     para(doc, "Per-class values are seed-specific point estimates for seed 42; the accompanying CSV "
               "contains all seeds, both subsets, CIs, the weighted-F1 column and the replicate "
               "count. Lesion-mask area differs by arm geometry (A/B 0.455, 128 px arms 0.374 of "
-              "the model frame), so overlap values are area-dependent; the mask-area-normalised "
-              "lesion-masking result is reported in Appendix F.", size=9)
+              "the model frame), so overlap values are area-dependent. Table XVI reports the "
+              "mask-area-normalised lesion-masking confidence drop on " + str(MN["A"]["n"]) +
+              " test images with " + str(len(MN["A"]["seeds"].split(";"))) +
+              " seeds.", size=9)
 
     heading(doc, "APPENDIX B. EIGHT-SEED COMPARISONS")
     arows = []
@@ -1024,19 +1043,17 @@ def build():
     "are detector hair masks; overlays blend the mask into the original. No "
     "paired hairless reference exists. Source: external validation sheet.", width=6.6)
 
-    # Final-round additions (pre-specified (committed before the run) in reports/prereg_final_round.md).
+    # Final-round additions (pre-specified in reports/prereg_final_round.md).
     if (FR / "w2_frozen_params.json").exists():
         import json as _json
         p2 = _json.loads((FR / "w2_frozen_params.json").read_text())
         heading(doc, "APPENDIX F. FINAL-ROUND VERIFICATION")
-        table(doc, ["Item", "Setting / result"], [
-            ["Mask-restricted paste-back", f"tau={int(p2['tau'])}, dilate={int(p2['dilate'])}, retuned detector mask"],
-            ["Validation images", str(int(p2['n']))],
-            ["Original pixels preserved", f"{float(p2['unchanged_fraction'])*100:.2f}%"],
-            ["Mask fraction", f"{float(p2['mask_fraction'])*100:.2f}%"],
-        ], caption="Frozen paste-back setting chosen on validation only; test not used for "
-        "the choice. The 99.62% preserved-pixel value is the complement of "
-        "the 0.38% masked region, not an independent image-quality metric.")
+        para(doc, "A separate mask-restricted fill was frozen on " + str(int(p2["n"])) +
+        " validation images (tau=" + str(int(p2["tau"])) + ", dilate=" +
+        str(int(p2["dilate"])) + "). It preserved " +
+        f"{float(p2['unchanged_fraction'])*100:.2f}% of original pixels, the complement "
+        "of the masked region, not an independent image-quality measure. No "
+        "PSNR or SSIM was computed for this fill.", size=9)
         if (FR / "w5_summary_test.json").exists():
             s5 = _json.loads((FR / "w5_summary_test.json").read_text())
             rows=[]
@@ -1057,7 +1074,7 @@ def build():
             "classical arm shows the largest lesion-masking confidence drop. "
             "These are measured fidelity and sensitivity findings, not evidence "
             "of improved classification. An earlier full-resolution paste-back "
-            "of the diffusion fill failed its pre-specified (committed before the run) validation gates "
+            "of the diffusion fill failed its pre-specified validation gates "
             "(decision D36: coarse 31.76 dB / 0.831 SSIM failed D1 and D2; "
             "thin 33.33 dB / 0.846 passed D1 but failed D2 at the 0.90 bar). "
             "No Cv2p test images were built and no ViT was trained. The masked "

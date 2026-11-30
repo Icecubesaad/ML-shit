@@ -38,6 +38,15 @@ out["random_patch_v2"] = {r["arm"]: float(r["baseline_rand_patch"]) for _, r in 
 pi = pd.read_csv(LOGS / "xai_v2" / "xai_A_seed42_test.csv")
 out["random_patch_v2"]["frame"] = str(pi["frame"].iloc[0])
 
+# 1d. Off-centre rollout versus the shifted-Gaussian control (descriptive only)
+xs2 = pd.read_csv(V2 / "phase6_xai_summary_v2.csv")
+ro = xs2[(xs2["frame"] == "off_centre") & (xs2["method"] == "rollout") &
+         (xs2["metric"] == "recall")]
+out["rollout_offcentre_vs_shiftgauss"] = {
+    r["arm"]: {"recall": float(r["mean"]), "gauss": float(r["baseline_gauss"]),
+               "delta": float(r["mean"] - r["baseline_gauss"])} for _, r in ro.iterrows()
+}
+
 # 2. Matched DERMAHAIR set: released 704 names, Cv2 restricted to those names.
 rep = pd.read_csv(LOGS / "dermahair_repro_pairs.csv")
 rel = rep[rep["setting"] == "full_2000_bf16"][["cls", "name", "psnr_up", "ssim_up"]].dropna()

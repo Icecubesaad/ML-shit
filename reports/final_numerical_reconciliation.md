@@ -153,3 +153,25 @@ eports/final_round/fig6_selection.csv).
 - **Table XIX**: Holm p displayed as <0.0004, computed from the bootstrap floor 2/(5000+1).
 - **Citations**: Abbas et al. full text downloaded from the author page; its DullRazor
   blurring claim is explicit. Reference [21] ISIC Archive URL verified live on 1 Dec 2026.
+
+## 9. Third-round consistency fixes (final)
+
+- **Terminology**: `pre-specified (committed before the run)` is defined exactly once in
+  Methods III.G; all other occurrences use `pre-specified`. Enforced by new gate G-TERM.
+- **Off-centre rollout versus shifted Gaussian** (`phase6_xai_summary_v2.csv`, frame
+  `off_centre`, method `rollout`, metric `recall`): recall minus `baseline_gauss` is
+  A +0.1133, B +0.1241, A* +0.1192, Cv2 +0.1199. Reported as 0.113-0.124 recall points,
+  descriptive only, in the abstract and Discussion VI.A.
+- **Border pilot**: the 12-image arm-A/seed-42 diagnosis is labelled a pilot in Methods III
+  and Results V.D; zeroing edge saliency changed mean lesion recall by -0.0154, so the cause
+  is explicitly unresolved.
+- **Fig. 5 caption**: archived 25k/50k/55k points are bf16; the 50k, 70k and released points
+  are fp32 re-scorings (source: `experiments/iteration_decision/analyze_iteration.py` and
+  `reports/iteration_decision.md`).
+- **Table XVI**: no PSNR/SSIM artifact exists for the mask-restricted fill on the 120
+  validation images (`w2_val_grid.csv` has coverage/lesion-change columns only), so the table
+  was deleted and the D36 sentence plus an artifact-derived sentence retained. The
+  lesion-masking table is therefore Table XVI; Appendix A now points to Table XVI.
+- **Reference [3]** is US incidence data and is qualified as such in the introduction.
+  Reference [21] resolves to the canonical `https://www.isic-archive.com/` (both www and
+  non-www forms redirect there); no URL change was needed.

@@ -27,6 +27,9 @@ STALE_PHRASES = {
     "404/7011": "superseded",
     "The released iteration-curve evidence.": "",
     "random-patch baseline from the earlier eight-seed analysis": "",
+    "H3 is inconclusive": "",
+    "H3 remains inconclusive": "",
+    "A pre-specified per-image diagnosis on": "",
 }
 
 
@@ -62,14 +65,21 @@ def main() -> int:
                   else f"{len(STALE_PHRASES)} stale phrases checked; none active",
     })
 
-    fig_labels = [int(n) for n in re.findall(r"Fig\. (\d+)\.", raw)]
+    fig_labels = [int(n) for n in re.findall(r"^Fig\. (\d+)\.", raw, re.M)]
     prose_figs = [int(n) for n in re.findall(r"Figure (\d+)", raw)]
     fig_ok = fig_labels == list(range(1, len(fig_labels) + 1))
     refs_ok = all(1 <= n <= len(fig_labels) for n in prose_figs)
-    table_labels = re.findall(r"TABLE ([IVXLCDM]+|\d+)", raw)
+    table_labels = re.findall(r"^TABLE ([IVXLCDM]+|\d+)", raw, re.M)
     expected = [roman(i) for i in range(1, len(table_labels) + 1)]
     tbl_ok = table_labels == expected
     dup_ok = len(fig_labels) == len(set(fig_labels)) and len(table_labels) == len(set(table_labels))
+    n_def = len(re.findall(r"pre-specified \(committed before the run\)", text))
+    results.append({
+        "gate": "G-TERM",
+        "status": "PASS" if n_def == 1 else "FAIL",
+        "detail": f"long-form definition occurrences={n_def}; expected exactly 1 in III.G",
+    })
+
     results.append({
         "gate": "G-XREF",
         "status": "PASS" if (fig_ok and refs_ok and tbl_ok and dup_ok) else "FAIL",

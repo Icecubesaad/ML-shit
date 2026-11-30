@@ -392,3 +392,9 @@ See decision log D30. The fixed trainer was tested on validation pairs only; the
 - Generator patched: abstract conjunction, pre-specified terminology everywhere, VI.C contextual statement, Fig. 6/7 method citations, duplicate cost row removed and lower bound stated, [21] cited and [6]/[7]/[8] separated.
 - Rebuilt DOCX/PDF: 14 pages, 19 tables (I-XIX), 8 figures, 24 references. scripts/check_paper_gates.py added: G-PHRASE PASS, G-XREF PASS. qc_pdf.py: all content assertions PASS. All 14 pages re-inspected.
 - Updated reports/final_numerical_reconciliation.md, reports/paper_defects.md, reports/paper_qc_pages.md and decision log D39; refreshed deliverable ZIP.
+
+## 2026-12-01 - Third-round final consistency fixes
+
+- No training or checkpoint change. Exact-string patching only; structural verification added (DOCX table/figure counts before rendering).
+- Terminology definition centralised, H3 verdict changed to not testable here, border pilot labelled, Fig. 5 precision stated, Appendix A pointer corrected, paste-back table deleted because no PSNR/SSIM artifact exists, [3] qualified as US data, [21] URL checked.
+- Rebuilt DOCX/PDF: 14 pages, 18 tables (I-XVIII), 8 figures, 24 references. Gates G-PHRASE/G-TERM/G-XREF PASS; all PDF content assertions PASS. Updated reconciliation, defect and QC reports; refreshed ZIP.

@@ -12,17 +12,16 @@ doc = fitz.open(PDF)
 report = {"pages": doc.page_count, "page_text": [], "issues": []}
 
 checks = {
-    "stop_reason_table": r"STOP because pre-specified \(committed before the run\) gate \(b\) failed",
+    "stop_reason_table": r"STOP because pre-specified gate \(b\) failed",
     "no_725k_stop": r"STOP because a ~725k",
     "h1_mixed": r"H1 is (mixed|benchmark-dependent)",
     "h2_underpowered": r"H2 (is|remains) inconclusive and underpowered",
-    "h3_inconclusive": r"H3 (is|remains) inconclusive",
-    "random_patch": r"near the random-patch baseline",
+    "random_patch": r"near the (geometry-matched )?random-patch baseline",
     "no_at_or_below_chance": r"at or below random chance",
     "matched_704": r"same 704 DERMAHAIR image IDs",
     "detector_402": r"train 402/7011",
     "external_appendix": r"APPENDIX G\. EXPLORATORY EXTERNAL REAL-HAIR",
-    "pasteback_gate": r"failed its pre-specified \(committed before the run\) validation gates",
+    "pasteback_gate": r"failed its pre-specified validation gates",
     "cost_hours": r"GPU-h",
     "abbas_methodological": r"comparative methodological study",
     "no_clinical_eval_abbas": r"A clinical evaluation of DullRazor",
@@ -37,6 +36,12 @@ checks = {
     "holm_floor": r"<0\.0004",
     "lower_bound": r"this is a lower bound, not an invoice amount",
     "reference21": r"Archive \[21\]",
+    "h3_not_testable": r"H3 is not testable here",
+    "term_defined": r"pre-specified \(committed before the run\) means committed",
+    "pilot_label": r"12-image pilot|pilot on 12 validation images",
+    "fig5_precision": r"archived bf16.*re-scored in fp32",
+    "table_xvi_pointer": r"Table XVI reports the",
+    "us_qualified": r"reference \[3\] reports United States figures",
 }
 all_text = re.sub(r"\s+", " ", "\n".join(p.get_text() for p in doc))
 report["checks"] = {
