@@ -106,7 +106,8 @@ def gradcam_border() -> dict:
             with MultiLayerGradCAM(model) as cam:
                 grids,_=cam(x)
             for key,col in (("last_ln1","ln1_edge_vs_center"),("patch_grid","patch_edge_vs_center")):
-                a=grids[key][0].cpu().numpy()
+                z=grids[key][0]
+                a=z.cpu().numpy() if hasattr(z,"cpu") else np.asarray(z)
                 e=np.mean(np.concatenate([a[0,:],a[-1,:],a[:,0],a[:,-1]]))
                 c=np.mean(a[1:-1,1:-1]); res[col].append(float(e/(c+1e-9)))
             conf0=float(torch.softmax(logits.float(),1).max())
