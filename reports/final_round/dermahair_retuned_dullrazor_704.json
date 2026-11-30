@@ -1,0 +1,10 @@
+{
+  "n_pairs": 707,
+  "n_valid": 704,
+  "retuned_detector_sha256": "288c8c9a0d76ed81e095a6dba2551508558f85b2cc285fdb3acb9f01ba3136c9",
+  "dullrazor_config_sha256": "084f55b7b1847be0abb8c75c128184e0a66a08efe1c26175e06622298a26e6ec",
+  "psnr_up": 25.29346124709427,
+  "ssim_up": 0.7691147350018184,
+  "psnr_sk": 25.29346124709427,
+  "ssim_sk": 0.7446414102391589
+}
