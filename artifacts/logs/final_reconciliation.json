@@ -22,15 +22,19 @@
     }
   },
   "dermahair_matched": {
-    "released_n": 707,
+    "released_n": 704,
     "cv2_n_raw": 707,
-    "cv2_n_matched": 707,
-    "released_psnr": 35.23994626747764,
-    "released_ssim": 0.9177576098697595,
-    "cv2_psnr_matched": 25.36327434070386,
-    "cv2_ssim_matched": 0.7303827433094078,
-    "psnr_delta_cv2_minus_released": -9.876671926773781,
-    "unmatched_names": []
+    "cv2_n_matched": 704,
+    "excluded_names": [
+      "dfskin_69.jpg",
+      "melskin_8.jpg",
+      "vascskin_44.jpg"
+    ],
+    "released_psnr": 35.23948914684275,
+    "released_ssim": 0.9174804641781232,
+    "cv2_psnr_matched": 25.341775565121846,
+    "cv2_ssim_matched": 0.7300134205753985,
+    "psnr_delta_cv2_minus_released": -9.897713581720904
   },
   "astar_8seed": [
     {
@@ -143,5 +147,18 @@
     "A100-40GB": 4861.98,
     "A100-80GB": 2296.27,
     "NVIDIA A10": 7.779999999999999
+  },
+  "gpu_hours": {
+    "A100-80GB": 2.1820472222222222,
+    "A100-40GB": 1.7651611111111112,
+    "A10": 0.002161111111111111,
+    "unspecified_cuda": 3.583911111111112,
+    "all_gpu_labelled": 7.533280555555557
+  },
+  "gpu_cost_usd_estimated": {
+    "A100-80GB": 5.45162678,
+    "A100-40GB": 3.7047201399999996,
+    "priced_total": 9.156346919999999,
+    "unpriced_gpu_hours": 3.5860722222222234
   }
 }

@@ -1,0 +1,187 @@
+{
+  "pages": 14,
+  "page_text": [
+    {
+      "page": 1,
+      "chars": 4518,
+      "tables": [],
+      "figures": [],
+      "headings": [
+        "I. INTRODUCTION"
+      ]
+    },
+    {
+      "page": 2,
+      "chars": 4801,
+      "tables": [
+        "I",
+        "II"
+      ],
+      "figures": [],
+      "headings": [
+        "II. RELATED WORK",
+        "III. METHODOLOGY"
+      ]
+    },
+    {
+      "page": 3,
+      "chars": 5330,
+      "tables": [
+        "III"
+      ],
+      "figures": [
+        "1"
+      ],
+      "headings": []
+    },
+    {
+      "page": 4,
+      "chars": 5299,
+      "tables": [
+        "IV",
+        "V"
+      ],
+      "figures": [],
+      "headings": [
+        "IV. IMPLEMENTATION",
+        "V. RESULTS"
+      ]
+    },
+    {
+      "page": 5,
+      "chars": 3139,
+      "tables": [
+        "VI",
+        "VII",
+        "VIII"
+      ],
+      "figures": [
+        "2",
+        "3"
+      ],
+      "headings": []
+    },
+    {
+      "page": 6,
+      "chars": 4101,
+      "tables": [
+        "IX",
+        "X"
+      ],
+      "figures": [
+        "4",
+        "5"
+      ],
+      "headings": []
+    },
+    {
+      "page": 7,
+      "chars": 5289,
+      "tables": [],
+      "figures": [],
+      "headings": [
+        "VI. DISCUSSION",
+        "VII. CONCLUSION AND FUTURE WORK"
+      ]
+    },
+    {
+      "page": 8,
+      "chars": 4510,
+      "tables": [
+        "XI"
+      ],
+      "figures": [],
+      "headings": [
+        "APPENDIX A. PER-CLASS CLASSIFICATION METRICS"
+      ]
+    },
+    {
+      "page": 9,
+      "chars": 2732,
+      "tables": [
+        "XII",
+        "XIII",
+        "XIV"
+      ],
+      "figures": [],
+      "headings": [
+        "APPENDIX B. EIGHT-SEED COMPARISONS",
+        "APPENDIX C. PAIRED IMAGE-QUALITY CONTRASTS"
+      ]
+    },
+    {
+      "page": 10,
+      "chars": 1809,
+      "tables": [
+        "XV"
+      ],
+      "figures": [],
+      "headings": [
+        "APPENDIX D. COST SUMMARY",
+        "APPENDIX E. ARTIFACT INDEX"
+      ]
+    },
+    {
+      "page": 11,
+      "chars": 296,
+      "tables": [],
+      "figures": [
+        "6"
+      ],
+      "headings": []
+    },
+    {
+      "page": 12,
+      "chars": 1764,
+      "tables": [
+        "XVI",
+        "XVII"
+      ],
+      "figures": [
+        "7"
+      ],
+      "headings": [
+        "APPENDIX F. FINAL-ROUND VERIFICATION"
+      ]
+    },
+    {
+      "page": 13,
+      "chars": 862,
+      "tables": [
+        "XVIII"
+      ],
+      "figures": [
+        "8"
+      ],
+      "headings": [
+        "APPENDIX G. EXPLORATORY EXTERNAL REAL-HAIR VALIDATION"
+      ]
+    },
+    {
+      "page": 14,
+      "chars": 676,
+      "tables": [
+        "XIX"
+      ],
+      "figures": [],
+      "headings": []
+    }
+  ],
+  "issues": [],
+  "checks": {
+    "stop_reason_table": true,
+    "no_725k_stop": false,
+    "h1_mixed": true,
+    "h2_underpowered": true,
+    "h3_inconclusive": true,
+    "random_patch": true,
+    "no_at_or_below_chance": false,
+    "matched_704": true,
+    "detector_402": true,
+    "external_appendix": true,
+    "pasteback_gate": true,
+    "cost_hours": true,
+    "abbas_methodological": true,
+    "no_clinical_eval_abbas": false
+  }
+}

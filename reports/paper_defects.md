@@ -1,0 +1,27 @@
+# Resolved and unresolved defects — final paper revision
+
+## Resolved
+
+1. **Training-stop explanation.** Table X now states STOP because pre-registered gate (b) failed on our own 25k–55k lineage, with gates (c) and (d) not run. The −2.88 dB released-minus-50k comparison remains only as explicitly contextual evidence in Results V.E. Abstract, discussion and conclusion are consistent.
+2. **Hypothesis verdicts.** H1 = mixed/benchmark-dependent; H2 = inconclusive and underpowered; H3 = inconclusive. Statements implying that hair removal was proven not to help were replaced with "absence of a significant improvement is not proof of no effect."
+3. **DERMAHAIR comparison.** The three pixel-identical pairs were excluded from all three rows by ID; Cv2 was recomputed on the same 704 IDs (`cv2_dermahair_matched704.csv`: 25.34 dB, 0.7300). The table and abstract now use the matched result. The comparison is labelled exploratory.
+4. **Eight-seed A* comparisons.** A−A* and Cv2−A* rows for full and hair-present subsets were added from `phase6_statistical_comparisons_v2_8seed.csv` (Appendix B, Table XII).
+5. **Detector counts.** Recomputed from the frozen manifest: 402/7011 train, 111/1502 validation, 109/1502 test, 622/10015 overall. The unsynchronised 404/7011 value is explicitly superseded.
+6. **Detector limitations.** The paper now explains that 0.570 sensitivity misses ~43% of labelled hair-positive images and states exactly what was re-selected: Cv2 generator training targets, hair-present evaluation subsets, and B/DullRazor preprocessing masks. Model weights, split and Arm A images were not re-selected.
+7. **Grad-CAM language.** "At or below random chance" replaced by "near the random-patch baseline"; the random-patch baseline is distinguished from the fixed-centre Gaussian control; edge/corner findings no longer claim all such activations are harmless; Cv2's slightly-above-baseline value is noted.
+8. **Conclusion.** Explicitly states H1 benchmark-dependent, H2 inconclusive/underpowered, H3 inconclusive.
+9. **External real-hair findings.** Added as Appendix G with the 395-image proxy table, paired-bootstrap CIs and Holm p, the fine-tuning trade-off, and explicit disclosure of no paired natural hairless references, unverified lesion preservation, no blinded human ratings, and a separate detector configuration.
+10. **Reproducibility methods.** Added actual ViT config (optimizer, LR, schedule, batch, augmentation, epochs, patience, seeds, eval geometry), diffusion config (128 px, 2,000 steps, Adam 1e-4, batch 4, dropout 0.2, clipping, sampling), image-quality construction (200 test images × 2 renderers, 400 pairs, renderer parameters, PSNR/SSIM/LPIPS settings), and explainability definitions (target layers, 14×14 reshape, rollout discard 0.9, recall/pointing, two baselines).
+11. **References.** Six DOIs verified against publisher/index pages and added; Abbas et al. re-described as a comparative methodological study; dermatologist claim separated from ISIC challenge references; duplicated DullRazor statement removed; opening wording corrected; rhetorical phrasing removed.
+12. **Supplementary reporting.** Creleased and defective C are explicitly labelled historical exploratory runs with reasons; A-score drift preserved; Appendix F defines area-normalised confidence drop and clarifies that 99.62% is the complement of the 0.38% mask; D36 paste-back gate failure disclosed; run-registry GPU-hours and price-based estimates added with unpriced entries clearly marked; confirmatory versus exploratory labels retained.
+13. **Layout.** Back matter switched to one column; Table IX/X headers kept with data and marked as repeating headers; Figure 6 no longer clipped (20 distinct images verified); Figure 7 replaced with the labelled four-image/12-panel Mendeley sheet with a legend in the caption; Figure 8 enlarged; all table labels now Roman I–XIX; captions kept with figures; all in-text figure/table cross-references verified.
+
+## Unresolved / disclosed limitations (not defects in the paper)
+
+1. The external-validation `primary_inference_summary.json` reports 379 completed and 16 skipped of 395 requested, while `method_summary.csv` and `per_image_predictions.csv` contain 395 rows per method. The paper reports n = 395 from the latter files and the discrepancy is not reconciled in a source artifact.
+2. The external validation final report section 10 says "500 images scored", while the method summary and primary inference configuration use 395. The paper uses 395 as requested and flags the experiment as separate/exploratory.
+3. Eighteen of the 24 references were not re-verified against publisher metadata in this revision; no DOI was added for them and none was invented.
+4. GPU entries whose recorded type is only "cuda" (3.58 h) and the A10 entry cannot be priced from the verified A100 rates; no invoice-level cost exists in the registry.
+5. LPIPS is available in the artifacts for the released checkpoint and DullRazor paired sets, but not for the newly matched Cv2 recomputation; the paper does not claim an LPIPS value for that row.
+6. Page 14 contains only the final paired-bootstrap table. It is not clipped, but the page is sparse; moving it would require shrinking Figure 8 and was not done to preserve legibility.
+7. The paper's licence caveat (HAM10000 CC BY-NC 4.0; DM-AHR README versus LICENSE conflict) and the research-prototype statement remain, as required by project rules.

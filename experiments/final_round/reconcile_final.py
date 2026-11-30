@@ -22,15 +22,21 @@ rep = pd.read_csv(LOGS / "dermahair_repro_pairs.csv")
 rel = rep[rep["setting"] == "full_2000_bf16"][["cls", "name", "psnr_up", "ssim_up"]].dropna()
 rel_names = set(rel["name"])
 cv2 = pd.read_csv(FR / "cv2_dermahair_704.csv")
-cv2m = cv2[cv2["name"].isin(rel_names)].merge(rel, on="name", suffixes=("_cv2", "_rel"))
-out["dermahair_matched"] = {"released_n": len(rel), "cv2_n_raw": len(cv2), "cv2_n_matched": len(cv2m),
-                            "released_psnr": float(rel["psnr_up"].mean()),
-                            "released_ssim": float(rel["ssim_up"].mean()),
-                            "cv2_psnr_matched": float(cv2m["psnr_up_cv2"].mean()),
-                            "cv2_ssim_matched": float(cv2m["pssim_up"].mean()) if "pssim_up" in cv2m else float(cv2m["ssim_up_cv2"].mean())}
-# matched paired difference
-out["dermahair_matched"]["psnr_delta_cv2_minus_released"] = float((cv2m["psnr_up_cv2"]-cv2m["psnr_up_rel"]).mean())
-out["dermahair_matched"]["unmatched_names"] = sorted(list(set(cv2["name"]) - rel_names))[:10]
+# 3 pairs have pixel-identical hairy and clean references (infinite floor PSNR) and
+# are excluded from every released-checkpoint mean. Exclude exactly the same IDs here.
+floor = rep[rep["setting"] == "hairy_input_floor"]
+excluded = set(floor.loc[~np.isfinite(floor["psnr_up"]), "name"])
+cv2m = cv2[~cv2["name"].isin(excluded)]
+relm = rel[~rel["name"].isin(excluded)]
+assert len(cv2m) == len(relm) == 704
+out["dermahair_matched"] = {"released_n": len(relm), "cv2_n_raw": len(cv2), "cv2_n_matched": len(cv2m),
+                            "excluded_names": sorted(excluded),
+                            "released_psnr": float(relm["psnr_up"].mean()),
+                            "released_ssim": float(relm["ssim_up"].mean()),
+                            "cv2_psnr_matched": float(cv2m["psnr_up"].mean()),
+                            "cv2_ssim_matched": float(cv2m["ssim_up"].mean())}
+out["dermahair_matched"]["psnr_delta_cv2_minus_released"] = out["dermahair_matched"]["cv2_psnr_matched"] - out["dermahair_matched"]["released_psnr"]
+cv2m.to_csv(FR / "cv2_dermahair_matched704.csv", index=False)
 
 # 3. Eight-seed A* comparisons
 s8 = pd.read_csv(V2 / "phase6_statistical_comparisons_v2_8seed.csv")
@@ -72,6 +78,17 @@ if rr.exists():
     for r in recs:
         sec[r.get("gpu","none")]+=float(r.get("seconds") or 0)
     out["gpu_seconds"]=dict(sec)
+    a80 = sec["NVIDIA A100-SXM4-80GB"] + sec["A100-80GB"]
+    a40 = sec["NVIDIA A100-SXM4-40GB"] + sec["A100-40GB"]
+    other = sec["NVIDIA A10"]
+    unspecified = sec["cuda"]
+    out["gpu_hours"] = {"A100-80GB": a80/3600, "A100-40GB": a40/3600,
+                        "A10": other/3600, "unspecified_cuda": unspecified/3600,
+                        "all_gpu_labelled": (a80+a40+other+unspecified)/3600}
+    out["gpu_cost_usd_estimated"] = {"A100-80GB": a80*0.000694,
+                                     "A100-40GB": a40*0.000583,
+                                     "priced_total": a80*0.000694 + a40*0.000583,
+                                     "unpriced_gpu_hours": (other+unspecified)/3600}
 
 (LOGS/"final_reconciliation.json").write_text(json.dumps(out,indent=2,default=float))
 print(json.dumps(out,indent=2,default=float))

@@ -1,0 +1,125 @@
+# Final numerical reconciliation — publication-readiness revision
+
+Scope: all values below were recomputed from files that already existed before this revision.
+No model was trained, fine-tuned, or re-scored on a new test checkpoint. The generator
+`scripts/94_build_full_paper.py` reads the reconciliation artifact at build time; it does not
+contain hand-entered experimental numbers except where a value is explicitly documented as
+historical context.
+
+Machine-readable source: `artifacts/logs/final_reconciliation.json` (built by
+`experiments/final_round/reconcile_final.py`).
+
+## 1. Detector counts — frozen v2 manifest
+
+Source: `reports/final_round/hair_screening_v2.csv`, retrieved from Modal volume
+`dmahr-vit-vol`, 10,015 rows, columns `image_id, split, dx, group_id, hair_coverage,
+hair_present, detector_config_sha256`.
+
+| Split | hair-present | Images | Rate |
+|---|---:|---:|---:|
+| Train | 402 | 7,011 | 5.7338% |
+| Validation | 111 | 1,502 | 7.3901% |
+| Test | 109 | 1,502 | 7.2570% |
+| All | 622 | 10,015 | 6.2107% |
+
+The earlier "404 / 7,011 (5.76%)" train figure was from an unsynchronised summary and is
+superseded. The 6.2% versus 7.7% discrepancy in older screening notes is a detector threshold
+difference (1% coverage in the frozen configuration, 12% after retuning), not a change in
+ground-truth hair prevalence. The paper reports the manifest-derived values.
+
+Detected image-level performance on 395 independent labelled images: sensitivity 0.570
+(98/172, Wilson 95% CI 0.495–0.641), specificity 0.923 (24/26, Wilson 95% CI 0.759–0.979),
+pixel Dice 0.420. Old detector: specificity 0.038 (Wilson 0.011–0.130), pixel Dice 0.302.
+Source: `artifacts/logs/paper_numbers.json`.
+
+## 2. DERMAHAIR pair matching
+
+Sources: `artifacts/logs/dermahair_repro_pairs.csv` (707 rows per setting),
+`reports/final_round/cv2_dermahair_704.csv` (707 rows),
+`reports/final_round/dermahair_retuned_dullrazor_704.json` (704 valid),
+`artifacts/logs/dermahair_repro.json` (`n_pairs_excluded_identical = 3`).
+
+Three pairs have pixel-identical hairy and clean references (undefined PSNR) and are excluded
+from every released-checkpoint mean: `dfskin_69.jpg`, `melskin_8.jpg`, `vascskin_44.jpg`.
+Cv2 was recomputed on the same 704 IDs and saved to
+`reports/final_round/cv2_dermahair_matched704.csv`. All rows use the "up" geometry PSNR/SSIM.
+
+| Method | IDs | PSNR (dB) | SSIM |
+|---|---:|---:|---:|
+| Released checkpoint, 2,000 steps | 704 | 35.2395 | 0.91748 |
+| Cv2, matched recomputation | 704 | 25.3418 | 0.73001 |
+| Retuned DullRazor | 704 | 25.2935 | 0.76911 |
+
+Cv2 minus released = −9.8977 dB. The abstract's previous 25.36 dB (707 unfiltered IDs) was
+replaced by the matched 25.34 dB. This comparison is labelled exploratory and non-confirmatory.
+
+## 3. Eight-seed geometry controls
+
+Source: `reports/real_hair_validation/v2/phase6_statistical_comparisons_v2_8seed.csv`.
+
+| Subset | Comparison | Difference | 95% CI | p raw | Holm p |
+|---|---|---:|---|---:|---:|
+| full | A − A* | +0.006 | [−0.027, +0.038] | 0.724 | 0.724 |
+| full | Cv2 − A* | −0.016 | [−0.043, +0.010] | 0.238 | 0.476 |
+| hair_present | A − A* | +0.054 | [−0.036, +0.134] | 0.230 | 0.255 |
+| hair_present | Cv2 − A* | −0.073 | [−0.170, +0.019] | 0.127 | 0.255 |
+
+No Holm-adjusted p is below 0.05. These rows are in Appendix B of the paper.
+
+## 4. A-score drift
+
+Recomputed from the same comparison CSVs (three-seed and eight-seed): v2 three seeds 0.750846;
+v2 eight seeds 0.744017; v1 eight seeds 0.741 ± 0.024 (`reports/PROGRESS.md`, decision D38).
+The difference between the two eight-seed estimates is within the reported seed SD and is
+described as seed-set drift, not a result.
+
+## 5. External real-hair proxy study (separate experiment)
+
+Sources: `reports/real_hair_validation/method_summary.csv`,
+`reports/real_hair_validation/base_vs_finetuned_comparison.csv`,
+`reports/real_hair_validation/primary_inference_summary.json`,
+`reports/real_hair_validation/final_real_hair_validation_report.md`.
+
+| Method | n | Hair changed | Non-hair changed | Residual proxy |
+|---|---:|---:|---:|---:|
+| Base DM-AHR | 395 | 0.377 | 0.064 | 0.342 |
+| Fine-tuned DM-AHR | 395 | 0.394 | 0.080 | 0.315 |
+| DullRazor | 395 | 0.585 | 0.159 | 0.186 |
+
+Paired image-level bootstrap (5,000 replicates, seed 20261117), fine-tuned minus base:
+hair-region change +0.0173 [0.0121, 0.0223], Holm p = 0.000; non-hair change +0.0158
+[0.0115, 0.0198], Holm p = 0.000; residual hair proxy −0.0272 [−0.0363, −0.0182],
+Holm p = 0.000. Reported in Appendix G as proxies only.
+
+## 6. Compute from the run registry
+
+Source: `artifacts/logs/run_registry.jsonl` (127 entries). Seconds were summed by recorded GPU
+label; no cost value exists in the registry itself.
+
+| GPU label | Seconds | GPU-hours | Estimated cost |
+|---|---:|---:|---:|
+| A100-80GB (both label spellings) | 7,855.37 | 2.18 | $5.45 at $0.000694/s |
+| A100-40GB (both label spellings) | 6,354.58 | 1.77 | $3.70 at $0.000583/s |
+| A10 | 7.78 | 0.002 | not priced |
+| cuda (hardware type absent) | 12,902.08 | 3.58 | not priced |
+
+Priced total: $9.16. These are estimates from published unit prices, not invoice totals.
+
+## 7. PDF assertion checks
+
+Checked on the rendered `artifacts/reports/Full_Research_Paper.pdf` (14 pages) with
+`experiments/final_round/qc_pdf.py`; results in `artifacts/logs/paper_qc_report.json`.
+
+| Assertion | Result |
+|---|---|
+| Table stop reason is gate (b), not the −2.88 dB contextual comparison | pass |
+| No "STOP because a ~725k checkpoint was 2.88 dB worse" | pass |
+| H1 mixed / benchmark-dependent; H2 inconclusive and underpowered; H3 inconclusive | pass |
+| "at or below random chance" removed; random-patch baseline distinguished from Gaussian | pass |
+| 704 matched-ID DERMAHAIR comparison present | pass |
+| Detector count 402/7011 present | pass |
+| Appendix G present with separate detector and limitations | pass |
+| Paste-back validation-gate failure disclosed | pass |
+| GPU-hours and estimated costs present | pass |
+| Abbas et al. described as comparative methodological study | pass |
+| No "A clinical evaluation of DullRazor" claim | pass |

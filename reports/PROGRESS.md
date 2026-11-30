@@ -375,3 +375,11 @@ See decision log D30. The fixed trainer was tested on validation pairs only; the
 - Built artifacts/reports/MDPI_Research_Paper.docx/.pdf following the attached MDPI template: A4 single column, Palatino, citation header, Article line, two-line title, author/affiliation block, numbered abstract, Keywords, numbered sections, MDPI References, and back-matter (Author Contributions, Funding, IRB, Data Availability, Conflicts of Interest).
 - All quantitative content read from verified artifacts; same null/negative findings. 8 pages, 9 tables, 5 figures, 24 references. Normalized source to ASCII to remove mojibake; verified PDF has zero non-ASCII characters. Visually inspected page 1.
 - Added both files to the deliverable ZIP under research_paper/.
+
+
+## 2026-11-30 - Publication-readiness revision (editorial/statistical audit only)
+
+- No training, fine-tuning, checkpoint change or new GPU inference. Only CPU-side re-aggregation of existing per-pair CSVs and the run registry.
+- Reconciled detector counts (402/7011 train, 111/1502 val, 109/1502 test, 622/10015 total), matched 704-pair DERMAHAIR comparison (released 35.24 dB, Cv2 25.34 dB, retuned DullRazor 25.29 dB), eight-seed A* controls, A drift, external real-hair proxies and GPU-hours/cost. Machine-readable: artifacts/logs/final_reconciliation.json.
+- Rebuilt scripts/94_build_full_paper.py (backup .pre_revision.py) with corrected stop reason, verdicts, methods detail, Appendix G, verified DOIs and layout fixes. Re-rendered PDF on Modal: 14 pages, 19 tables (Roman I-XIX), 8 figures, 24 references. Original PDF preserved as artifacts/reports/Full_Research_Paper.pre_revision.pdf.
+- All 14 pages visually inspected; 14/14 assertions pass (artifacts/logs/paper_qc_report.json). Added reports/final_numerical_reconciliation.md, reports/paper_defects.md, reports/paper_qc_pages.md; refreshed the deliverable ZIP.
