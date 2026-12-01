@@ -398,3 +398,9 @@ See decision log D30. The fixed trainer was tested on validation pairs only; the
 - No training or checkpoint change. Exact-string patching only; structural verification added (DOCX table/figure counts before rendering).
 - Terminology definition centralised, H3 verdict changed to not testable here, border pilot labelled, Fig. 5 precision stated, Appendix A pointer corrected, paste-back table deleted because no PSNR/SSIM artifact exists, [3] qualified as US data, [21] URL checked.
 - Rebuilt DOCX/PDF: 14 pages, 18 tables (I-XVIII), 8 figures, 24 references. Gates G-PHRASE/G-TERM/G-XREF PASS; all PDF content assertions PASS. Updated reconciliation, defect and QC reports; refreshed ZIP.
+
+## 2026-12-01 - Final submission-ready revision
+
+- Five pre-registered experiments completed on GPU/CPU within the USD 8 cap; measured new spend $5.17. No training or checkpoint change.
+- Manuscript 15 pages, 18 tables, 8 figures, 25 references; supplement 6 pages with cost, artifact index and all new evidence tables. All gates pass; all pages inspected.
+- Added declarations, availability, ethics, contributions/AI disclosure, cover letter, CLAIM checklist and changelog. Venue, authorship and archived DOI remain client decisions.

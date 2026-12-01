@@ -1,0 +1,16 @@
+{
+  "n_random": 6,
+  "n_failure": 6,
+  "arms": [
+    "A",
+    "B",
+    "Astar",
+    "Cv2"
+  ],
+  "discard_ratios": [
+    0.9,
+    0.0
+  ],
+  "selection": "random seed 20261201; failure = lowest rollout insertion AUC in w5_xai_test.csv",
+  "figure": "/new/reports/final_round/xai_overlay_final.png"
+}

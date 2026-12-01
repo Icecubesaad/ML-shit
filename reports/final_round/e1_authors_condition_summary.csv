@@ -1,0 +1,6 @@
+setting,psnr_up,ssim_up,lpips
+released_authors16_10,23.0842,0.6927,0.573
+released_authors16_2000,23.4997,0.6946,0.5746
+released_authors16_50,23.0811,0.6929,0.572
+released_ours128_10,27.5263,0.7534,0.209
+released_ours128_50,27.376,0.7448,0.212

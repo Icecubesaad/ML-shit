@@ -1,0 +1,117 @@
+{
+  "e1": {
+    "within_2db_of_41_04": false,
+    "below_existing_128px_35_24": true,
+    "authors16_2000": {
+      "psnr_up": 23.4997,
+      "ssim_up": 0.6946,
+      "lpips": 0.5746
+    },
+    "existing_128px_2000": {
+      "psnr_up": 35.23994626747764,
+      "ssim_up": 0.9177576098697595,
+      "lpips": 0.0683189378820802
+    },
+    "per_setting": {
+      "released_authors16_10": {
+        "psnr_up": 23.0842,
+        "ssim_up": 0.6927,
+        "lpips": 0.573
+      },
+      "released_authors16_2000": {
+        "psnr_up": 23.4997,
+        "ssim_up": 0.6946,
+        "lpips": 0.5746
+      },
+      "released_authors16_50": {
+        "psnr_up": 23.0811,
+        "ssim_up": 0.6929,
+        "lpips": 0.572
+      },
+      "released_ours128_10": {
+        "psnr_up": 27.5263,
+        "ssim_up": 0.7534,
+        "lpips": 0.209
+      },
+      "released_ours128_50": {
+        "psnr_up": 27.376,
+        "ssim_up": 0.7448,
+        "lpips": 0.212
+      }
+    },
+    "wording": "published protocol cannot be the 16 px pipeline"
+  },
+  "e2": {
+    "split_rule": "sha256(name)[:8] mod 2: 0=tuning, 1=held_out",
+    "n_tuning": 360,
+    "n_held_out": 344,
+    "t0_grid": [
+      600,
+      1000,
+      1500,
+      1999
+    ],
+    "chosen_t0": 1000,
+    "dullrazor_grid": [
+      [
+        11,
+        11,
+        11,
+        11,
+        17,
+        17,
+        17,
+        17,
+        23,
+        23,
+        23,
+        23
+      ],
+      [
+        18,
+        24
+      ],
+      [
+        18,
+        24
+      ]
+    ],
+    "chosen_dullrazor": {
+      "kernel_length": 11,
+      "blackhat": 24,
+      "tophat": 24,
+      "psnr": 24.794079948318842
+    },
+    "operating_resolution": "all methods resized to 128x128 for metrics; DullRazor masks computed at 128x128",
+    "held_out_summary": {
+      "dmahr_rebuilt_tuned": {
+        "n": 344,
+        "psnr": 26.045665741255082,
+        "ci_low": 25.381193872236867,
+        "ci_high": 26.693446326074135,
+        "ssim": 0.7902736874257772
+      },
+      "dmahr_released": {
+        "n": 344,
+        "psnr": 35.52379607459634,
+        "ci_low": 35.097837879339224,
+        "ci_high": 35.953904838034994,
+        "ssim": 0.918617107494879
+      },
+      "dullrazor_tuned": {
+        "n": 344,
+        "psnr": 25.816069583022045,
+        "ci_low": 25.20001378832138,
+        "ci_high": 26.45571186389534,
+        "ssim": 0.7775574325423469
+      }
+    },
+    "timings": {
+      "authors16_2000": 5553.937703132629,
+      "authors16_50": 91.35160398483276,
+      "ours128_50": 91.81676864624023,
+      "authors16_10": 24.82605767250061,
+      "ours128_10": 25.266335248947144
+    }
+  }
+}

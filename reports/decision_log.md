@@ -640,3 +640,13 @@ Authority order applied: `AGENTS.md` > `docs/ACCEPTANCE_CRITERIA.md` > `docs/DEV
 - Fig. 5 caption distinguishes archived bf16 lineage snapshots (25k/50k/55k) from fp32 re-scored points (50k/70k/released).
 - Paste-back settings table deleted: w2_val_grid.csv has no PSNR/SSIM columns, so no image-quality numbers could be added; D36 sentence retained. Table renumbering handled; Appendix A now cites Table XVI.
 - Reference [3] qualified as US data; [21] canonical ISIC Archive URL confirmed; [9] DullRazor-blur claim confirmed from the full text.
+
+## D41 - Final submission-ready revision (validation and exploratory test only)
+
+- Pre-registered reports/prereg_final.md before any new run. Benchmark measured before the >USD 2 job; compute plan written.
+- E1 authors' 16 px condition: 23.50 dB, below the 35.24 dB 128 px result; pre-stated wording "published protocol cannot be the 16 px pipeline".
+- E2 hash split 360/344; tuned t0=1000 and DullRazor kernel 11 thresholds 24/24 on the tuning half; held-out released 35.52 dB, rebuilt DM-AHR 26.05 dB, DullRazor 25.82 dB with overlapping CIs between the latter two.
+- E3 gate (b) re-certified from existing fp32 per-pair outputs; 25k/55k checkpoints absent, recorded deviation; 50k-to-70k gain 0.479 [0.183, 0.770] dB, below the 0.5 dB bar; STOP stands.
+- E4 exploratory hair-added classification on all 1,502 test images with eight frozen Orig checkpoints; hard-renderer cleaning helped both classical and rebuilt arms; no confirmatory verdict changed.
+- E5 detector sweep on 197 tuning images; chosen coverage 0.12; old/retuned sensitivity and specificity both reported. Fig. 7 caption corrected after confirming masks were dataset annotations.
+- Manuscript regenerated with descriptive arm names, no internal IDs in text, family/raw-p columns, abstract 189 words, supplement for cost/artifact index and new evidence tables; all four gates pass.

@@ -1,20 +1,18 @@
 {
-  "pages": 14,
+  "pages": 15,
   "page_text": [
     {
       "page": 1,
-      "chars": 4613,
+      "chars": 4342,
       "tables": [],
-      "figures": [
-        "4"
-      ],
+      "figures": [],
       "headings": [
         "I. INTRODUCTION"
       ]
     },
     {
       "page": 2,
-      "chars": 4935,
+      "chars": 4708,
       "tables": [
         "I",
         "II"
@@ -27,7 +25,7 @@
     },
     {
       "page": 3,
-      "chars": 5446,
+      "chars": 5494,
       "tables": [
         "III"
       ],
@@ -38,9 +36,10 @@
     },
     {
       "page": 4,
-      "chars": 5535,
+      "chars": 5406,
       "tables": [
-        "IV"
+        "IV",
+        "V"
       ],
       "figures": [],
       "headings": [
@@ -50,9 +49,8 @@
     },
     {
       "page": 5,
-      "chars": 3349,
+      "chars": 3054,
       "tables": [
-        "V",
         "VI",
         "VII",
         "VIII"
@@ -64,67 +62,76 @@
     },
     {
       "page": 6,
-      "chars": 4199,
+      "chars": 4060,
       "tables": [
         "IX"
       ],
       "figures": [
         "3",
-        "4",
-        "5"
+        "4"
       ],
       "headings": []
     },
     {
       "page": 7,
-      "chars": 5340,
+      "chars": 4776,
       "tables": [
-        "X"
+        "X",
+        "XI"
       ],
-      "figures": [],
+      "figures": [
+        "5"
+      ],
       "headings": [
-        "VI. DISCUSSION",
-        "VII. CONCLUSION AND FUTURE WORK"
+        "VI. DISCUSSION"
       ]
     },
     {
       "page": 8,
-      "chars": 4753,
+      "chars": 5031,
       "tables": [],
       "figures": [],
-      "headings": []
+      "headings": [
+        "VII. CONCLUSION AND FUTURE WORK"
+      ]
     },
     {
       "page": 9,
-      "chars": 3114,
+      "chars": 4101,
       "tables": [
-        "XI",
-        "XII",
-        "XIII"
+        "XII"
       ],
       "figures": [],
       "headings": [
-        "APPENDIX A. PER-CLASS CLASSIFICATION METRICS",
-        "APPENDIX B. EIGHT-SEED COMPARISONS"
+        "APPENDIX A. PER-CLASS CLASSIFICATION METRICS"
       ]
     },
     {
       "page": 10,
-      "chars": 2478,
+      "chars": 2257,
       "tables": [
-        "XIV",
-        "XV"
+        "XIII",
+        "XIV"
       ],
       "figures": [],
       "headings": [
-        "APPENDIX C. PAIRED IMAGE-QUALITY CONTRASTS",
-        "APPENDIX D. COST SUMMARY",
-        "APPENDIX E. ARTIFACT INDEX"
+        "APPENDIX B. EIGHT-SEED COMPARISONS"
       ]
     },
     {
       "page": 11,
-      "chars": 368,
+      "chars": 555,
+      "tables": [
+        "XV"
+      ],
+      "figures": [],
+      "headings": [
+        "APPENDIX C. PAIRED IMAGE-QUALITY CONTRASTS"
+      ]
+    },
+    {
+      "page": 12,
+      "chars": 328,
       "tables": [],
       "figures": [
         "6"
@@ -132,8 +139,8 @@
       "headings": []
     },
     {
-      "page": 12,
-      "chars": 1636,
+      "page": 13,
+      "chars": 1147,
       "tables": [
         "XVI"
       ],
@@ -145,11 +152,9 @@
       ]
     },
     {
-      "page": 13,
-      "chars": 861,
-      "tables": [
-        "XVII"
-      ],
+      "page": 14,
+      "chars": 1017,
+      "tables": [],
       "figures": [
         "8"
       ],
@@ -158,9 +163,10 @@
       ]
     },
     {
-      "page": 14,
-      "chars": 684,
+      "page": 15,
+      "chars": 1729,
       "tables": [
+        "XVII",
         "XVIII"
       ],
       "figures": [],
@@ -173,17 +179,20 @@
     "no_725k_stop": true,
     "h1_mixed": true,
     "h2_underpowered": true,
-    "random_patch": true,
+    "h3_not_testable": true,
     "no_at_or_below_chance": true,
     "matched_704": true,
     "detector_402": true,
     "external_appendix": true,
     "pasteback_gate": true,
-    "cost_hours": true,
     "abbas_methodological": true,
     "no_clinical_eval_abbas": true,
-    "derma_and_cv2": true,
+    "derma_values": true,
+    "authors_condition": true,
+    "heldout_dmahr": true,
+    "heldout_dullrazor": true,
     "no_pre_registered": true,
+    "no_source_paths": true,
     "contextual_only": true,
     "figure6_cited": true,
     "figure7_cited": true,
@@ -191,13 +200,13 @@
     "geometry_matched": true,
     "gradcam_uninterpretable": true,
     "holm_floor": true,
-    "lower_bound": true,
     "reference21": true,
-    "h3_not_testable": true,
-    "term_defined": true,
     "pilot_label": true,
-    "fig5_precision": true,
     "table_xvi_pointer": true,
-    "us_qualified": true
+    "us_qualified": true,
+    "sensitivity_fell": true,
+    "old_sensitivity": true,
+    "adamw": true,
+    "no_internal_ids": true
   }
 }

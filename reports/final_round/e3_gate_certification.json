@@ -1,0 +1,80 @@
+{
+  "seed": 20261201,
+  "replicates": 10000,
+  "n_pairs": 50,
+  "n_groups": 50,
+  "deviation": "25k/55k checkpoints absent; available fp32 snapshots base50k, ft_v2(70k), released(~725k) used",
+  "snapshots": {
+    "base50k": {
+      "mean": 9.729921723127722,
+      "ci_low": 9.110561823108654,
+      "ci_high": 10.336885440126494,
+      "p_raw": 0.00019998000199980003,
+      "p_holm": 0.0005999400059994001
+    },
+    "ft_v2": {
+      "mean": 10.209325905415625,
+      "ci_low": 9.579415206266946,
+      "ci_high": 10.818073360173205,
+      "p_raw": 0.00019998000199980003,
+      "p_holm": 0.0005999400059994001
+    },
+    "released": {
+      "mean": 6.853224573836144,
+      "ci_low": 6.439187187580766,
+      "ci_high": 7.310679455693787,
+      "p_raw": 0.00019998000199980003,
+      "p_holm": 0.0005999400059994001
+    }
+  },
+  "comparisons": {
+    "ft_v2_minus_base50k": {
+      "mean": 0.4794041822879022,
+      "ci_low": 0.1832359459060011,
+      "ci_high": 0.7703729089389763,
+      "p_raw": 0.0012,
+      "p_holm": 0.0036
+    },
+    "released_minus_base50k": {
+      "mean": -2.8766971492915787,
+      "ci_low": -3.2820307710838845,
+      "ci_high": -2.464964071835989,
+      "p_raw": 0.00019998000199980003,
+      "p_holm": 0.0005999400059994001
+    },
+    "released_minus_ft_v2": {
+      "mean": -3.3561013315794814,
+      "ci_low": -3.7613693600860976,
+      "ci_high": -2.948217107797509,
+      "p_raw": 0.00019998000199980003,
+      "p_holm": 0.0005999400059994001
+    }
+  },
+  "archived_doubling": {
+    "from_k": 25,
+    "to_k": 50,
+    "gain_db": 0.9533421206278554,
+    "per_pair_ci": "NOT AVAILABLE"
+  },
+  "gate_b": {
+    "bar_db": 0.5,
+    "certified_doubling_available": false,
+    "archived_point_estimate_exceeds_bar": true,
+    "available_comparison_mean": 0.4794041822879022,
+    "available_comparison_ci": [
+      0.1832359459060011,
+      0.7703729089389763
+    ],
+    "status": "FAIL",
+    "reason": "no doubling pair with per-pair CI; archived 25k->50k point estimate cannot be certified; available 50k->70k gain is below the 0.5 dB bar"
+  },
+  "gate_c": {
+    "status": "NOT RUN",
+    "reason": "STOP after gate (b) failed"
+  },
+  "gate_d": {
+    "status": "NOT RUN",
+    "reason": "STOP after gate (b) failed"
+  },
+  "verdict": "STOP (procedural, not evidence that longer training is worse)"
+}

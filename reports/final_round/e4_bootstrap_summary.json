@@ -1,0 +1,92 @@
+{
+  "bootstrap": [
+    {
+      "renderer": "hard",
+      "input": "dmahr_rebuilt",
+      "macro_f1": 0.6690285127470509,
+      "ci_low": 0.6230090897137357,
+      "ci_high": 0.7059978913061061,
+      "n_seeds": 8,
+      "n_groups": 1437
+    },
+    {
+      "renderer": "hard",
+      "input": "dullrazor",
+      "macro_f1": 0.7046520324812257,
+      "ci_low": 0.6574599164758534,
+      "ci_high": 0.7416810803863731,
+      "n_seeds": 8,
+      "n_groups": 1437
+    },
+    {
+      "renderer": "hard",
+      "input": "hairy",
+      "macro_f1": 0.6093076977165646,
+      "ci_low": 0.5532470090610788,
+      "ci_high": 0.6617561370304366,
+      "n_seeds": 8,
+      "n_groups": 1437
+    },
+    {
+      "renderer": "standard",
+      "input": "dmahr_rebuilt",
+      "macro_f1": 0.691043285235693,
+      "ci_low": 0.6434304553974702,
+      "ci_high": 0.7289389881073884,
+      "n_seeds": 8,
+      "n_groups": 1437
+    },
+    {
+      "renderer": "standard",
+      "input": "dullrazor",
+      "macro_f1": 0.7137852318627701,
+      "ci_low": 0.6676462783721033,
+      "ci_high": 0.7515645218013978,
+      "n_seeds": 8,
+      "n_groups": 1437
+    },
+    {
+      "renderer": "standard",
+      "input": "hairy",
+      "macro_f1": 0.7136338768302372,
+      "ci_low": 0.6690140264829828,
+      "ci_high": 0.7492204537179556,
+      "n_seeds": 8,
+      "n_groups": 1437
+    }
+  ],
+  "paired": [
+    {
+      "renderer": "hard",
+      "input": "dullrazor",
+      "difference": 0.09534433476466109,
+      "seed_min": 0.03315702537667686,
+      "seed_max": 0.20557545541732003,
+      "n_seeds_positive": 8
+    },
+    {
+      "renderer": "hard",
+      "input": "dmahr_rebuilt",
+      "difference": 0.05972081503048632,
+      "seed_min": -0.06895535811222953,
+      "seed_max": 0.15199315194542273,
+      "n_seeds_positive": 7
+    },
+    {
+      "renderer": "standard",
+      "input": "dullrazor",
+      "difference": 0.00015135503253294047,
+      "seed_min": -0.020931032015711004,
+      "seed_max": 0.011895627267821451,
+      "n_seeds_positive": 4
+    },
+    {
+      "renderer": "standard",
+      "input": "dmahr_rebuilt",
+      "difference": -0.02259059159454413,
+      "seed_min": -0.07302439530555216,
+      "seed_max": 0.011801674180956012,
+      "n_seeds_positive": 1
+    }
+  ]
+}

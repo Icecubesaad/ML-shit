@@ -1,0 +1,36 @@
+{
+  "n_test": 1502,
+  "seeds": [
+    42,
+    123,
+    2026,
+    7,
+    11,
+    17,
+    23,
+    31
+  ],
+  "renderers": [
+    "standard",
+    "hard"
+  ],
+  "inputs": [
+    "hairy",
+    "dullrazor",
+    "dmahr_rebuilt"
+  ],
+  "geometry": "hairy and DullRazor stored 600x450; DM-AHR-rebuilt stored 128x128 (squash), so model frame coverage is 57.9% vs 77.2%",
+  "mean_macro_f1": {
+    "hard_dmahr_rebuilt": 0.6647760380293615,
+    "hard_dullrazor": 0.7041687326531308,
+    "hard_hairy": 0.6120083438459837,
+    "standard_dmahr_rebuilt": 0.689334110746672,
+    "standard_dullrazor": 0.7138890146360036,
+    "standard_hairy": 0.7136156155740854
+  },
+  "timings": {
+    "render_and_dullrazor": 634.5907230377197,
+    "cv2_clean": 409.1925835609436,
+    "vit_forward": 623.5689678192139
+  }
+}

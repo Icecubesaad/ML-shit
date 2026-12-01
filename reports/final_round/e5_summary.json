@@ -1,0 +1,53 @@
+{
+  "n_tune": 197,
+  "sweep": [
+    {
+      "coverage_threshold": 0.01,
+      "sensitivity": 0.9534883720930233,
+      "specificity": 0.12,
+      "pixel_dice": 0.3843739080045193,
+      "balanced_accuracy": 0.5367441860465116,
+      "n_tune": 197
+    },
+    {
+      "coverage_threshold": 0.04,
+      "sensitivity": 0.813953488372093,
+      "specificity": 0.56,
+      "pixel_dice": 0.3843739080045193,
+      "balanced_accuracy": 0.6869767441860466,
+      "n_tune": 197
+    },
+    {
+      "coverage_threshold": 0.08,
+      "sensitivity": 0.6802325581395349,
+      "specificity": 0.76,
+      "pixel_dice": 0.3843739080045193,
+      "balanced_accuracy": 0.7201162790697675,
+      "n_tune": 197
+    },
+    {
+      "coverage_threshold": 0.12,
+      "sensitivity": 0.563953488372093,
+      "specificity": 0.92,
+      "pixel_dice": 0.3843739080045193,
+      "balanced_accuracy": 0.7419767441860465,
+      "n_tune": 197
+    },
+    {
+      "coverage_threshold": 0.2,
+      "sensitivity": 0.3488372093023256,
+      "specificity": 0.96,
+      "pixel_dice": 0.3843739080045193,
+      "balanced_accuracy": 0.6544186046511627,
+      "n_tune": 197
+    }
+  ],
+  "chosen": 0.12,
+  "fig7_ids": [
+    "ISIC_0000004",
+    "ISIC_0000022",
+    "ISIC_0000032",
+    "ISIC_0000042"
+  ],
+  "finding": "The published contact-sheet masks are dataset annotations; detector masks are shown alongside."
+}

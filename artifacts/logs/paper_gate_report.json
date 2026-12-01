@@ -1,21 +1,26 @@
 {
   "pdf": "artifacts\\reports\\Full_Research_Paper.pdf",
-  "pages": 14,
+  "pages": 15,
   "gates": [
     {
       "gate": "G-PHRASE",
       "status": "PASS",
-      "detail": "11 stale phrases checked; none active"
-    },
-    {
-      "gate": "G-TERM",
-      "status": "PASS",
-      "detail": "long-form definition occurrences=1; expected exactly 1 in III.G"
+      "detail": "13 phrases checked"
     },
     {
       "gate": "G-XREF",
       "status": "PASS",
-      "detail": "figures=8 sequential=True prose_refs_ok=True; tables=18 sequential=True unique=True"
+      "detail": "figures=8 tables=18 prose_refs_ok=True"
+    },
+    {
+      "gate": "G-ABSTRACT",
+      "status": "PASS",
+      "detail": "abstract word count=189 (limit 250)"
+    },
+    {
+      "gate": "G-VERDICT",
+      "status": "PASS",
+      "detail": "abstract and discussion agree"
     }
   ],
   "status": "PASS"

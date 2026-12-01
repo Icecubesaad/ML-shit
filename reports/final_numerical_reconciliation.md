@@ -175,3 +175,13 @@ eports/final_round/fig6_selection.csv).
 - **Reference [3]** is US incidence data and is qualified as such in the introduction.
   Reference [21] resolves to the canonical `https://www.isic-archive.com/` (both www and
   non-www forms redirect there); no URL change was needed.
+
+
+## 10. Final submission-ready experiments
+
+- E1: authors' 16 px-to-128 px condition at 2,000 steps gave PSNR 23.4997 dB, SSIM 0.6946 and LPIPS 0.5746 on 704 pairs, versus 35.2399 dB for the 128 px condition. Pre-stated rule selected "published protocol cannot be the 16 px pipeline" (below 35.24 dB, not within 2 dB of 41.04).
+- E2: hash split 360 tuning / 344 held-out pairs. Chosen Cv2 t0=1000; chosen DullRazor kernel 11, thresholds 24/24 at 128 px. Held-out PSNR: released 35.5238 [35.0978, 35.9539], DM-AHR-rebuilt 26.0457 [25.3812, 26.6934], DullRazor 25.8161 [25.2000, 26.4557] dB. The latter two intervals overlap.
+- E3: certified from existing fp32 per-pair outputs; 25k/55k checkpoints absent (documented deviation). Gate (b) FAIL: 50k-to-70k gain 0.4794 [0.1832, 0.7704] dB, below the 0.5 dB bar; verdict STOP, not executed.
+- E4: exploratory hair-added classification on all 1,502 test images, eight Orig checkpoints. Standard renderer: hairy 0.7136, DullRazor 0.7138, DM-AHR-rebuilt 0.6910. Hard renderer: hairy 0.6093, DullRazor 0.7047, DM-AHR-rebuilt 0.6648. Two-level bootstrap CIs and per-seed paired differences in `reports/final_round/e4_bootstrap.csv` and `e4_paired_differences.csv`. Confirmatory H2 unchanged.
+- E5: 197-image tuning sweep over coverage thresholds {0.01, 0.04, 0.08, 0.12, 0.20}; chosen 0.12. Held-out old detector sensitivity 1.000 / specificity 0.038; retuned sensitivity 0.570 / specificity 0.923. Fig. 7 masks confirmed as dataset annotations, not detector output.
+- Spend: E1+E2 measured 5,787.21 GPU-s; E4 measured 1,667.35 GPU-s; at $0.000694/s this is $5.17, within the $8 cap. XAI overlay GPU seconds were not recorded in an artifact and are not costed.

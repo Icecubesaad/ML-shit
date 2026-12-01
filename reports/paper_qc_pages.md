@@ -56,3 +56,10 @@ Page images: `artifacts/reports/qc_pages/page_01.png` … `page_14.png`. Text-ex
 - Page 9: Appendix A pointer says Table XVI covers 200 test images with 3 seeds.
 - Page 12: paste-back settings table removed (no PSNR/SSIM artifact); D36 sentence retained; lesion-masking table now Table XVI.
 - Gates: G-PHRASE PASS (11 stale phrases), G-TERM PASS (exactly one long-form definition), G-XREF PASS (8 sequential figures, 18 sequential unique tables); all PDF content assertions PASS.
+
+
+## Final delivered PDF (15 pages)
+
+- All 15 pages re-inspected. Abstract 189 words, one statement of each verdict; Fig. 5 has 95% CIs and one precision; Fig. 7 shows annotations beside detector masks; Fig. 6 has 20 hair-flagged images.
+- Tables I-XVIII sequential; objective-to-outcome table is Table XI; cost/artifact index are in the 6-page supplement, not the main paper.
+- `scripts/check_paper_gates.py`: G-PHRASE PASS, G-XREF PASS, G-ABSTRACT PASS, G-VERDICT PASS. `qc_pdf.py`: all content assertions PASS.

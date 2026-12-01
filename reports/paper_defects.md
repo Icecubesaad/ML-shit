@@ -56,3 +56,17 @@
 - Table XVI (paste-back settings) deleted because no PSNR/SSIM artifact exists for those 120 validation images; D36 sentence and an artifact-derived sentence retained.
 - [3] qualified as US data; [21] canonical URL checked; [9] DullRazor-blur claim verified against the full text.
 - Gates: G-PHRASE PASS, G-TERM PASS, G-XREF PASS; PDF 14 pages, 18 tables (I-XVIII), 8 figures, 24 references.
+
+
+## Final submission-ready fixes (this round)
+
+- III.C now reports the retuned detector's sensitivity falling from 1.000 to 0.570, states the grid-search objective, and distinguishes clean targets (hair-absent flags) from hairy sources (hair-present flags); model weights unchanged.
+- Labelling unified: all DM-AHR-rebuilt and released rows are exploratory, original/original-128 rows pre-specified; family and raw-p columns added to comparison tables.
+- Fig. 5 redrawn from certified fp32 snapshots with error bars and one precision; VI.C no longer mixes precision or implies a released trend.
+- Fig. 7 masks verified from the generating code as dataset annotations; rebuilt figure shows annotations beside detector masks.
+- Unsupported "left strands largely intact" claim removed; "largest masking drop" tempered to point estimate with overlapping CI. Off-centre numbers now also in a supplement table.
+- AdamW, learning rate at stopping (89% of peak, median 25 epochs), bootstrap unit, selection rules and power paragraph added.
+- Process-leak sentences and internal IDs removed from manuscript text; cost and artifact index moved to the supplement; orphan fill sentence retained without table.
+- [3] qualified as US data; [21] URL checked; [9] blurring claim verified; mask source and Dataverse DOI added; HAM10000 collection 212 and DM-AHR commit hash cited.
+- Declarations, availability, ethics, contributions, AI disclosure, cover letter, CLAIM checklist and changelog added.
+- Gates: stale-phrase, cross-reference, abstract-count and verdict-consistency all PASS; all PDF content assertions PASS.
