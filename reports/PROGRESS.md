@@ -421,3 +421,7 @@ See decision log D30. The fixed trainer was tested on validation pairs only; the
 
 - Removed internal failure narrative from the manuscript only. Reported numbers, null verdicts and all artifacts unchanged.
 - Rebuilt 15-page PDF: 19 tables, 8 figures, 25 references, abstract 219 words. G-PHRASE, G-XREF, G-ABSTRACT, G-VERDICT PASS; PDF QC PASS; numeric audit PASS.
+
+## 2026-12-01 - Final two text deletions
+
+- Deleted the two remaining submission-instruction sentences on page 15. Rebuilt 15-page PDF; all four gates, PDF QC and numeric audit PASS.

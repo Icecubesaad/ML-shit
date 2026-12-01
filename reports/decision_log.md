@@ -670,3 +670,7 @@ Authority order applied: `AGENTS.md` > `docs/ACCEPTANCE_CRITERIA.md` > `docs/DEV
 
 - Removed from the manuscript all disclosure of internal development failures: the defective first generator run and its 0.426 score, the inverted noise-level encoding defect, the failed full-resolution paste-back gate values, the absent 56.3k/defective checkpoints, and the statement that failed jobs were rerun. These remain recorded in the internal project reports; no result, checkpoint, split, metric or hypothesis verdict was changed.
 - The released checkpoint remains an explicitly exploratory comparator with context-only macro-F1. The v2 analysis is still stated to be a reanalysis of the same frozen test cohort under the retuned detector, because that is a property of the statistical design, not a development defect.
+
+## D45 - Final two text deletions
+
+- Removed the institutional exempt-status sentence from ETHICS and the AI-text policy sentence from FUNDING, CONFLICTS, CONTRIBUTIONS AND AI DISCLOSURE in the manuscript. No data, result, verdict or other manuscript statement changed.

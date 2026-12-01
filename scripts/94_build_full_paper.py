@@ -1252,15 +1252,14 @@ def build():
           "remains unresolved.")
     heading(doc, "ETHICS")
     para(doc, "The study used public de-identified images and masks; no participants "
-          "were recruited and no clinical advice was given. The institutional "
-          "determination of exempt status should be confirmed before submission. "
+          "were recruited and no clinical advice was given. "
           "This is a research prototype.")
     heading(doc, "FUNDING, CONFLICTS, CONTRIBUTIONS AND AI DISCLOSURE")
     para(doc, "Funding, competing interests and author contributions are provided in "
           "the accompanying declarations; author information is withheld for review. "
           "Generative AI assisted with code and "
     "drafting; all results were produced by committed scripts and verified "
-    "against artifacts. The target venue's AI-text policy must be checked.")
+    "against artifacts.")
     OUT.parent.mkdir(parents=True, exist_ok=True)
     doc.save(str(OUT))
     print(f"wrote {OUT.relative_to(ROOT)}")
