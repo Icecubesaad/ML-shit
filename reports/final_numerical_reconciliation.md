@@ -196,3 +196,13 @@ eports/final_round/fig6_selection.csv).
 - DERMAHAIR tuning table added with n=344 held-out pairs and pair-level bootstrap CIs; E1 wording softened to “not reproduced under the tested 16 px condition”.
 - Hair-added classification table added with macro-F1, 95% CI and seed range for all six renderer/input cells.
 - v2 comparisons explicitly labelled post-v1 reanalysis of the same frozen test cohort; family labels shortened to “Pre-spec. v2 reanalysis”.
+
+
+## 12. Final pass corrections (no computation change)
+
+- The 400 synthetic pairs use the unmodified source photograph as a **pre-corruption reference**, not a verified hairless reference: 16 of 200 source photographs were already detector-flagged hair-present, and the retuned detector misses about 43% of labelled hair-positive images. The endpoint measures reconstruction after artificial hair is added, not fidelity to genuinely hairless skin. The same terminology is used in III.F and the threats-to-validity section.
+- The 70k checkpoint is the 50k base plus 20k iterations on real-strand composites; V.F, VI.C and Fig. 5 now state that the training phase and data distribution change, so 50k-to-70k is not a homogeneous training-iteration comparison.
+- Abstract: 109/1502 (7.3%) retains the percent sign; the duplicate 41.04 dB non-reproduction sentence was removed; all four macro-F1 arms are labelled, including the 128 px control (0.740 at three seeds, 0.738 at eight). Values are read from phase6_statistical_comparisons_v2.csv and its eight-seed counterpart.
+- Citations corrected to bibliography order: human-computer collaboration [25], HAM10000 segmentations [24].
+- Standard renderer curve count is 8-19 in both III.E and Fig. 2, matching `rng.integers(8, 20)` in `src/dm_ahr_vit/data/synthetic_hair.py`.
+- Additional defects found in the full-text read and fixed: missing 224 px input value in III.B, unclosed parenthesis in the eight-seed hair-present comparison, malformed DERMAHAIR and lesion-recall table layout, and internal arm IDs in the Fig. 8 image.

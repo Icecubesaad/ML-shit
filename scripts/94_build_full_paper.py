@@ -158,7 +158,8 @@ def table(doc, headers, rows, caption=None, widths=None):
     t = doc.add_table(rows=1, cols=len(headers))
     for row in t.rows:
         row._tr.get_or_add_trPr().append(OxmlElement("w:cantSplit"))
-    t.rows[0]._tr.get_or_add_trPr().append(OxmlElement("w:tblHeader"))
+    if len(rows) >= 8:
+        t.rows[0]._tr.get_or_add_trPr().append(OxmlElement("w:tblHeader"))
     t.alignment = WD_TABLE_ALIGNMENT.CENTER
     t.style = "Table Grid"
     t.autofit = False
@@ -308,6 +309,16 @@ def build():
     p.paragraph_format.space_after = Pt(18)
     set_font(p.add_run("Affiliation withheld for review. Research prototype only."), 10, italic=True)
 
+    def _arm_mean(df, arm):
+        for comp in ("A-B", "A-Cv2", "A-Astar", "B-Cv2", "Cv2-Astar"):
+            r = df[(df["subset"] == "full") & (df["comparison"] == comp)]
+            if r.empty:
+                continue
+            for side in ("a", "b"):
+                if r[f"arm_{side}"].iloc[0] == arm:
+                    return fnum(r[f"arm_{side}_mean"].iloc[0], 3)
+        return "n/a"
+    
     # Abstract
     heading(doc, "Abstract", 2)
     abs_text = (
@@ -315,7 +326,7 @@ def build():
     "classification. We compared original images, classical DullRazor removal and a "
     "rebuilt DM-AHR diffusion remover on a lesion-grouped 70/15/15 split of 10,015 "
     "HAM10000 images with a 128 px geometry control. A hair detector retuned on "
-        "independent data had held-out specificity "
+    "independent data had held-out specificity "
     + fnum(FINAL["detector_heldout"]["retuned"]["image_specificity"], 3)
     + " and sensitivity "
     + fnum(FINAL["detector_heldout"]["retuned"]["image_sensitivity"], 3)
@@ -323,23 +334,26 @@ def build():
     + fnum(FINAL["detector_heldout"]["old_frozen"]["image_specificity"], 3)
     + ", sensitivity "
     + fnum(FINAL["detector_heldout"]["old_frozen"]["image_sensitivity"], 3)
-    + "). Classification used a two-level lesion-group and "
-    "seed bootstrap with Holm correction. Full-test macro-F1 was 0.751, 0.732 and "
-    "0.721 for the three conditions; no cleaned arm improved significantly. On "
+    + "). Classification used a two-level lesion-group and seed bootstrap with "
+    "Holm correction. Full-test macro-F1 (three seeds) was "
+    + _arm_mean(STATS, "A") + " (original), " + _arm_mean(STATS, "B")
+    + " (DullRazor), " + _arm_mean(STATS, "Cv2") + " (DM-AHR-rebuilt) and "
+    + _arm_mean(STATS, "Astar") + " (128 px control); the eight-seed control was "
+    + _arm_mean(STATS8, "Astar") + ". No cleaned arm improved significantly. On "
     "synthetic pairs DullRazor exceeded the rebuilt diffusion arm by 2.63 dB at 128 "
     "px, while the released checkpoint reached 35.24 dB on DERMAHAIR against "
-    "25.34 dB for the rebuilt arm, and under the authors' 16 px condition reached " +
-        fnum(E12["e1"]["per_setting"]["released_authors16_2000"]["psnr_up"], 2)
+    "25.34 dB for the rebuilt arm, and under the authors' 16 px condition reached "
+    + fnum(E12["e1"]["per_setting"]["released_authors16_2000"]["psnr_up"], 2)
     + " dB; the reported 41.04 dB was not reproduced under the tested 16 px "
     "condition, which does not identify the authors' full protocol. "
     "H1 is mixed and benchmark-dependent. H2 is inconclusive and underpowered: only "
     + str(REC["detector"]["test"]["present"]) + "/" + str(REC["detector"]["test"]["n"])
-    + " (" + fnum(REC["detector"]["test"]["pct"], 1) + ") test images were flagged "
+    + " (" + fnum(REC["detector"]["test"]["pct"], 1) + "%) test images were flagged "
     "hair-present by the retuned detector, limiting the hair-present subset; this is "
     "detector-defined prevalence, not established ground truth. "
     "H3 is not testable here because primary Grad-CAM was excluded and the remaining "
-    "maps were struck by seed spread. The published 41.04 dB was not reproduced "
-    "under our condition. A pre-specified rule returned STOP. Research prototype only."
+    "maps were struck by seed spread. A pre-specified rule returned STOP. "
+    "Research prototype only."
     )
     para(doc, abs_text, space_after=6)
     para(doc, "Index Terms: dermoscopy, hair removal, diffusion models, vision transformer, "
@@ -404,7 +418,7 @@ def build():
               "evaluation settings [7], [8]; the collection is accessible through the ISIC "
               "Archive [21]. EfficientNet ensembles with metadata remained competitive [22], "
               "and human-computer collaboration showed that model assistance can improve clinician "
-              "accuracy [24]. Vision Transformers (ViTs) were introduced for general image "
+                            "accuracy [25]. Vision Transformers (ViTs) were introduced for general image "
               "recognition [15], and self-supervised variants extract strong features without labels "
               "[16]. A scoping review found growing but still limited use of ViTs in skin cancer "
               "classification [17].")
@@ -444,7 +458,7 @@ def build():
         ["Group overlap", "0 (verified)"],
         ["Image-label agreement", str(AUDIT["metadata_comparison"]["all_match"])],
     ], caption="Cohort audit and frozen split. Source: artifacts/logs/data_audit.json.")
-    para(doc, "Lesion masks came from the HAM10000 segmentation release [25]. "
+    para(doc, "Lesion masks came from the HAM10000 segmentation release [24]. "
     "Groups were formed by merging lesion identifiers with 21 confirmed near-duplicate "
               "links, then split 70/15/15 by group. The split hash was frozen before any learned "
               "component was trained. Validation data were used for detector retuning and for the "
@@ -479,8 +493,8 @@ def build():
                "A* and Cv2 arms squash the whole photograph to a square before the classifier's "
                "resize and centre crop, changing the field of view relative to A and B.")
     para(doc, "The classifier was a torchvision ViT-B/16 with IMAGENET1K_V1 weights and a "
-    "fixed seven-class head. The recipe came from configs/vit.json: " +
-    " px input, AdamW with learning rate " +
+        "fixed seven-class head. The recipe came from configs/vit.json: " +
+    str(VIT_CFG["image_size"]) + " px input, AdamW with learning rate " +
     str(VIT_CFG["lr"]) + ", weight decay " + str(VIT_CFG["weight_decay"]) +
     ", cosine schedule with " + str(VIT_CFG["warmup_epochs"]) +
     " warm-up epochs, batch " + str(VIT_CFG["batch_size"]) + ", " +
@@ -492,7 +506,7 @@ def build():
     "inverse-frequency class weights. Training augmentation: "
     "RandomResizedCrop(scale " +
     str(VIT_CFG["augmentation"]["random_resized_crop_scale"]) + ", ratio " +
-    str(VIT_CFG["augmentation"]["random_resized_crop_ratio"]) + "), "
+        str([round(float(x), 4) for x in VIT_CFG["augmentation"]["random_resized_crop_ratio"]]) + "), "
     "horizontal/vertical flips at p=" +
     str(VIT_CFG["augmentation"]["horizontal_flip"]) + ", rotation " +
     str(VIT_CFG["augmentation"]["rotation_degrees"]) + " degrees and "
@@ -536,7 +550,7 @@ def build():
               " tuning configurations and maximised pixel Dice subject to image-level "
               "balanced accuracy at least 0.6; it therefore did not improve sensitivity "
               "and misses about 43% of labelled hair-positive images. After retuning, "
-              "clean generator targets were re-selected from images flagged hair-absent "
+                            "generator targets were re-selected from images flagged hair-absent "
               "and hairy sources from images flagged hair-present; generator weights, "
               "the frozen split and original images were unchanged. Hair-present "
               "classifier subsets and classical-removal masks were regenerated under the "
@@ -549,14 +563,16 @@ def build():
               fnum(dcnt["test"]["pct"], 2) + "%); overall " +
               str(dcnt["all"]["present"]) + "/" + str(dcnt["all"]["n"]) + " (" +
               fnum(dcnt["all"]["pct"], 2) + "%). About 43% of labelled hair-positive "
-              "images pass through unflagged, contaminating the clean-reference pool. "
+                            "images pass through unflagged, contaminating the hair-absent reference "
+              "pool. "
               "Figure 1 shows the gate. Figure 7 shows dataset annotations beside "
               "retuned-detector output on four independent images.")
     figure(doc, FIGS / "v2_detector_gate.png",
            "Held-out detector gate before and after retuning. Source: Phase 3 validation log.")
     heading(doc, "D. DM-AHR Implementation and Sampling", 2)
     para(doc, "The repaired generator was trained for 50,000 iterations and fine-tuned for 20,000 "
-    "iterations on real-strand composites whose targets and clean sources both came "
+        "iterations on real-strand composites whose targets and hair-absent sources both "
+    "came "
     "from train-split photographs. configs/dmahr.json fixes native and condition "
     "resolution at " + str(DM_CFG["native_resolution"]) + " px, " +
     str(DM_CFG["num_timesteps"]) + " linear-beta diffusion steps (" +
@@ -598,7 +614,15 @@ def build():
     "dimension, image-ID hash plus seed 7000) and once with the hard renderer "
     "(18-33 straight curves of length 60-300 px, thickness 1-3 px, 22% light "
     "strands, seed from image ID and renderer name plus 70000). The unmodified "
-    "raw photograph is the clean reference; no natural hairless pair exists. "
+        "raw photograph is the pre-corruption reference: the image before artificial "
+    "hair was added, not a verified hairless image. Of these " +
+    str(REC["synthetic_hair_overlap"]["synthetic_photos"]) +
+    " source photographs, " + str(REC["synthetic_hair_overlap"]["overlap"]) +
+    " were already flagged hair-present by the retuned detector, which misses "
+    "about 43% of labelled hair-positive images, so the references are not "
+    "necessarily hair-free. This endpoint measures reconstruction against the "
+    "original photograph after artificial hair is added; it does not establish "
+    "fidelity against genuinely hairless skin. "
     "These test images were used only for this image-quality endpoint; no "
     "renderer, detector or generator was tuned on them. PSNR used data range " +
     str(SMP_CFG["psnr_data_range"]) + ", SSIM used data range " +
@@ -637,7 +661,8 @@ def build():
     heading(doc, "F. Metrics and Statistical Protocol", 2)
     para(doc, "Classification reported macro-F1, weighted F1, balanced accuracy, per-class "
               "precision, recall, specificity and area under the curve. Image quality used PSNR, "
-              "structural similarity (SSIM) and LPIPS against paired clean references. Explanation "
+                            "structural similarity (SSIM) and LPIPS against paired pre-corruption "
+              "reference images. Explanation "
               "overlap was scored against lesion masks with chance baselines. Comparisons used a "
               "two-level bootstrap: lesion groups were resampled with replacement and shared across "
               "arms, while seeds were resampled within arm, for 10,000 replicates. Two-sided p-values "
@@ -712,20 +737,21 @@ def build():
     e2 = E12["e2"]
     e2rows = []
     for key, label, protocol in (
-        ("dmahr_released", "Released checkpoint", "2,000 steps, 128 px condition"),
-        ("dmahr_rebuilt_tuned", "DM-AHR-rebuilt", "t0=" + str(e2["chosen_t0"]) + ", tuned on tuning half"),
-        ("dullrazor_tuned", "DullRazor", "kernel " + str(e2["chosen_dullrazor"]["kernel_length"]) +
-         ", thresholds " + str(e2["chosen_dullrazor"]["blackhat"]) + "/" +
-         str(e2["chosen_dullrazor"]["tophat"]) + ", tuned on tuning half")):
+        ("dmahr_released", "Released checkpoint", "2,000 steps, 128 px"),
+        ("dmahr_rebuilt_tuned", "DM-AHR-rebuilt", "t0=" + str(e2["chosen_t0"]) + ", tuned"),
+        ("dullrazor_tuned", "DullRazor", "k" + str(e2["chosen_dullrazor"]["kernel_length"]) +
+         ", th" + str(e2["chosen_dullrazor"]["blackhat"]) + "/" +
+         str(e2["chosen_dullrazor"]["tophat"]) + ", tuned")):
         q = e2["held_out_summary"][key]
         e2rows.append([label, str(q["n"]), fnum(q["psnr"], 2),
-                       "[{:+.2f}, {:+.2f}]".format(q["ci_low"], q["ci_high"]),
+                       "[{:.2f}, {:.2f}]".format(q["ci_low"], q["ci_high"]),
                        fnum(q["ssim"], 3), protocol])
-    table(doc, ["Method", "Held-out n", "PSNR (dB)", "95% CI", "SSIM", "Protocol"], e2rows,
-          widths=[1.15, 0.55, 0.6, 0.85, 0.5, 1.8],
-          caption="Exploratory DERMAHAIR hash-split evaluation. Tuning n=" +
-          str(e2["n_tuning"]) + ", held-out n=" + str(e2["n_held_out"]) +
-          "; all methods scored at 128 px; pair-level percentile bootstrap, 10,000 resamples.")
+    table(doc, ["Method", "n", "PSNR", "95% CI", "SSIM", "Protocol"], e2rows,
+      widths=[0.66, 0.36, 0.45, 0.70, 0.48, 0.60],
+      caption="Exploratory DERMAHAIR hash-split evaluation; PSNR in dB. Tuning n=" +
+      str(e2["n_tuning"]) + ", held-out n=" + str(e2["n_held_out"]) +
+      "; all methods scored at 128 px; presets tuned on the tuning half; "
+      "pair-level percentile bootstrap, 10,000 resamples.")
 
     heading(doc, "B. Hair-Removal Image Quality", 2)
     rows = []
@@ -746,7 +772,7 @@ def build():
               "shows the per-renderer curves.")
     figure(doc, FIGS / "v2_image_quality.png",
            "PSNR by renderer and arm on 400 held-out synthetic pairs, at 128 px and native geometry. "
-           "The standard renderer draws 8-20 seeded dark or light curves; the hard renderer draws "
+                      "The standard renderer draws 8-19 seeded dark or light curves; the hard renderer draws "
            "18-33 thicker curves. Source: image_quality_v2.csv.")
     heading(doc, "C. Classification", 2)
     para(doc, "The earlier detector-driven (v1) analysis reported a full-test A-B difference of "
@@ -781,8 +807,8 @@ def build():
     para(doc, "No full-test comparison reached Holm significance in either the three-seed or the "
               "eight-seed analysis. On the 109 hair-present images, the eight-seed A-Cv2 difference "
               "was " + f"{r8['difference']:+.3f}" + " (95% CI " + f"[{r8['ci_low']:+.3f}, {r8['ci_high']:+.3f}]" +
-                            ", raw p " + fnum(r8["p_raw"], 3) + ", Holm p " + fnum(r8["p_holm"], 3) +
-              ", which does not survive correction. Only " +
+                                                        ", raw p " + fnum(r8["p_raw"], 3) + ", Holm p " + fnum(r8["p_holm"], 3) +
+                            "), which does not survive correction. Only " +
               str(FINAL["power_note"]["hair_present_test_images"]) + " of " +
               str(FINAL["power_note"]["full_test_images"]) + " test images (" +
               fnum(FINAL["power_note"]["fraction_different"] * 100, 1) +
@@ -920,14 +946,20 @@ def build():
               "as evidence about our own iteration curve. The four GO gates were: (a) val L1 "
               "still falling, PASS with a recent-5k caveat; (b) at least 0.5 dB per doubling "
               "with CI above zero, FAIL; (c) ceiling within 0.01 of A, NOT RUN; "
-                            "(d) no recipe shortcut, NOT RUN. The available 50k-to-70k comparison is "
+                                                        "(d) no recipe shortcut, NOT RUN. The 70k snapshot is the 50k base "
+                            "continued for 20,000 iterations on real-strand composites drawn from "
+                            "the train split; the training phase and data distribution therefore "
+                            "differ from the base run, so this is not a homogeneous training-iteration "
+                            "comparison. The available 50k-to-70k comparison is "
               "1.4x, not a doubling; it is reported because it is the only certified "
               "within-lineage gain, and it lies below the pre-specified bar. The rule "
               "therefore returned STOP. Figure 5 shows the curve.")
     figure(doc, FIGS / "iteration_curve_final.png",
-    "Validation-only partial-noise gain at three available snapshots, all "
-    "re-scored in fp32 with 95% bootstrap intervals. No trend line to the "
-    "released checkpoint is implied.")
+        "Validation-only partial-noise gain at three available snapshots, all "
+    "re-scored in fp32 with 95% bootstrap intervals. The 70k point is a 20k "
+    "fine-tune of the 50k base on real-strand composites, so the 50k-to-70k "
+    "step changes phase and data as well as iteration count. No trend line to "
+    "the released checkpoint is implied.")
     heading(doc, "G. Implementation Verification", 2)
     table(doc, ["Verification item", "Evidence produced", "Finding"], [
         ["1. Released-checkpoint adapter", "Adapter vs authors' code, 10 DERMAHAIR pairs, 40 PNGs and per-pair CSV",
@@ -982,7 +1014,10 @@ def build():
     para(doc, "The first diffusion run failed because of inverted noise-level encoding, a defect "
               "fixed and covered by contract tests. The pre-specified iteration rule was applied "
                "to the available snapshots (50k, 70k and the released checkpoint), all "
-               "re-scored in fp32 on the same validation pairs. The 25k and 55k checkpoints "
+                              "re-scored in fp32 on the same validation pairs. The 70k point is a "
+               "20k fine-tune of the 50k base on real-strand composites, not more "
+               "iterations of the same run; both the training phase and the data "
+               "distribution changed. The 25k and 55k checkpoints "
                "are absent from the volume, so the archived point estimate could not be "
                "re-certified. Gate (b) remained FAIL: no doubling pair with a per-pair CI "
                "was available, and the certified 50k-to-70k gain was " +
@@ -997,7 +1032,6 @@ def build():
                "iteration-curve evidence for our lineage. Stopping followed the "
                "pre-specified rule, not a claim that longer training was proven worse. "
                "Reporting a null result honestly is a valid outcome.")
-    doc.add_page_break()
     heading(doc, "D. Objective-to-Outcome Summary", 2)
     table(doc, ["Original objective", "What was done", "Outcome"], [
     ["DM-AHR preprocessing", "Reproduction audit and authors'-condition test",
@@ -1009,13 +1043,15 @@ def build():
          caption="Alignment of the proposal objectives with the work performed and the measured outcomes.")
     heading(doc, "E. Threats to Validity", 2)
     for t in [
-        "Image-quality evidence uses synthetic hair on clean photographs; natural "
+                "Image-quality evidence uses synthetic hair on pre-corruption photographs; "
+        "natural "
         "hair removal lacks paired references and the renderers were tuned on the "
         "same detector family used to select hair-present images.",
         "Only " + fnum(FINAL["power_note"]["fraction_different"] * 100, 1) +
         "% of test images were flagged hair-present by the retuned detector; "
         "Orig-128 changes geometry for the whole dataset, and the detector misses "
-        "about 43% of labelled hair-positive images, so clean targets are contaminated.",
+                "about 43% of labelled hair-positive images, so pre-corruption targets can "
+        "contain hair.",
         "Early stopping left the learning rate at about " +
         fnum(FINAL["training_schedule"]["lr_fraction_at_median_stop"] * 100, 0) +
         "% of peak; results may depend on the short schedule.",
@@ -1179,7 +1215,7 @@ def build():
                         "No mask-restricted test images were built and no ViT was trained. The masked "
             "check above is a separate validation-only fidelity test, not a "
             "rescue of that variant.", size=9)
-            figure(doc, FR / "w5_mean_maps_test.png",
+            figure(doc, FR / "w5_mean_maps_test_labeled.png",
                    "Seed-level mean Grad-CAM and rollout maps by arm on the test subset.", width=5.2)
 
     heading(doc, "APPENDIX G. EXPLORATORY EXTERNAL REAL-HAIR VALIDATION")

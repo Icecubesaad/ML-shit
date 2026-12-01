@@ -19,3 +19,9 @@ All changes are generated from artifacts; no experimental number was typed by ha
 
 - Fixed detector-statistic order, 7.3% interpretation, training-stop consistency across abstract/Table X/V.F/VI.C/Fig.5, classification-power endpoint, DERMAHAIR intervals, hair-added table and v1/v2 reanalysis language.
 - Removed identity-bearing code link and manuscript placeholders; added anonymized availability and ethics-determination language; moved dense tables to an 8-page supplement with confusion matrices.
+
+
+## Second reviewer pass
+
+- Pre-corruption reference terminology; heterogeneous 50k-to-70k statement in V.F, VI.C and Fig. 5; abstract 7.3%, duplicate 41.04 and four-arm macro-F1; [24]/[25] citations; renderer 8-19.
+- Repaired missing 224 px value, unclosed parenthesis, table column widths, repeated header and near-empty page; relabelled Fig. 8. Numeric audit script `experiments/final_round/audit_pdf_numbers_v9.py` added.

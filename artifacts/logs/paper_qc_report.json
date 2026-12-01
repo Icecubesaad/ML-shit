@@ -3,7 +3,7 @@
   "page_text": [
     {
       "page": 1,
-      "chars": 4456,
+      "chars": 4361,
       "tables": [],
       "figures": [],
       "headings": [
@@ -12,7 +12,7 @@
     },
     {
       "page": 2,
-      "chars": 4837,
+      "chars": 4956,
       "tables": [
         "I",
         "II"
@@ -25,7 +25,7 @@
     },
     {
       "page": 3,
-      "chars": 5497,
+      "chars": 5506,
       "tables": [
         "III"
       ],
@@ -36,10 +36,9 @@
     },
     {
       "page": 4,
-      "chars": 5525,
+      "chars": 5610,
       "tables": [
-        "IV",
-        "V"
+        "IV"
       ],
       "figures": [],
       "headings": [
@@ -49,8 +48,9 @@
     },
     {
       "page": 5,
-      "chars": 3996,
+      "chars": 4185,
       "tables": [
+        "V",
         "VI",
         "VII",
         "VIII"
@@ -62,7 +62,7 @@
     },
     {
       "page": 6,
-      "chars": 4216,
+      "chars": 3906,
       "tables": [
         "IX",
         "X"
@@ -75,7 +75,7 @@
     },
     {
       "page": 7,
-      "chars": 4363,
+      "chars": 5018,
       "tables": [
         "XI"
       ],
@@ -88,7 +88,7 @@
     },
     {
       "page": 8,
-      "chars": 4837,
+      "chars": 4881,
       "tables": [
         "XII"
       ],
@@ -99,7 +99,7 @@
     },
     {
       "page": 9,
-      "chars": 4399,
+      "chars": 4531,
       "tables": [
         "XIII"
       ],
@@ -110,7 +110,7 @@
     },
     {
       "page": 10,
-      "chars": 2576,
+      "chars": 2667,
       "tables": [
         "XIV",
         "XV"
@@ -122,7 +122,7 @@
     },
     {
       "page": 11,
-      "chars": 556,
+      "chars": 635,
       "tables": [
         "XVI"
       ],

@@ -15,7 +15,7 @@
     {
       "gate": "G-ABSTRACT",
       "status": "PASS",
-      "detail": "abstract word count=220 (limit 250)"
+      "detail": "abstract word count=219 (limit 250)"
     },
     {
       "gate": "G-VERDICT",

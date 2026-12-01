@@ -77,3 +77,10 @@
 - Detector order corrected; 7.3% wording corrected; Table X/Fig.5/VI.C/V.F reconciled; classification power corrected; DERMAHAIR intervals and hair-added breakdown added; v1/v2 reuse clarified.
 - Real GitHub URL, funding/authorship placeholders and assumed ethics exemption removed from the manuscript; anonymized availability and pending ethics determination stated; declarations retained in a client-facing file.
 - Missing spaces and display typos fixed; dense three-seed comparison table moved to supplement S13; confusion matrices added to supplement S12; objective table kept with heading on a fresh page.
+
+
+## Final full-read corrections
+
+- Synthetic references renamed to pre-corruption references with explicit scope; 70k heterogeneity stated in V.F, VI.C and Fig. 5; abstract 7.3% sign, duplicate 41.04 sentence and four-arm macro-F1 list corrected; [24]/[25] citations swapped to bibliography order; renderer range fixed to 8-19.
+- Restored the missing 224 px input value, closed the parenthesis in the eight-seed hair-present sentence, repaired two narrow tables, removed a spurious repeated table header, removed a near-empty page, and relabelled Fig. 8 with published arm names.
+- Five verification passes over the rebuilt 15-page PDF: full text read, artifact-to-PDF numeric audit, page-by-page visual inspection, automated gates/QC, and a final end-to-end read. All four gates and all PDF content assertions pass.

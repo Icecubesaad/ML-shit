@@ -657,3 +657,10 @@ Authority order applied: `AGENTS.md` > `docs/ACCEPTANCE_CRITERIA.md` > `docs/DEV
 - v2 evaluation identified as post-v1 reanalysis of the same frozen test cohort; family labels shortened and defined.
 - Identity-bearing code link and manuscript placeholders removed; anonymized availability and pending ethics determination added; declarations retained in client-facing files.
 - Dense three-seed table moved to supplement S13; confusion matrices added to S12; typos and page breaks fixed. All gates pass on the 15-page PDF and 8-page supplement.
+
+
+## D43 - Second reviewer pass (no computation change)
+
+- The 400-pair endpoint is described as reconstruction against a pre-corruption reference, not a hairless reference: 16/200 source photographs were flagged hair-present and the detector misses about 43% of hair-positive images (source: artifacts/logs/final_reconciliation.json).
+- The 50k-to-70k step is explicitly recorded as a phase and data-distribution change (20k fine-tune on real-strand composites), so it is not presented as a homogeneous iteration comparison.
+- Abstract values for all four arms are read from the frozen comparison CSVs; 7.3% sign and duplicate 41.04 statement corrected. Citations [24]/[25] match the bibliography. Renderer 8-19 matches the actual code.

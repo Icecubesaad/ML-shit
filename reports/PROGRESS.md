@@ -408,3 +408,10 @@ See decision log D30. The fixed trainer was tested on validation pairs only; the
 ## 2026-12-01 - Reviewer-pass final corrections
 
 - No model or checkpoint change. Manuscript 15 pages, 19 tables, 8 figures, 25 references; supplement 8 pages. All four gates and all PDF content assertions pass. Venue, authorship, archived DOI, ethics determination and licence resolution remain client decisions.
+
+
+## 2026-12-01 - Second reviewer pass
+
+- No model or checkpoint change. Manuscript 15 pages, 19 tables, 8 figures, 25 references; abstract 219 words. Five verification passes completed over the rebuilt PDF.
+- Automated checks: G-PHRASE, G-XREF, G-ABSTRACT, G-VERDICT PASS; all PDF content assertions PASS; artifact-to-PDF numeric audit PASS.
+- Venue, authorship, archived DOI, ethics determination and licence resolution remain client decisions.

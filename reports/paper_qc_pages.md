@@ -69,3 +69,10 @@ Page images: `artifacts/reports/qc_pages/page_01.png` … `page_14.png`. Text-ex
 
 - All pages re-inspected after the reviewer pass. Gates G-PHRASE, G-XREF, G-ABSTRACT and G-VERDICT PASS; all PDF content assertions PASS.
 - Supplement is 8 pages with S12 confusion matrices and S13 three-seed comparisons.
+
+
+## Final 15-page PDF after the second reviewer pass
+
+- All 15 pages inspected again after the scientific and layout corrections. Tables VI, VIII, X, XI and the appendix tables render intact; no split numeric cells, no spurious header rows, no near-empty page.
+- Fig. 8 labels now read Orig, DullRazor, Orig-128 and DM-AHR-rebuilt; heatmap content is unchanged.
+- `artifacts/logs/full_paper_text_final.txt` is the complete extracted text used for the five verification passes; `artifacts/logs/paper_gate_report.json` and `artifacts/logs/paper_qc_report.json` record the automated checks.
