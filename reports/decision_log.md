@@ -650,3 +650,10 @@ Authority order applied: `AGENTS.md` > `docs/ACCEPTANCE_CRITERIA.md` > `docs/DEV
 - E4 exploratory hair-added classification on all 1,502 test images with eight frozen Orig checkpoints; hard-renderer cleaning helped both classical and rebuilt arms; no confirmatory verdict changed.
 - E5 detector sweep on 197 tuning images; chosen coverage 0.12; old/retuned sensitivity and specificity both reported. Fig. 7 caption corrected after confirming masks were dataset annotations.
 - Manuscript regenerated with descriptive arm names, no internal IDs in text, family/raw-p columns, abstract 189 words, supplement for cost/artifact index and new evidence tables; all four gates pass.
+
+## D42 - Final reviewer-pass manuscript corrections (no computation change)
+
+- Detector order, 7.3% wording, training-stop reconciliation, classification power endpoint, DERMAHAIR intervals and hair-added classification breakdown corrected.
+- v2 evaluation identified as post-v1 reanalysis of the same frozen test cohort; family labels shortened and defined.
+- Identity-bearing code link and manuscript placeholders removed; anonymized availability and pending ethics determination added; declarations retained in client-facing files.
+- Dense three-seed table moved to supplement S13; confusion matrices added to S12; typos and page breaks fixed. All gates pass on the 15-page PDF and 8-page supplement.

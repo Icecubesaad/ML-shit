@@ -13,3 +13,9 @@ All changes are generated from artifacts; no experimental number was typed by ha
 - Statistics: family and raw-p columns added; bootstrap unit stated; power paragraph added; paired lesion-masking differences with CIs; off-centre table with CIs; eight-seed per-class table.
 - Structure: cost and artifact-index appendices moved to a supplement; Appendix F fill deleted; new declarations, availability, ethics, contributions and AI-disclosure sections added.
 - Gates: stale-phrase, cross-reference, abstract-word-count, verdict-consistency, split-hash, spend and render checks all run on the final build.
+
+
+## Reviewer-pass changelog
+
+- Fixed detector-statistic order, 7.3% interpretation, training-stop consistency across abstract/Table X/V.F/VI.C/Fig.5, classification-power endpoint, DERMAHAIR intervals, hair-added table and v1/v2 reanalysis language.
+- Removed identity-bearing code link and manuscript placeholders; added anonymized availability and ethics-determination language; moved dense tables to an 8-page supplement with confusion matrices.

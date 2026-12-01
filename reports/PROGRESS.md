@@ -404,3 +404,7 @@ See decision log D30. The fixed trainer was tested on validation pairs only; the
 - Five pre-registered experiments completed on GPU/CPU within the USD 8 cap; measured new spend $5.17. No training or checkpoint change.
 - Manuscript 15 pages, 18 tables, 8 figures, 25 references; supplement 6 pages with cost, artifact index and all new evidence tables. All gates pass; all pages inspected.
 - Added declarations, availability, ethics, contributions/AI disclosure, cover letter, CLAIM checklist and changelog. Venue, authorship and archived DOI remain client decisions.
+
+## 2026-12-01 - Reviewer-pass final corrections
+
+- No model or checkpoint change. Manuscript 15 pages, 19 tables, 8 figures, 25 references; supplement 8 pages. All four gates and all PDF content assertions pass. Venue, authorship, archived DOI, ethics determination and licence resolution remain client decisions.

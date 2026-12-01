@@ -10,12 +10,12 @@
     {
       "gate": "G-XREF",
       "status": "PASS",
-      "detail": "figures=8 tables=18 prose_refs_ok=True"
+      "detail": "figures=8 tables=19 prose_refs_ok=True"
     },
     {
       "gate": "G-ABSTRACT",
       "status": "PASS",
-      "detail": "abstract word count=189 (limit 250)"
+      "detail": "abstract word count=220 (limit 250)"
     },
     {
       "gate": "G-VERDICT",

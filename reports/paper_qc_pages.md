@@ -63,3 +63,9 @@ Page images: `artifacts/reports/qc_pages/page_01.png` … `page_14.png`. Text-ex
 - All 15 pages re-inspected. Abstract 189 words, one statement of each verdict; Fig. 5 has 95% CIs and one precision; Fig. 7 shows annotations beside detector masks; Fig. 6 has 20 hair-flagged images.
 - Tables I-XVIII sequential; objective-to-outcome table is Table XI; cost/artifact index are in the 6-page supplement, not the main paper.
 - `scripts/check_paper_gates.py`: G-PHRASE PASS, G-XREF PASS, G-ABSTRACT PASS, G-VERDICT PASS. `qc_pdf.py`: all content assertions PASS.
+
+
+## Final 15-page PDF
+
+- All pages re-inspected after the reviewer pass. Gates G-PHRASE, G-XREF, G-ABSTRACT and G-VERDICT PASS; all PDF content assertions PASS.
+- Supplement is 8 pages with S12 confusion matrices and S13 three-seed comparisons.

@@ -185,3 +185,14 @@ eports/final_round/fig6_selection.csv).
 - E4: exploratory hair-added classification on all 1,502 test images, eight Orig checkpoints. Standard renderer: hairy 0.7136, DullRazor 0.7138, DM-AHR-rebuilt 0.6910. Hard renderer: hairy 0.6093, DullRazor 0.7047, DM-AHR-rebuilt 0.6648. Two-level bootstrap CIs and per-seed paired differences in `reports/final_round/e4_bootstrap.csv` and `e4_paired_differences.csv`. Confirmatory H2 unchanged.
 - E5: 197-image tuning sweep over coverage thresholds {0.01, 0.04, 0.08, 0.12, 0.20}; chosen 0.12. Held-out old detector sensitivity 1.000 / specificity 0.038; retuned sensitivity 0.570 / specificity 0.923. Fig. 7 masks confirmed as dataset annotations, not detector output.
 - Spend: E1+E2 measured 5,787.21 GPU-s; E4 measured 1,667.35 GPU-s; at $0.000694/s this is $5.17, within the $8 cap. XAI overlay GPU seconds were not recorded in an artifact and are not costed.
+
+
+## 11. Final reconciliation after reviewer pass
+
+- Abstract detector statistics now follow the held-out artifact: old specificity 0.038 / sensitivity 1.000; retuned specificity 0.923 / sensitivity 0.570.
+- Abstract and Methods V.C state 109/1502 (7.3%) as detector-flagged hair-present prevalence, not as the fraction of images differing between every arm; Orig-128 changes geometry for the whole test split.
+- Table X, V.F, VI.C and Fig. 5 agree: 25k/55k checkpoints absent; only certified within-lineage gain is 50k-to-70k = 0.479 [0.183, 0.770] dB at 1.4x, below the 0.5 dB bar but not a doubling; STOP is procedural.
+- Classification power now uses `phase6_statistical_comparisons_v2_8seed.csv`: MDD 0.054 macro-F1 full test, 0.165 hair-present; the 0.01 dB image-quality statement was removed.
+- DERMAHAIR tuning table added with n=344 held-out pairs and pair-level bootstrap CIs; E1 wording softened to “not reproduced under the tested 16 px condition”.
+- Hair-added classification table added with macro-F1, 95% CI and seed range for all six renderer/input cells.
+- v2 comparisons explicitly labelled post-v1 reanalysis of the same frozen test cohort; family labels shortened to “Pre-spec. v2 reanalysis”.

@@ -3,7 +3,7 @@
   "page_text": [
     {
       "page": 1,
-      "chars": 4342,
+      "chars": 4456,
       "tables": [],
       "figures": [],
       "headings": [
@@ -12,7 +12,7 @@
     },
     {
       "page": 2,
-      "chars": 4708,
+      "chars": 4837,
       "tables": [
         "I",
         "II"
@@ -25,7 +25,7 @@
     },
     {
       "page": 3,
-      "chars": 5494,
+      "chars": 5497,
       "tables": [
         "III"
       ],
@@ -36,7 +36,7 @@
     },
     {
       "page": 4,
-      "chars": 5406,
+      "chars": 5525,
       "tables": [
         "IV",
         "V"
@@ -49,7 +49,7 @@
     },
     {
       "page": 5,
-      "chars": 3054,
+      "chars": 3996,
       "tables": [
         "VI",
         "VII",
@@ -62,9 +62,10 @@
     },
     {
       "page": 6,
-      "chars": 4060,
+      "chars": 4216,
       "tables": [
-        "IX"
+        "IX",
+        "X"
       ],
       "figures": [
         "3",
@@ -74,9 +75,8 @@
     },
     {
       "page": 7,
-      "chars": 4776,
+      "chars": 4363,
       "tables": [
-        "X",
         "XI"
       ],
       "figures": [
@@ -88,8 +88,10 @@
     },
     {
       "page": 8,
-      "chars": 5031,
-      "tables": [],
+      "chars": 4837,
+      "tables": [
+        "XII"
+      ],
       "figures": [],
       "headings": [
         "VII. CONCLUSION AND FUTURE WORK"
@@ -97,9 +99,9 @@
     },
     {
       "page": 9,
-      "chars": 4101,
+      "chars": 4399,
       "tables": [
-        "XII"
+        "XIII"
       ],
       "figures": [],
       "headings": [
@@ -108,10 +110,10 @@
     },
     {
       "page": 10,
-      "chars": 2257,
+      "chars": 2576,
       "tables": [
-        "XIII",
-        "XIV"
+        "XIV",
+        "XV"
       ],
       "figures": [],
       "headings": [
@@ -120,9 +122,9 @@
     },
     {
       "page": 11,
-      "chars": 555,
+      "chars": 556,
       "tables": [
-        "XV"
+        "XVI"
       ],
       "figures": [],
       "headings": [
@@ -140,9 +142,9 @@
     },
     {
       "page": 13,
-      "chars": 1147,
+      "chars": 1148,
       "tables": [
-        "XVI"
+        "XVII"
       ],
       "figures": [
         "7"
@@ -164,10 +166,10 @@
     },
     {
       "page": 15,
-      "chars": 1729,
+      "chars": 1809,
       "tables": [
-        "XVII",
-        "XVIII"
+        "XVIII",
+        "XIX"
       ],
       "figures": [],
       "headings": []

@@ -70,3 +70,10 @@
 - [3] qualified as US data; [21] URL checked; [9] blurring claim verified; mask source and Dataverse DOI added; HAM10000 collection 212 and DM-AHR commit hash cited.
 - Declarations, availability, ethics, contributions, AI disclosure, cover letter, CLAIM checklist and changelog added.
 - Gates: stale-phrase, cross-reference, abstract-count and verdict-consistency all PASS; all PDF content assertions PASS.
+
+
+## Final reviewer-pass fixes
+
+- Detector order corrected; 7.3% wording corrected; Table X/Fig.5/VI.C/V.F reconciled; classification power corrected; DERMAHAIR intervals and hair-added breakdown added; v1/v2 reuse clarified.
+- Real GitHub URL, funding/authorship placeholders and assumed ethics exemption removed from the manuscript; anonymized availability and pending ethics determination stated; declarations retained in a client-facing file.
+- Missing spaces and display typos fixed; dense three-seed comparison table moved to supplement S13; confusion matrices added to supplement S12; objective table kept with heading on a fresh page.

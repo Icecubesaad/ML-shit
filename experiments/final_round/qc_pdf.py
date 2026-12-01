@@ -12,7 +12,7 @@ doc = fitz.open(PDF)
 report = {"pages": doc.page_count, "page_text": [], "issues": []}
 
 checks = {
-    "stop_reason_table": r"STOP because pre-specified gate \(b\) failed",
+    "stop_reason_table": r"no certified doubling pair \(25k/55k absent\)",
     "no_725k_stop": r"STOP because a ~725k",
     "h1_mixed": r"H1 is mixed and benchmark-dependent",
     "h2_underpowered": r"H2 is inconclusive and underpowered",
@@ -42,7 +42,7 @@ checks = {
     "table_xvi_pointer": r"Table XVI reports the",
     "us_qualified": r"reference \[3\] reports United States figures",
     "sensitivity_fell": r"sensitivity fell to",
-    "old_sensitivity": r"old detector 1\.000 and 0\.038",
+    "old_sensitivity": r"old detector specificity 0\.038, sensitivity 1\.000",
     "adamw": r"AdamW",
     "no_internal_ids": r"Astar|Cv2|Creleased|Stage E|decision D",
 }
