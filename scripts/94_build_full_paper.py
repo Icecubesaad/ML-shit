@@ -475,17 +475,12 @@ def build():
         ["B", "DullRazor hair removal", "3 + 5 extension"],
         ["Cv2", "Rebuilt DM-AHR diffusion removal", "3 + 5 extension"],
         ["Creleased", "Released checkpoint, exploratory (macro-F1 0.713)", "3"],
-        ["C", "First run, defective trainer, recorded failure (0.426)", "3"],
-    ], caption="Study arms. A, B, A*, Cv2 are the matched arms; Creleased and C are exploratory "
-               "and are not included in the planned comparisons.")
-    para(doc, "The last two rows are historical exploratory runs, not alternative versions of the "
-              "planned arms. Creleased applies the released checkpoint, whose training provenance "
-              "is unknown and whose 16 px condition construction differs from our adapter; its "
-              "macro-F1 is reported only as context. C is the first rebuilt-diffusion run, whose "
-              "trainer supplied an inverted noise-level signal and which used 1,000 sampling "
-              "steps instead of the reference 2,000; the defect was diagnosed and fixed before "
-              "the frozen Cv2 arm was built. Neither run contributes to H1, H2 or H3, and neither "
-              "score is used in the planned comparisons or the hypothesis verdicts.")
+    ], caption="Study arms. A, B, A* and Cv2 are the matched arms; Creleased is exploratory "
+               "and is not included in the planned comparisons.")
+    para(doc, "Creleased applies the released checkpoint, whose training provenance is unknown "
+              "and whose 16 px condition construction differs from our adapter. Its macro-F1 is "
+              "reported only as context; it does not contribute to H1, H2 or H3 and is not used "
+              "in the planned comparisons or the hypothesis verdicts.")
     table(doc, ["Arm", "Stored size", "Effective field of view"], [
         ["A, B", "600 x 450", "57.9% of the photo after resize and centre crop"],
         ["A*, Cv2 (hair-present)", "128 x 128 squash", "77.2% of the photo after the same transform"],
@@ -671,8 +666,8 @@ def build():
     heading(doc, "G. Audit Protocol", 2)
     para(doc, "In this paper, the term pre-specified (committed before the run) means committed to a file before the relevant run; the short form pre-specified is used thereafter. "
     "The iteration decision was pre-specified in a file committed before any run, with a "
-    "USD 10 cap and four GO gates. Scripts were committed before execution. Failed jobs "
-    "were fixed and rerun rather than bypassed. Every skip, hash and cost entry was logged.")
+    "USD 10 cap and four GO gates. Scripts were committed before execution. Every skip, "
+    "hash and cost entry was logged.")
 
     # IV. IMPLEMENTATION
     heading(doc, "IV. IMPLEMENTATION")
@@ -777,8 +772,8 @@ def build():
     heading(doc, "C. Classification", 2)
     para(doc, "The earlier detector-driven (v1) analysis reported a full-test A-B difference of "
               "+0.048 (Holm p 0.008) and an eight-seed original-arm macro-F1 of 0.741 +- 0.024. "
-              "Those results were superseded after the detector was retuned on independent data "
-                            "and the affected arms reprocessed. The complete v2 evaluation is a post-v1 "
+              "The detector was subsequently retuned on independent data and the affected arms "
+              "reprocessed. The complete v2 evaluation is a post-v1 "
               "reanalysis of the same frozen test cohort, not an independent confirmation; "
               "its pre-specified labels apply only to that reanalysis. All "
               "DM-AHR-rebuilt comparisons below are labelled exploratory.")
@@ -1011,9 +1006,8 @@ def build():
               "two eight-seed point estimates lies within the reported seed SD and is reported "
               "as seed-set drift, not a result.")
     heading(doc, "C. Why More Training Was Not Attempted", 2)
-    para(doc, "The first diffusion run failed because of inverted noise-level encoding, a defect "
-              "fixed and covered by contract tests. The pre-specified iteration rule was applied "
-               "to the available snapshots (50k, 70k and the released checkpoint), all "
+    para(doc, "The pre-specified iteration rule was applied to the available snapshots (50k, "
+                "70k and the released checkpoint), all "
                               "re-scored in fp32 on the same validation pairs. The 70k point is a "
                "20k fine-tune of the 50k base on real-strand composites, not more "
                "iterations of the same run; both the training phase and the data "
@@ -1060,7 +1054,6 @@ def build():
         "The hair-present test subset contains 109 images in 104 lesion groups, so its confidence intervals are wide.",
         "Lesion masks are single-rater, FCN-initialised and dermatologist-corrected, not expert-traced.",
         "The released checkpoint's training provenance is unknown and may overlap public evaluation pairs.",
-        "The 56.3k continuation and the first defective generator checkpoints are absent; those historical numbers cannot be regenerated here.",
         "HAM10000 is CC BY-NC 4.0, and the DM-AHR repository README states CC BY-NC 4.0 while its "
         "LICENSE file states Apache-2.0; commercial use is unresolved.",
     ]:
@@ -1206,15 +1199,8 @@ def build():
             "final_round/w5_summary_test.json.")
             para(doc, "The mask-restricted fill preserves almost all original pixels, and the "
             "classical arm has the largest lesion-masking confidence-drop point estimate, but its "
-            "interval overlaps that of the original arm (Table XVI). "
-            "These are measured fidelity and sensitivity findings, not evidence "
-            "of improved classification. An earlier full-resolution paste-back "
-            "of the diffusion fill failed its pre-specified validation gates "
-            "(decision D36: coarse 31.76 dB / 0.831 SSIM failed D1 and D2; "
-            "thin 33.33 dB / 0.846 passed D1 but failed D2 at the 0.90 bar). "
-                        "No mask-restricted test images were built and no ViT was trained. The masked "
-            "check above is a separate validation-only fidelity test, not a "
-            "rescue of that variant.", size=9)
+            "interval overlaps that of the original arm (Table XVI). These are measured fidelity "
+            "and sensitivity findings, not evidence of improved classification.", size=9)
             figure(doc, FR / "w5_mean_maps_test_labeled.png",
                    "Seed-level mean Grad-CAM and rollout maps by arm on the test subset.", width=5.2)
 

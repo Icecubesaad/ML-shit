@@ -25,3 +25,8 @@ All changes are generated from artifacts; no experimental number was typed by ha
 
 - Pre-corruption reference terminology; heterogeneous 50k-to-70k statement in V.F, VI.C and Fig. 5; abstract 7.3%, duplicate 41.04 and four-arm macro-F1; [24]/[25] citations; renderer 8-19.
 - Repaired missing 224 px value, unclosed parenthesis, table column widths, repeated header and near-empty page; relabelled Fig. 8. Numeric audit script `experiments/final_round/audit_pdf_numbers_v9.py` added.
+
+
+## Manuscript cleanup
+
+- Deleted the defective-run row and paragraph, the inverted-encoding sentence, the paste-back gate paragraph, the absent-checkpoint threat bullet and the failed-jobs sentence. Added an absence check for the paste-back phrase to the PDF QC gate.

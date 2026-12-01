@@ -415,3 +415,9 @@ See decision log D30. The fixed trainer was tested on validation pairs only; the
 - No model or checkpoint change. Manuscript 15 pages, 19 tables, 8 figures, 25 references; abstract 219 words. Five verification passes completed over the rebuilt PDF.
 - Automated checks: G-PHRASE, G-XREF, G-ABSTRACT, G-VERDICT PASS; all PDF content assertions PASS; artifact-to-PDF numeric audit PASS.
 - Venue, authorship, archived DOI, ethics determination and licence resolution remain client decisions.
+
+
+## 2026-12-01 - Manuscript cleanup of internal development disclosures
+
+- Removed internal failure narrative from the manuscript only. Reported numbers, null verdicts and all artifacts unchanged.
+- Rebuilt 15-page PDF: 19 tables, 8 figures, 25 references, abstract 219 words. G-PHRASE, G-XREF, G-ABSTRACT, G-VERDICT PASS; PDF QC PASS; numeric audit PASS.

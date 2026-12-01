@@ -21,7 +21,7 @@ checks = {
     "matched_704": r"same 704 DERMAHAIR image IDs",
     "detector_402": r"train 402/7011",
     "external_appendix": r"APPENDIX G\. EXPLORATORY EXTERNAL REAL-HAIR",
-    "pasteback_gate": r"failed its pre-specified validation gates",
+    "no_pasteback_gate": r"failed its pre-specified validation gates",
     "abbas_methodological": r"comparative methodological study",
     "no_clinical_eval_abbas": r"A clinical evaluation of DullRazor",
     "derma_values": r"35\.24 dB on DERMAHAIR against 25\.34 dB",

@@ -12,7 +12,7 @@
     },
     {
       "page": 2,
-      "chars": 4956,
+      "chars": 4760,
       "tables": [
         "I",
         "II"
@@ -25,7 +25,7 @@
     },
     {
       "page": 3,
-      "chars": 5506,
+      "chars": 5498,
       "tables": [
         "III"
       ],
@@ -36,7 +36,7 @@
     },
     {
       "page": 4,
-      "chars": 5610,
+      "chars": 5319,
       "tables": [
         "IV"
       ],
@@ -48,7 +48,7 @@
     },
     {
       "page": 5,
-      "chars": 4185,
+      "chars": 4156,
       "tables": [
         "V",
         "VI",
@@ -75,7 +75,7 @@
     },
     {
       "page": 7,
-      "chars": 5018,
+      "chars": 5013,
       "tables": [
         "XI"
       ],
@@ -88,7 +88,7 @@
     },
     {
       "page": 8,
-      "chars": 4881,
+      "chars": 4924,
       "tables": [
         "XII"
       ],
@@ -99,7 +99,7 @@
     },
     {
       "page": 9,
-      "chars": 4531,
+      "chars": 4399,
       "tables": [
         "XIII"
       ],
@@ -110,7 +110,7 @@
     },
     {
       "page": 10,
-      "chars": 2667,
+      "chars": 2576,
       "tables": [
         "XIV",
         "XV"
@@ -122,7 +122,7 @@
     },
     {
       "page": 11,
-      "chars": 635,
+      "chars": 556,
       "tables": [
         "XVI"
       ],
@@ -142,7 +142,7 @@
     },
     {
       "page": 13,
-      "chars": 1148,
+      "chars": 866,
       "tables": [
         "XVII"
       ],
@@ -155,7 +155,7 @@
     },
     {
       "page": 14,
-      "chars": 1017,
+      "chars": 893,
       "tables": [],
       "figures": [
         "8"
@@ -186,7 +186,7 @@
     "matched_704": true,
     "detector_402": true,
     "external_appendix": true,
-    "pasteback_gate": true,
+    "no_pasteback_gate": true,
     "abbas_methodological": true,
     "no_clinical_eval_abbas": true,
     "derma_values": true,

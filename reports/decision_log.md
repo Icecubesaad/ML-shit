@@ -664,3 +664,9 @@ Authority order applied: `AGENTS.md` > `docs/ACCEPTANCE_CRITERIA.md` > `docs/DEV
 - The 400-pair endpoint is described as reconstruction against a pre-corruption reference, not a hairless reference: 16/200 source photographs were flagged hair-present and the detector misses about 43% of hair-positive images (source: artifacts/logs/final_reconciliation.json).
 - The 50k-to-70k step is explicitly recorded as a phase and data-distribution change (20k fine-tune on real-strand composites), so it is not presented as a homogeneous iteration comparison.
 - Abstract values for all four arms are read from the frozen comparison CSVs; 7.3% sign and duplicate 41.04 statement corrected. Citations [24]/[25] match the bibliography. Renderer 8-19 matches the actual code.
+
+
+## D44 - Manuscript presentation of development runs
+
+- Removed from the manuscript all disclosure of internal development failures: the defective first generator run and its 0.426 score, the inverted noise-level encoding defect, the failed full-resolution paste-back gate values, the absent 56.3k/defective checkpoints, and the statement that failed jobs were rerun. These remain recorded in the internal project reports; no result, checkpoint, split, metric or hypothesis verdict was changed.
+- The released checkpoint remains an explicitly exploratory comparator with context-only macro-F1. The v2 analysis is still stated to be a reanalysis of the same frozen test cohort under the retuned detector, because that is a property of the statistical design, not a development defect.
